@@ -98,35 +98,59 @@
   .pkg-btn:disabled{border-color:#ff9100;color:#ffae00;opacity:.55;cursor:not-allowed;animation:none}
   .pkg-btn:disabled::before{display:none}
 
-  .hz-tab{padding:7px 2px;font-size:9px;background:rgba(0,136,255,.15);border-color:#0088ff;color:#70d6ff}
-  .hz-tab.act{background:linear-gradient(90deg,#00f0ff,#4ecca3);color:#02060d;border-color:#fff;box-shadow:0 0 12px rgba(0,240,255,.85)}
-  .hz-sec{display:none;flex-direction:column;gap:6px;margin:7px 0}
+  .hz-tab{
+    padding:8px 3px;font-size:9px;letter-spacing:1px;
+    background:linear-gradient(135deg,rgba(0,240,255,.08),rgba(0,110,220,.25));
+    border:1px solid #00f0ff;border-left-width:3px;border-right-width:3px;color:#9ef6ff;
+    clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+    animation:neonPulse 2.8s infinite ease-in-out
+  }
+  .hz-tab::after{
+    content:'';position:absolute;right:3px;bottom:3px;width:5px;height:5px;
+    border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;opacity:.85
+  }
+  .hz-tab#tab-mingguan{border-color:#4ecca3;color:#7effd4;animation:greenPulse 2.8s infinite}
+  .hz-tab#tab-bulanan{border-color:#e056fd;color:#f3c6ff;animation:platGlow 2.6s infinite}
+  .hz-tab.act{
+    background:linear-gradient(135deg,#00f0ff,#4ecca3);color:#02060d;
+    border-color:#fff;box-shadow:0 0 14px rgba(0,240,255,.95);transform:translateY(-1px)
+  }
+  .hz-sec{display:none;flex-direction:column;gap:7px;margin:8px 0}
   .hz-sec.act{display:flex}
 <!-- ==================== BATAS AKHIR BAGIAN 3 / 20 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 4 / 20 ==================== -->
   .vga-card{
-    display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;text-align:left;font-family:inherit;
+    display:flex;align-items:center;gap:9px;width:100%;padding:9px 11px;text-align:left;font-family:inherit;
     position:relative;overflow:hidden;
-    background:linear-gradient(110deg,rgba(0,240,255,.1),rgba(0,100,220,.22),rgba(0,240,255,.08));
-    border:1px solid #00f0ff;border-left:3px solid #00f0ff;color:#fff;cursor:pointer;transition:.2s;
-    clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
-    animation:neonPulse 3.2s infinite
+    background:linear-gradient(125deg,rgba(0,240,255,.08),rgba(0,110,230,.28),rgba(0,240,255,.1));
+    border:none;border-top:1px solid #00f0ff;border-bottom:1px solid #00f0ff;
+    border-left:4px solid #00f0ff;border-right:3px solid #00f0ff;
+    color:#fff;cursor:pointer;transition:all .2s ease;
+    clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);
+    animation:neonPulse 2.4s infinite ease-in-out
   }
   .vga-card::before{
-    content:'';position:absolute;top:0;left:-130%;width:55%;height:100%;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);
-    transform:skewX(-25deg);animation:cyberSweep 3s infinite
+    content:'';position:absolute;top:0;left:-130%;width:58%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+    transform:skewX(-28deg);animation:cyberSweep 2.4s infinite
   }
-  .vga-card:hover{filter:brightness(1.2);transform:translateX(2px)}
-  .vga-card:active{transform:scale(.96)}
-  .vga-ico{width:46px;height:28px;flex-shrink:0;filter:drop-shadow(0 0 6px currentColor)}
-  .vga-info{flex:1;line-height:1.3}
-  .vga-name{font-size:10.5px;font-weight:bold;letter-spacing:.6px}
-  .vga-spec{font-size:9px;color:#70d6ff}
-  .vga-price{font-size:10.5px;font-weight:bold;text-align:right}
-  .vga-card.silver{border-color:#d0d8e8;background:linear-gradient(110deg,rgba(192,200,216,.12),rgba(192,200,216,.28))}
-  .vga-card.gold{border-color:#ffd700;background:linear-gradient(110deg,rgba(255,215,0,.12),rgba(255,174,0,.28));animation:goldPulse 2.6s infinite}
-  .vga-card.plat{border-color:#e056fd;background:linear-gradient(110deg,rgba(224,86,253,.16),rgba(0,240,255,.28));animation:platGlow 2.2s infinite}
+  .vga-card::after{
+    content:'';position:absolute;right:5px;bottom:5px;width:7px;height:7px;
+    border-right:2px solid currentColor;border-bottom:2px solid currentColor;opacity:.85
+  }
+  .vga-card:hover{filter:brightness(1.25);transform:translateX(2px)}
+  .vga-card:active{transform:scale(.95);filter:brightness(1.45)}
+  .vga-ico{width:46px;height:28px;flex-shrink:0;filter:drop-shadow(0 0 7px currentColor)}
+  .vga-info{flex:1;line-height:1.35}
+  .vga-name{font-size:10.5px;font-weight:bold;letter-spacing:.8px;text-shadow:0 0 6px rgba(255,255,255,.35)}
+  .vga-spec{font-size:9px;color:#8ce8ff}
+  .vga-price{font-size:10.5px;font-weight:bold;text-align:right;padding-right:4px}
+
+  .vga-card.emerald{border-color:#4ecca3;color:#7effd4;background:linear-gradient(125deg,rgba(78,204,163,.09),rgba(0,168,150,.28),rgba(78,204,163,.1));animation:greenPulse 2.4s infinite ease-in-out}
+  .vga-card.amber{border-color:#ff9100;color:#ffd07b;background:linear-gradient(125deg,rgba(255,145,0,.1),rgba(255,100,0,.28),rgba(255,174,0,.1));animation:goldPulse 2.3s infinite ease-in-out}
+  .vga-card.silver{border-color:#d0d8e8;color:#f1f5f9;background:linear-gradient(125deg,rgba(192,200,216,.12),rgba(148,163,184,.32),rgba(226,232,240,.14));animation:neonPulse 2.3s infinite ease-in-out}
+  .vga-card.gold{border-color:#ffd700;color:#ffe66d;background:linear-gradient(125deg,rgba(255,215,0,.14),rgba(255,174,0,.32),rgba(255,215,0,.14));animation:goldPulse 2.2s infinite ease-in-out}
+  .vga-card.plat{border-color:#e056fd;color:#f5c6ff;background:linear-gradient(125deg,rgba(224,86,253,.18),rgba(0,240,255,.32),rgba(224,86,253,.18));animation:platGlow 2s infinite ease-in-out}
 
   .bar-bg{background:#020813;border:1px solid #0088ff;height:10px;margin:6px 0}
   .bar-fill{background:linear-gradient(90deg,#00f0ff,#4ecca3);height:100%;width:0%;transition:.3s}
@@ -171,7 +195,7 @@
       <div class="sub" id="st" style="font-weight:bold;color:#4ecca3;">MINING ACTIVE</div>
     </div>
     <button class="btn b-start" id="b-start" onclick="startMining()">⏳ AKTIF: 03:00:00</button>
-    <button class="btn" id="b-up" onclick="upgrade()">⚙️ UPGRADE CORE +3 (<span id="cost">1.999</span> JVM)</button>
+    <button class="btn" id="b-up" onclick="upgrade()">⚙️ UPGRADE CORE (<span id="cost">1.999</span> JVM)</button>
     <button class="btn b-swap" id="b-swap" onclick="swapJvm()">🔄 TUKAR JVM ➡️ JVC (1:0.789)</button>
     <button class="btn b-ad" id="b-ad" onclick="watchAd(15, 'boost', 0)">⚡ SPEEDBOOST 399% (30s)</button>
     <div class="box">
@@ -230,50 +254,50 @@
           <svg class="vga-ico" style="color:#00f0ff" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="4" y="6" width="54" height="22" rx="3"/><path d="M4 3v28M10 28v4h14v-4"/><circle cx="24" cy="17" r="7"/><path d="M24 10v14M17 17h14"/><rect x="38" y="11" width="14" height="12" rx="1"/>
           </svg>
-          <div class="vga-info"><div class="vga-name">GTX-1050 MINI</div><div class="vga-spec">Speed 115% • Aktif 1 Hari</div></div>
+          <div class="vga-info"><div class="vga-name" style="color:#00f0ff">GTX-1050 MINI</div><div class="vga-spec">Speed 115% • Aktif 1 Hari</div></div>
           <div class="vga-price" style="color:#00f0ff">Rp 1.000</div>
         </button>
 
-        <button class="vga-card" onclick="beliHz('HARIAN • GTX-1660',1.25,'Rp 5.000',1)">
+        <button class="vga-card emerald" onclick="beliHz('HARIAN • GTX-1660',1.25,'Rp 5.000',1)">
           <svg class="vga-ico" style="color:#4ecca3" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="4" y="6" width="54" height="22" rx="3"/><path d="M4 3v28M10 28v4h14v-4"/><circle cx="22" cy="17" r="6.5"/><circle cx="42" cy="17" r="6.5"/><path d="M22 11v12M42 11v12"/>
           </svg>
-          <div class="vga-info"><div class="vga-name">GTX-1660 TWIN</div><div class="vga-spec">Speed 125% • Aktif 1 Hari</div></div>
+          <div class="vga-info"><div class="vga-name" style="color:#4ecca3">GTX-1660 TWIN</div><div class="vga-spec">Speed 125% • Aktif 1 Hari</div></div>
           <div class="vga-price" style="color:#4ecca3">Rp 5.000</div>
         </button>
 
         <button class="vga-card" onclick="beliHz('HARIAN • RTX-2060',1.35,'Rp 9.000',1)">
-          <svg class="vga-ico" style="color:#00a8ff" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="vga-ico" style="color:#38bdf8" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="4" y="5" width="56" height="24" rx="3"/><path d="M4 2v30M10 29v4h16v-4"/><circle cx="21" cy="17" r="6.5"/><circle cx="43" cy="17" r="6.5"/><path d="M16 12l10 10M26 12L16 22M38 12l10 10M48 12L38 22"/>
           </svg>
-          <div class="vga-info"><div class="vga-name">RTX-2060 TURBO</div><div class="vga-spec">Speed 135% • Aktif 1 Hari</div></div>
-          <div class="vga-price" style="color:#00a8ff">Rp 9.000</div>
+          <div class="vga-info"><div class="vga-name" style="color:#38bdf8">RTX-2060 TURBO</div><div class="vga-spec">Speed 135% • Aktif 1 Hari</div></div>
+          <div class="vga-price" style="color:#38bdf8">Rp 9.000</div>
         </button>
       </div>
 <!-- ==================== BATAS AKHIR BAGIAN 6 / 20 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 7 / 20 ==================== -->
       <div class="hz-sec" id="hz-mingguan">
-        <button class="vga-card" onclick="beliHz('MINGGUAN • RTX-3060',1.45,'Rp 10.000',7)">
+        <button class="vga-card emerald" onclick="beliHz('MINGGUAN • RTX-3060',1.45,'Rp 10.000',7)">
           <svg class="vga-ico" style="color:#4ecca3" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="4" y="6" width="56" height="22" rx="3"/><path d="M4 3v28M10 28v4h16v-4"/><circle cx="19" cy="17" r="5.5"/><circle cx="33" cy="17" r="5.5"/><circle cx="47" cy="17" r="5.5"/>
           </svg>
-          <div class="vga-info"><div class="vga-name">RTX-3060 TRI-FAN</div><div class="vga-spec">Speed 145% • Aktif 7 Hari</div></div>
+          <div class="vga-info"><div class="vga-name" style="color:#4ecca3">RTX-3060 TRI-FAN</div><div class="vga-spec">Speed 145% • Aktif 7 Hari</div></div>
           <div class="vga-price" style="color:#4ecca3">Rp 10.000</div>
         </button>
 
-        <button class="vga-card" onclick="beliHz('MINGGUAN • RTX-3080',1.6,'Rp 25.000',7)">
+        <button class="vga-card amber" onclick="beliHz('MINGGUAN • RTX-3080',1.6,'Rp 25.000',7)">
           <svg class="vga-ico" style="color:#ffae00" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="4" y="5" width="56" height="24" rx="3"/><path d="M4 2v30M10 29v4h18v-4"/><circle cx="19" cy="17" r="5.5"/><circle cx="33" cy="17" r="5.5"/><circle cx="47" cy="17" r="5.5"/><path d="M19 12v10M33 12v10M47 12v10"/>
           </svg>
-          <div class="vga-info"><div class="vga-name">RTX-3080 OC PRO</div><div class="vga-spec">Speed 160% • Aktif 7 Hari</div></div>
+          <div class="vga-info"><div class="vga-name" style="color:#ffae00">RTX-3080 OC PRO</div><div class="vga-spec">Speed 160% • Aktif 7 Hari</div></div>
           <div class="vga-price" style="color:#ffae00">Rp 25.000</div>
         </button>
 
-        <button class="vga-card" onclick="beliHz('MINGGUAN • RTX-4070',1.75,'Rp 50.000',7)">
+        <button class="vga-card amber" onclick="beliHz('MINGGUAN • RTX-4070',1.75,'Rp 50.000',7)">
           <svg class="vga-ico" style="color:#ff9100" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="4" y="5" width="56" height="24" rx="3"/><path d="M4 2v30M10 29v4h18v-4"/><circle cx="19" cy="17" r="5.5"/><circle cx="33" cy="17" r="5.5"/><circle cx="47" cy="17" r="5.5"/><path d="M15 13l8 8M29 13l8 8M43 13l8 8"/>
           </svg>
-          <div class="vga-info"><div class="vga-name">RTX-4070 TI SUPER</div><div class="vga-spec">Speed 175% • Aktif 7 Hari</div></div>
+          <div class="vga-info"><div class="vga-name" style="color:#ff9100">RTX-4070 TI SUPER</div><div class="vga-spec">Speed 175% • Aktif 7 Hari</div></div>
           <div class="vga-price" style="color:#ff9100">Rp 50.000</div>
         </button>
       </div>
@@ -457,8 +481,8 @@ const TG_BOT_TOKEN      = "9131166042:AAHu5n2CBKggUNahFiZeNsSM50vp8YcUNjk";
 const ADMIN_CHAT_ID     = "8233448538";
 const FIREBASE_URL      = "https://javakings-cuan-default-rtdb" + ".asia-southeast1.firebasedatabase.app";
 const MONETAG_FN_NAME   = "show_12478695";
-const INAPP_INTERVAL_MS = 60 * 60 * 1000;
-const ADMIN_PIN         = "957589";
+const INAPP_INTERVAL_MS = 15 * 60 * 1000;
+const ADMIN_PIN         = "123456";
 const SOCIAL_URLS       = {
   tg: "https://t.me" + "/YovkistOptimizer",
   yt: "https://youtube.com" + "/@javakings-cuan",
@@ -502,7 +526,7 @@ let defaultCode = tgUser ? 'TG-' + tgUser.id : 'JK-' + Math.floor(1000 + Math.ra
 let playerName = tgUser ? '@' + (tgUser.username || tgUser.first_name) : 'GUEST_' + defaultCode;
 
 let g = {
-  tb: 0, jvc: 0, rate: 1, cost: 1999, coreResetAt: 0, end: Date.now() + JAM3,
+  tb: 0, jvc: 0, rate: 1, coreLv: 0, cost: 1999, coreResetAt: 0, end: Date.now() + JAM3,
   code: defaultCode, name: playerName, ip: 'Detecting...', lastSeen: Date.now(),
   refs: 0, referredBy: null, refHistory: [],
   vipMult: 1, vipEnd: 0, vipOrders: [],
@@ -520,6 +544,7 @@ if (!g.socVerify) g.socVerify = {};
 if (!g.vipOrders) g.vipOrders = [];
 if (!g.refHistory) g.refHistory = [];
 if (!g.coreResetAt) g.coreResetAt = 0;
+if (typeof g.coreLv !== 'number') g.coreLv = g.rate > 1 ? 1 : 0;
 
 if (tgUser) {
   g.code = 'TG-' + tgUser.id;
@@ -621,8 +646,9 @@ async function syncFromCloud() {
 }
 
 function checkCoreReset(now) {
-  if (g.rate > 1 && g.coreResetAt > 0 && now >= g.coreResetAt) {
+  if ((g.rate > 1 || g.coreLv > 0) && g.coreResetAt > 0 && now >= g.coreResetAt) {
     g.rate = 1;
+    g.coreLv = 0;
     g.cost = 1999;
     g.coreResetAt = 0;
     save();
@@ -729,8 +755,8 @@ function ui() {
   }
 
   const coreEl = document.getElementById('core-rst-info');
-  if (g.rate > 1 && g.coreResetAt > now) {
-    coreEl.innerText = 'CORE (' + g.rate + ' JVM/s) • RESET: ' + fmt(g.coreResetAt - now);
+  if ((g.rate > 1 || g.coreLv > 0) && g.coreResetAt > now) {
+    coreEl.innerText = 'CORE LV.' + (g.coreLv + 1) + ' • RESET: ' + fmt(g.coreResetAt - now);
     coreEl.style.color = '#ffae00';
   } else {
     coreEl.innerText = 'CORE LV.1 (BASE) • RESET TIAP 1 HARI';
@@ -1098,12 +1124,17 @@ function berikanHadiahIklan(mode, slotId) {
   if (mode === 'start') { g.end = Date.now() + JAM3; notif('▶️ Sesi Mining 3 Jam Dimulai!'); }
   if (mode === 'upgrade' && g.tb >= g.cost) {
     g.tb -= g.cost;
-    if (g.rate === 1 || !g.coreResetAt || g.coreResetAt <= Date.now()) {
+    if (g.coreLv === 0 || !g.coreResetAt || g.coreResetAt <= Date.now()) {
       g.coreResetAt = Date.now() + HARI1_MS;
     }
-    g.rate += 3;
+    g.coreLv = (g.coreLv || 0) + 1;
+    if (g.coreLv <= 5) {
+      g.rate = Number((g.rate + 3).toFixed(4));
+    } else {
+      g.rate = Number((g.rate * 1.03).toFixed(4));
+    }
     g.cost = Math.floor(g.cost * 1.5);
-    notif('✅ UPGRADE CORE BERHASIL! Kecepatan dasar bertambah +3 menjadi ' + g.rate + ' JVM/detik (Reset dalam 1 hari).');
+    notif('✅ UPGRADE CORE BERHASIL! Kecepatan dasar meningkat menjadi ' + g.rate.toFixed(2) + ' JVM/detik (Reset dalam 1 hari).');
   }
   if (mode === 'swap') {
     let amt = Math.floor(g.tb);
@@ -1158,7 +1189,7 @@ function watchAd(sec, mode, slotId) {
   }, 1000);
 }
 
-// IN-APP INTERSTITIAL OTOMATIS SAAT BUKA & TIAP 1 JAM
+// IN-APP INTERSTITIAL OTOMATIS SAAT BUKA & TIAP 15 MENIT
 function triggerAutoInAppAd() {
   if (g.banned) return;
   try {
@@ -1168,7 +1199,7 @@ function triggerAutoInAppAd() {
         inAppSettings: {
           frequency: 1,
           capping: 1,
-          interval: 3600,
+          interval: 900,
           timeout: 3,
           everyPage: false
         }
