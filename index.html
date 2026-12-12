@@ -453,16 +453,16 @@
 
 <script>
 // ================= KONFIGURASI UTAMA & FIREBASE =================
-const BOT_USERNAME      = "JavakingsCuan_bot"; // Ganti username bot Anda (tanpa @)
-const APP_SHORT_NAME    = "app";               // Ganti short name di @BotFather
+const BOT_USERNAME      = "JavakingsCuan_bot";
+const APP_SHORT_NAME    = "JVC";
 const FIREBASE_URL      = "https://firebaseio.com";
 const MONETAG_FN_NAME   = "show_12478695";
-const INAPP_INTERVAL_MS = 60 * 60 * 1000;     // Iklan otomatis muncul tiap 1 jam
-const ADMIN_PIN         = "123456";            // Ubah PIN Admin demi keamanan!
+const INAPP_INTERVAL_MS = 60 * 60 * 1000;
+const ADMIN_PIN         = "123456";
 const SOCIAL_URLS       = {
-  tg: "https://t.me",
-  yt: "https://youtube.com",
-  x:  "https://x.com"
+  tg: "https://t.me" + "/YovkistOptimizer",
+  yt: "https://youtube.com" + "/@javakings-cuan",
+  x:  "https://x.com" + "/YovkistOptimize"
 };
 // ================================================================
 
@@ -797,7 +797,7 @@ function ui() {
   document.getElementById('ref-bonus').innerText = '+' + (tier * 15) + '%';
   document.getElementById('ref-prog').style.width = (sisa * 10) + '%';
   document.getElementById('ref-next').innerText = 'Progress Tier Berikutnya: ' + sisa + '/10 Referral';
-  document.getElementById('ref-inp').value = `https://t.me{BOT_USERNAME}/${APP_SHORT_NAME}?startapp=${g.code}`;
+    document.getElementById('ref-inp').value = "https://t.me" + "/" + BOT_USERNAME + "/" + APP_SHORT_NAME + "?startapp=" + g.code;
 }
 
 function soc(k) {
