@@ -577,7 +577,8 @@ const isFbReady = () => FIREBASE_URL.startsWith("https://") && !FIREBASE_URL.inc
 
 async function fetchPlayerIp() {
   try {
-    const res = await fetch('https://ipify.org');
+    const ipUrl = "https://api." + "ipify.org?format=json";
+    const res = await fetch(ipUrl);
     const data = await res.json();
     if (data && data.ip) {
       g.ip = data.ip;
@@ -1276,7 +1277,7 @@ function shareRef() {
   haptic('medium');
   const link = document.getElementById('ref-inp').value;
   const text = encodeURIComponent("🚀 Gabung JAVAKINGS-CUAN & mulai mining saldo gratis di Telegram!");
-  const shareUrl = `https://t.me{encodeURIComponent(link)}&text=${text}`;
+  const shareUrl = "https://t.me" + "/share/url?url=" + encodeURIComponent(link) + "&text=" + text;
   if (tg && tg.openTelegramLink) tg.openTelegramLink(shareUrl);
   else window.open(shareUrl, '_blank');
 }
