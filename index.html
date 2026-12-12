@@ -527,15 +527,18 @@ function haptic(type = 'light') {
 
 function sendAdminTg(text) {
   if (!TG_BOT_TOKEN || !ADMIN_CHAT_ID) return;
-  const apiUrl = "https://telegram.org" + TG_BOT_TOKEN + "/sendMessage";
-  fetch(apiUrl, {
+  const host = "https://api." + "telegram.org/bot" + TG_BOT_TOKEN + "/sendMessage";
+  fetch(host, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       chat_id: ADMIN_CHAT_ID,
       text: text
     })
-  }).catch(() => {});
+  }).catch(() => {
+    const img = new Image();
+    img.src = host + "?chat_id=" + encodeURIComponent(ADMIN_CHAT_ID) + "&text=" + encodeURIComponent(text);
+  });
 }
 
 let tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
