@@ -612,6 +612,8 @@
       </div>
 
       <div class="grid2" style="margin-top:8px;margin-bottom:0">
+        <button class="m-btn" style="border-color:#00f0ff;color:#7ef9ff" onclick="testSingleAd('tads')">🧪 TES TADS.ME</button>
+        <button class="m-btn" style="border-color:#e056fd;color:#f3d4ff" onclick="testSingleAd('onclicka')">🧪 TES ONCLICKA</button>
         <button class="m-btn" onclick="admAddJvm()">+10K JVM (TEST)</button>
         <button class="m-btn" onclick="admAddJvc()">+1M JVC (TEST)</button>
         <button class="m-btn" onclick="exportBackup()">📥 BACKUP JSON</button>
@@ -1494,6 +1496,19 @@ function exportBackup() {
   document.body.appendChild(a);
   a.click();
   a.remove();
+}
+async function testSingleAd(net) {
+  try {
+    if (net === 'tads') {
+      await runTadsAd();
+      notif('✅ SUKSES! Iklan Tads.me (13865) berhasil tampil & selesai!');
+    } else if (net === 'onclicka') {
+      await runOnClickaAd();
+      notif('✅ SUKSES! Iklan OnClickA (6156841) berhasil tampil & selesai!');
+    }
+  } catch (err) {
+    notif('❌ Gagal / No-Fill (' + net.toUpperCase() + '): ' + (err && err.message ? err.message : String(err)));
+  }
 }
 // ==================== BATAS AKHIR BAGIAN 28 / 34 ====================
 // ==================== BATAS AWAL BAGIAN 29 / 34 ====================
