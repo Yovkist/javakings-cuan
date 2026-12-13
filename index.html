@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="b501457a9cf4bcbbe6bc41c9f535ba299fae436c" content="b501457a9cf4bcbbe6bc41c9f535ba299fae436c" />
 <title>JAVAKINGS-CUAN • Telegram Mini App</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
 <script>
   document.write('<scr' + 'ipt src="https://telegram.org' + '/js/telegram-web-app.js"></scr' + 'ipt>');
   document.write('<scr' + 'ipt src="https://libtl.com' + '/sdk.js" data-zone="12478695" data-sdk="show_12478695"></scr' + 'ipt>');
@@ -36,7 +39,7 @@
   @keyframes spin{100%{transform:rotate(360deg)}}
   @keyframes corePulse{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.15);opacity:1}}
   .stats{background:linear-gradient(90deg,rgba(0,240,255,.04),rgba(0,240,255,.15),rgba(0,240,255,.04));border-left:3px solid #00f0ff;border-right:3px solid #00f0ff;box-shadow:inset 0 0 12px rgba(0,240,255,.15);padding:9px;margin-bottom:9px}
-  .tb-val{font-size:25px;font-weight:bold;color:#fff;text-shadow:0 0 14px #00f0ff}
+    .tb-val{font-family:'Doto','Courier New',monospace;font-size:27px;font-weight:900;letter-spacing:1.5px;color:#fff;text-shadow:0 0 10px #00f0ff,0 0 22px rgba(0,240,255,.85)}
   .sub{font-size:10.5px;color:#70d6ff;margin-top:3px;letter-spacing:1px}
   @keyframes cyberSweep{0%{left:-130%}45%,100%{left:150%}}
   @keyframes cyanNeonGlow{
@@ -49,24 +52,28 @@
 <!-- ==================== BATAS AWAL BAGIAN 3 / 34 ==================== -->
   .btn{
     font-family:inherit;width:100%;padding:10px 12px;margin:5px 0;
-    border:none;border-top:1px solid #00f0ff;border-bottom:1px solid #00f0ff;
-    border-left:4px solid #00f0ff;border-right:4px solid #00f0ff;
-    background:linear-gradient(135deg,rgba(0,240,255,.14),rgba(0,125,245,.36),rgba(0,240,255,.14));
-    color:#e6feff;font-size:10.5px;font-weight:bold;letter-spacing:1.4px;
-    text-shadow:0 0 7px rgba(0,240,255,.65);
+    border:1px solid #00f0ff;border-left:4px solid #00f0ff;border-right:4px solid #00f0ff;
+    background:linear-gradient(135deg,rgba(0,240,255,.16),rgba(0,115,230,.38),rgba(0,240,255,.16));
+    color:#e6feff;font-size:10.5px;font-weight:bold;letter-spacing:1.3px;
+    text-shadow:0 0 8px rgba(0,240,255,.8);
     cursor:pointer;text-transform:uppercase;position:relative;overflow:hidden;
     transition:all .18s ease;
-    clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);
+    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
     animation:cyanNeonGlow 2.4s infinite ease-in-out
   }
-  .btn::before{content:'';position:absolute;top:0;left:-130%;width:58%;height:100%;background:linear-gradient(90deg,transparent,rgba(180,250,255,.62),transparent);transform:skewX(-28deg);animation:cyberSweep 2.3s infinite}
-  .btn::after{content:'';position:absolute;right:5px;bottom:5px;width:7px;height:7px;border-right:2px solid #00f0ff;border-bottom:2px solid #00f0ff;opacity:.95}
-  .btn:hover:not(:disabled){filter:brightness(1.25);letter-spacing:1.7px}
+  .btn::before{content:'';position:absolute;top:0;left:-130%;width:58%;height:100%;background:linear-gradient(90deg,transparent,rgba(180,250,255,.65),transparent);transform:skewX(-28deg);animation:cyberSweep 2.3s infinite}
+  .btn::after{content:'';position:absolute;right:4px;bottom:4px;width:6px;height:6px;border-right:2px solid #00f0ff;border-bottom:2px solid #00f0ff;opacity:.95}
+  .btn:hover:not(:disabled){filter:brightness(1.25);letter-spacing:1.6px}
   .btn:active:not(:disabled){transform:scale(.95);filter:brightness(1.5)}
-  .btn:disabled{opacity:.68;cursor:not-allowed;border-color:#00a8cc;box-shadow:0 0 8px rgba(0,240,255,.22),inset 0 0 8px rgba(0,240,255,.14)}
-  .b-start{border-color:#00f0ff;color:#9efeff;background:linear-gradient(135deg,rgba(0,240,255,.16),rgba(0,180,216,.38),rgba(78,204,163,.18))}
-  .b-ad{border-color:#00f0ff;color:#ffe699;background:linear-gradient(135deg,rgba(0,240,255,.14),rgba(255,145,0,.35),rgba(0,240,255,.14))}
-  .b-swap{border-color:#00f0ff;color:#f3d4ff;background:linear-gradient(135deg,rgba(0,240,255,.14),rgba(180,90,255,.35),rgba(0,240,255,.14))}
+  .btn:disabled{
+    opacity:.78;cursor:not-allowed;
+    border-color:#00b8d4;color:#9efeff;
+    background:linear-gradient(135deg,rgba(0,240,255,.1),rgba(0,85,170,.28),rgba(0,240,255,.1));
+    box-shadow:0 0 10px rgba(0,240,255,.28),inset 0 0 10px rgba(0,240,255,.18)
+  }
+  .b-start{border-color:#00f0ff;color:#9efeff;background:linear-gradient(135deg,rgba(0,240,255,.18),rgba(0,180,216,.4),rgba(78,204,163,.2))}
+  .b-ad{border-color:#ffae00;color:#ffe699;background:linear-gradient(135deg,rgba(0,240,255,.14),rgba(255,145,0,.38),rgba(0,240,255,.14))}
+  .b-swap{border-color:#e056fd;color:#f3d4ff;background:linear-gradient(135deg,rgba(0,240,255,.14),rgba(180,90,255,.38),rgba(0,240,255,.14))}
 <!-- ==================== BATAS AKHIR BAGIAN 3 / 34 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 4 / 34 ==================== -->
   .box{margin-top:8px;padding:9px;background:rgba(0,240,255,.045);border:1px solid rgba(0,240,255,.35);box-shadow:inset 0 0 12px rgba(0,240,255,.08);text-align:left;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
