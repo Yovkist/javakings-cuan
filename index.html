@@ -197,6 +197,18 @@
   <h2 onclick="tapTitle()">JAVAKINGS-CUAN</h2>
   <div class="tg-user" id="tg-user">NODE: GUEST_MINER</div>
 
+  <div id="tg-only-screen" style="display:none;padding:22px 12px;border:1px solid #00f0ff;background:rgba(0,240,255,.08);margin:12px 0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)">
+    <div style="font-size:28px;margin-bottom:6px">🛡️</div>
+    <h3 style="color:#00f0ff;margin:0 0 8px;letter-spacing:1.5px">AKSES TERBATAS</h3>
+    <p style="font-size:11px;color:#e6feff;margin:0 0 14px;line-height:1.5">
+      Sistem keamanan <strong>JAVAKINGS-CUAN</strong> mendeteksi akses dari browser eksternal.<br>
+      Aplikasi ini <strong>wajib dibuka resmi melalui Telegram</strong>.
+    </p>
+    <a id="tg-open-btn" href="https://t.me" target="_blank" style="text-decoration:none;display:block">
+      <button class="btn b-start" type="button">🚀 BUKA DI TELEGRAM</button>
+    </a>
+  </div>
+
   <div id="ban-screen" style="display:none;padding:25px 10px;border:1px solid #ff3b3b;background:rgba(255,59,59,.12);margin:10px 0;">
     <h3 style="color:#ff3b3b;margin:0 0 8px;">🚫 AKUN DIBLOKIR</h3>
     <p style="font-size:11px;color:#fff;margin:0;line-height:1.4;">Sistem mendeteksi pelanggaran aturan pada ID Anda.<br>Akses mining dan tarik dana dinonaktifkan.</p>
@@ -590,6 +602,9 @@ if (tg) {
   if (tg.setBackgroundColor) tg.setBackgroundColor('#02060d');
 }
 
+let tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+const isValidTelegramSession = Boolean(tg && typeof tg.initData === 'string' && tg.initData.length > 10 && tgUser && tgUser.id);
+
 function haptic(type = 'light') {
   try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(type); } catch (e) {}
 }
@@ -610,9 +625,8 @@ function sendAdminTg(text) {
   });
 }
 
-let tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-let defaultCode = tgUser ? 'TG-' + tgUser.id : 'JK-' + Math.floor(1000 + Math.random() * 9000);
-let playerName = tgUser ? '@' + (tgUser.username || tgUser.first_name) : 'GUEST_' + defaultCode;
+let defaultCode = tgUser ? 'TG-' + tgUser.id : 'GUEST-BLOCKED';
+let playerName = tgUser ? '@' + (tgUser.username || tgUser.first_name) : 'EXTERNAL_BROWSER';
 
 let g = {
   tb: 0, jvc: 0, rate: 1, coreLv: 0, cost: 1999, coreResetAt: 0, end: Date.now() + JAM3,
@@ -886,11 +900,27 @@ function renderLists() {
 }
 
 function ui() {
+  const tgOnlyEl = document.getElementById('tg-only-screen');
+  const banEl = document.getElementById('ban-screen');
+  const navEl = document.getElementById('nav-dock');
+
+  if (!isValidTelegramSession) {
+    if (tgOnlyEl) {
+      tgOnlyEl.style.display = 'block';
+      const btnLink = document.getElementById('tg-open-btn');
+      if (btnLink) btnLink.href = "https://t.me" + "/" + BOT_USERNAME + "/" + APP_SHORT_NAME;
+    }
+    if (banEl) banEl.style.display = 'none';
+    if (navEl) navEl.style.display = 'none';
+    document.getElementById('tg-user').innerText = 'STATUS: EXTERNAL BROWSER BLOCKED';
+    document.getElementById('tg-user').style.color = '#ff3b3b';
+    document.querySelectorAll('.page').forEach(e => e.style.display = 'none');
+    return;
+  }
+
   let now = Date.now();
   checkCoreReset(now);
 
-  const banEl = document.getElementById('ban-screen');
-  const navEl = document.getElementById('nav-dock');
   if (g.banned && !inAdminMode) {
     banEl.style.display = 'block';
     navEl.style.display = 'none';
@@ -1749,7 +1779,7 @@ function kirimDonasi() {
 <!-- ==================== BATAS AKHIR BAGIAN 27 / 28 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 28 / 28 ==================== -->
 function tarikWd() {
-  if (g.banned) return;
+  if (!isValidTelegramSession || g.banned) return;
   if (!g.soc || !g.soc.tg || !g.soc.yt) {
     go('home');
     return notif('⚠️ SYARAT PENARIKAN: Anda wajib Subscribe Channel YouTube & Follow Telegram yang terkonfirmasi pada menu BIG CLAIM SOSMED di Halaman Rumah!');
@@ -1844,17 +1874,20 @@ for (let v = 1; v <= 6; v++) {
   vipAdG.appendChild(vb);
 }
 
-fetchLiveCryptoRates();
-setInterval(fetchLiveCryptoRates, 60000);
-fetchPlayerIp();
-checkReferralParam();
-syncFromCloud();
-setInterval(syncFromCloud, 8000);
-renderLists();
+if (isValidTelegramSession) {
+  fetchLiveCryptoRates();
+  setInterval(fetchLiveCryptoRates, 60000);
+  fetchPlayerIp();
+  checkReferralParam();
+  syncFromCloud();
+  setInterval(syncFromCloud, 8000);
+  renderLists();
+}
 ui();
 
 let lastTick = Date.now(), saveTick = 0, cloudPushTick = 0;
 setInterval(() => {
+  if (!isValidTelegramSession) return;
   let now = Date.now(), dt = (now - lastTick) / 1000;
   lastTick = now;
   if (!g.banned && g.end > now) g.tb += getEffRate() * dt;
