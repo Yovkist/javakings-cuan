@@ -39,7 +39,6 @@
   @keyframes spin{100%{transform:rotate(360deg)}}
   @keyframes corePulse{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.15);opacity:1}}
 
-  /* PANEL INFO & KEMAJUAN FUTURISTIK (CYBER-GRID HOLOGRAM) */
   .stats{
     position:relative;overflow:hidden;
     background:
@@ -50,21 +49,21 @@
     border-top:1px solid #00f0ff;border-bottom:1px solid #00f0ff;
     border-left:4px solid #00f0ff;border-right:4px solid #00f0ff;
     box-shadow:inset 0 0 18px rgba(0,240,255,.28),0 0 15px rgba(0,240,255,.22);
-    padding:10px 8px;margin-bottom:9px;
+    padding:9px 6px;margin-bottom:9px;
     clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
     animation:cyanNeonGlow 2.8s infinite ease-in-out
   }
-  .stats::before{
-    content:'';position:absolute;top:0;left:-130%;width:50%;height:100%;
-    background:linear-gradient(90deg,transparent,rgba(180,250,255,.22),transparent);
-    transform:skewX(-26deg);animation:cyberSweep 3.5s infinite;pointer-events:none
+  .stats::before{content:'';position:absolute;top:0;left:-130%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(180,250,255,.22),transparent);transform:skewX(-26deg);animation:cyberSweep 3.5s infinite;pointer-events:none}
+  .stats::after{content:'';position:absolute;right:5px;bottom:5px;width:8px;height:8px;border-right:2px solid #4ecca3;border-bottom:2px solid #4ecca3}
+  .tb-val{
+    display:inline-block;
+    font-family:'Arial Narrow','Impact','Courier New',sans-serif;
+    font-size:26px;line-height:1.05;font-weight:bold;letter-spacing:0px;
+    transform:scaleX(0.84);transform-origin:center;
+    color:#fff;text-shadow:0 0 10px #00f0ff,0 0 20px rgba(0,240,255,.8);
+    white-space:nowrap
   }
-  .stats::after{
-    content:'';position:absolute;right:5px;bottom:5px;width:8px;height:8px;
-    border-right:2px solid #4ecca3;border-bottom:2px solid #4ecca3
-  }
-  .tb-val{font-family:'Teko',sans-serif;font-size:35px;line-height:1;font-weight:700;letter-spacing:.5px;color:#fff;text-shadow:0 0 12px #00f0ff,0 0 24px rgba(0,240,255,.85)}
-  .sub{font-size:10.5px;color:#8ce8ff;margin-top:3px;letter-spacing:.7px}
+  .sub{font-size:10px;color:#8ce8ff;margin-top:3px;letter-spacing:.6px}
   #st{display:inline-block;margin-top:5px;padding:2px 10px;background:rgba(78,204,163,.14);border:1px solid rgba(78,204,163,.5);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
 
   @keyframes cyberSweep{0%{left:-130%}45%,100%{left:150%}}
@@ -76,32 +75,34 @@
   @keyframes platGlow{0%,100%{box-shadow:0 0 10px rgba(224,86,253,.45),inset 0 0 12px rgba(0,240,255,.3)}50%{box-shadow:0 0 24px rgba(224,86,253,.9),inset 0 0 20px rgba(0,240,255,.55)}}
 <!-- ==================== BATAS AKHIR BAGIAN 2 / 34 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 3 / 34 ==================== -->
-  button.btn, #pg-home .btn{
-    -webkit-appearance:none;appearance:none;
-    font-family:'Chakra Petch',sans-serif !important;width:100%;padding:9px 10px;margin:5px 0;
+  .css-sync-guard{display:none}
+  .hud button.btn, #pg-home button.btn{
+    display:block !important;width:100% !important;
+    font-family:'Courier New',Courier,monospace !important;
+    padding:10px 12px !important;margin:6px 0 !important;
     border-top:1px solid #00f0ff !important;border-bottom:1px solid #00f0ff !important;
     border-left:4px solid #00f0ff !important;border-right:4px solid #00f0ff !important;
-    background:linear-gradient(135deg,rgba(0,240,255,.18),rgba(0,115,230,.42),rgba(0,240,255,.18)) !important;
-    color:#e6feff !important;font-size:11.5px;font-weight:700;letter-spacing:.6px;
-    text-shadow:0 0 8px rgba(0,240,255,.85);
+    background:linear-gradient(135deg,rgba(0,240,255,.16),rgba(0,115,230,.4),rgba(0,240,255,.16)) !important;
+    color:#e6feff !important;font-size:10.5px !important;font-weight:bold !important;letter-spacing:1px !important;
+    text-shadow:0 0 8px rgba(0,240,255,.85) !important;
     cursor:pointer;text-transform:uppercase;position:relative;overflow:hidden;
     transition:all .18s ease;
     clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px) !important;
     animation:cyanNeonGlow 2.4s infinite ease-in-out !important
   }
-  button.btn::before{content:'';position:absolute;top:0;left:-130%;width:58%;height:100%;background:linear-gradient(90deg,transparent,rgba(180,250,255,.68),transparent);transform:skewX(-28deg);animation:cyberSweep 2.3s infinite}
-  button.btn::after{content:'';position:absolute;right:5px;bottom:5px;width:7px;height:7px;border-right:2px solid #00f0ff;border-bottom:2px solid #00f0ff;opacity:.95}
-  button.btn:hover:not(:disabled){filter:brightness(1.25)}
-  button.btn:active:not(:disabled){transform:scale(.96);filter:brightness(1.5)}
-  button.btn:disabled{
-    opacity:.82 !important;cursor:not-allowed;
+  .hud button.btn::before{content:'';position:absolute;top:0;left:-130%;width:58%;height:100%;background:linear-gradient(90deg,transparent,rgba(180,250,255,.68),transparent);transform:skewX(-28deg);animation:cyberSweep 2.3s infinite}
+  .hud button.btn::after{content:'';position:absolute;right:5px;bottom:5px;width:7px;height:7px;border-right:2px solid #00f0ff;border-bottom:2px solid #00f0ff;opacity:.95}
+  .hud button.btn:hover:not(:disabled){filter:brightness(1.25)}
+  .hud button.btn:active:not(:disabled){transform:scale(.96);filter:brightness(1.5)}
+  .hud button.btn:disabled{
+    opacity:.75 !important;cursor:not-allowed;
     border-color:#00a8cc !important;color:#8ee8ff !important;
     background:linear-gradient(135deg,rgba(0,240,255,.1),rgba(0,75,150,.32),rgba(0,240,255,.1)) !important;
     box-shadow:0 0 10px rgba(0,240,255,.28),inset 0 0 10px rgba(0,240,255,.18) !important
   }
-  button.b-start{background:linear-gradient(135deg,rgba(0,240,255,.2),rgba(0,180,216,.42),rgba(78,204,163,.22)) !important}
-  button.b-ad{border-color:#ffae00 !important;color:#ffe699 !important;background:linear-gradient(135deg,rgba(0,240,255,.15),rgba(255,145,0,.4),rgba(0,240,255,.15)) !important}
-  button.b-swap{border-color:#e056fd !important;color:#f3d4ff !important;background:linear-gradient(135deg,rgba(0,240,255,.15),rgba(180,90,255,.4),rgba(0,240,255,.15)) !important}
+  .hud button.b-start{background:linear-gradient(135deg,rgba(0,240,255,.2),rgba(0,180,216,.42),rgba(78,204,163,.22)) !important}
+  .hud button.b-ad{border-color:#ffae00 !important;color:#ffe699 !important;background:linear-gradient(135deg,rgba(0,240,255,.15),rgba(255,145,0,.4),rgba(0,240,255,.15)) !important}
+  .hud button.b-swap{border-color:#e056fd !important;color:#f3d4ff !important;background:linear-gradient(135deg,rgba(0,240,255,.15),rgba(180,90,255,.4),rgba(0,240,255,.15)) !important}
 <!-- ==================== BATAS AKHIR BAGIAN 3 / 34 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 4 / 34 ==================== -->
   .box{margin-top:8px;padding:9px;background:rgba(0,240,255,.045);border:1px solid rgba(0,240,255,.35);box-shadow:inset 0 0 12px rgba(0,240,255,.08);text-align:left;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
