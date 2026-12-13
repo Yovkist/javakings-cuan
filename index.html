@@ -899,33 +899,76 @@ function beep(f1, f2, dur) {
 }
 // ==================== BATAS AKHIR BAGIAN 20 / 34 ====================
 // ==================== BATAS AWAL BAGIAN 21 / 34 ====================
+// ================= PEMUTAR SUARA GADIS ROBOT (MP3) =================
+const AI_AUDIO_FILES = {
+  mission:  'ai_mission.mp3',
+  turbo:    'ai_turbo.mp3',
+  mining:   'ai_mining.mp3',
+  upgrade:  'ai_upgrade.mp3',
+  swap:     'ai_swap.mp3',
+  vip:      'ai_vip.mp3',
+  withdraw: 'ai_withdraw.mp3',
+  admin:    'ai_admin.mp3'
+};
+
+const aiAudioCache = {};
+let audioUnlocked = false;
+
+// Preload semua file MP3 agar langsung bunyi tanpa jeda
+Object.keys(AI_AUDIO_FILES).forEach(key => {
+  const aud = new Audio(AI_AUDIO_FILES[key]);
+  aud.preload = 'auto';
+  aiAudioCache[key] = aud;
+});
+
+// Buka kunci audio Android WebView pada sentuhan pertama pemain
+function unlockAllAiAudio() {
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  getAudioCtx();
+  Object.values(aiAudioCache).forEach(aud => {
+    try {
+      aud.muted = true;
+      const p = aud.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          aud.pause();
+          aud.currentTime = 0;
+          aud.muted = false;
+        }).catch(() => { aud.muted = false; });
+      }
+    } catch (e) {}
+  });
+}
+document.addEventListener('touchstart', unlockAllAiAudio, { once: true });
+document.addEventListener('click', unlockAllAiAudio, { once: true });
+
 function speakFemaleAI(text) {
+  let key = 'mission';
+  const t = (text || '').toLowerCase();
+  if (t.includes('turbo')) key = 'turbo';
+  else if (t.includes('reaktor') || t.includes('mining')) key = 'mining';
+  else if (t.includes('upgrade')) key = 'upgrade';
+  else if (t.includes('konversi')) key = 'swap';
+  else if (t.includes('vip')) key = 'vip';
+  else if (t.includes('penarikan')) key = 'withdraw';
+  else if (t.includes('komandan')) key = 'admin';
+
   try {
-    if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
+    // Hentikan audio lain yang sedang berjalan
+    Object.values(aiAudioCache).forEach(a => {
+      a.pause();
+      a.currentTime = 0;
+    });
 
-    let enLine = "Mission complete. Reward claimed!";
-    const t = (text || '').toLowerCase();
-    if (t.includes('turbo')) enLine = "Hyperdrive activated! Speed boosted to maximum!";
-    else if (t.includes('reaktor') || t.includes('mining')) enLine = "Reactor online! Mining sequence initiated!";
-    else if (t.includes('upgrade')) enLine = "Core upgraded! Hashrate amplified!";
-    else if (t.includes('konversi')) enLine = "Conversion complete! Balance updated!";
-    else if (t.includes('vip')) enLine = "VIP mission complete! Mega reward unlocked!";
-    else if (t.includes('penarikan')) enLine = "Withdrawal request transmitted! Processing now!";
-    else if (t.includes('komandan')) enLine = "Welcome back, Commander!";
-
-    const u = new SpeechSynthesisUtterance(enLine);
-    const voices = window.speechSynthesis.getVoices();
-    const femaleAI = voices.find(v => /(zira|aria|jenny|samantha|victoria|karen|google us english|female)/i.test(v.name) && !/(david|mark|andika|male)/i.test(v.name))
-                  || voices.find(v => /en[-_]US/i.test(v.lang) && !/(david|mark|male)/i.test(v.name));
-    if (femaleAI) u.voice = femaleAI;
-    u.lang = 'en-US';
-    u.pitch = 1.32;
-    u.rate = 1.22;
-    u.volume = 1.0;
-    window.speechSynthesis.speak(u);
+    const targetAud = aiAudioCache[key] || new Audio(AI_AUDIO_FILES[key]);
+    targetAud.muted = false;
+    targetAud.volume = 1.0;
+    targetAud.currentTime = 0;
+    targetAud.play().catch(() => {});
   } catch (e) {}
 }
+// ===================================================================
 
 if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
