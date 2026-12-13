@@ -574,7 +574,7 @@
 // ================= KONFIGURASI UTAMA & FIREBASE =================
 const BOT_USERNAME      = "JavakingsCuan_bot";
 const APP_SHORT_NAME    = "JVC";
-const NOTIFY_WORKER_URL = "ISI_URL_WORKER_ANDA_DISINI";
+const NOTIFY_WORKER_URL = "https://javakingscuan.yovkist.workers.dev";
 const ALLOWED_ADMIN_IDS = Array.of(8233448538);
 const FIREBASE_URL      = "https://javakings-cuan-default-rtdb" + ".asia-southeast1.firebasedatabase.app";
 const FIREBASE_ADM_KEY  = "YOVKISTOPTIMIZER2002";
@@ -610,7 +610,7 @@ function haptic(type = 'light') {
 }
 
 function sendAdminTg(text) {
-  if (!NOTIFY_WORKER_URL || NOTIFY_WORKER_URL.includes("ISI_URL_WORKER")) return;
+  if (!NOTIFY_WORKER_URL || !NOTIFY_WORKER_URL.startsWith("https://")) return;
   fetch(NOTIFY_WORKER_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
