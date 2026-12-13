@@ -574,8 +574,7 @@
 // ================= KONFIGURASI UTAMA & FIREBASE =================
 const BOT_USERNAME      = "JavakingsCuan_bot";
 const APP_SHORT_NAME    = "JVC";
-const TG_BOT_TOKEN      = "9131166042:AAHu5n2CBKggUNahFiZeNsSM50vp8YcUNjk";
-const ADMIN_CHAT_ID     = "8233448538";
+const NOTIFY_WORKER_URL = "ISI_URL_WORKER_ANDA_DISINI";
 const ALLOWED_ADMIN_IDS = Array.of(8233448538);
 const FIREBASE_URL      = "https://javakings-cuan-default-rtdb" + ".asia-southeast1.firebasedatabase.app";
 const FIREBASE_ADM_KEY  = "YOVKISTOPTIMIZER2002";
@@ -611,19 +610,12 @@ function haptic(type = 'light') {
 }
 
 function sendAdminTg(text) {
-  if (!TG_BOT_TOKEN || !ADMIN_CHAT_ID) return;
-  const host = "https://api." + "telegram.org/bot" + TG_BOT_TOKEN + "/sendMessage";
-  fetch(host, {
+  if (!NOTIFY_WORKER_URL || NOTIFY_WORKER_URL.includes("ISI_URL_WORKER")) return;
+  fetch(NOTIFY_WORKER_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      chat_id: ADMIN_CHAT_ID,
-      text: text
-    })
-  }).catch(() => {
-    const img = new Image();
-    img.src = host + "?chat_id=" + encodeURIComponent(ADMIN_CHAT_ID) + "&text=" + encodeURIComponent(text);
-  });
+    body: JSON.stringify({ text: text })
+  }).catch(() => {});
 }
 
 let defaultCode = tgUser ? 'TG-' + tgUser.id : 'GUEST-BLOCKED';
