@@ -1536,7 +1536,7 @@ function runOnClickaAd() {
   });
 }
 
-// MODAL TIMER PINTAR (ANTI TUTUP BROWSER TERLALU CEPAT)
+// MODAL TIMER PINTAR (JALAN DI HP MAUPUN PC SPLIT-SCREEN SAAT FOKUS PINDAH KE BROWSER)
 function jalankanModalTimer(sec, mode, onDone, reopenUrl = '') {
   let m = document.getElementById('modal'), t = document.getElementById('ad-t'), c = sec;
   const titles = {
@@ -1552,7 +1552,8 @@ function jalankanModalTimer(sec, mode, onDone, reopenUrl = '') {
   t.innerHTML = c + 's';
 
   let iv = setInterval(() => {
-    if (!reopenUrl || document.hidden) {
+    const isViewingAd = document.hidden || !document.hasFocus();
+    if (!reopenUrl || isViewingAd) {
       c--;
       t.innerHTML = c + 's';
       if (c <= 0) {
