@@ -578,6 +578,7 @@ const TG_BOT_TOKEN      = "9131166042:AAHu5n2CBKggUNahFiZeNsSM50vp8YcUNjk";
 const ADMIN_CHAT_ID     = "8233448538";
 const ALLOWED_ADMIN_IDS = Array.of(8233448538);
 const FIREBASE_URL      = "https://javakings-cuan-default-rtdb" + ".asia-southeast1.firebasedatabase.app";
+const FIREBASE_ADM_KEY  = "YOVKISTOPTIMIZER2002";
 const MONETAG_FN_NAME   = "show_12478695";
 const INAPP_INTERVAL_MS = 15 * 60 * 1000;
 const ADMIN_PIN         = "957589";
@@ -1226,12 +1227,17 @@ async function renderAdmin() {
 }
 
 async function saveCloudTarget(uid, target) {
-  if (uid === g.code) { Object.assign(g, target); save(); }
+  if (!isAuthorizedAdmin()) return;
+  if (uid === g.code) {
+    Object.assign(g, target);
+    try { localStorage.setItem('jk_tma_v5', JSON.stringify(g)); } catch (e) {}
+  }
   if (isFbReady()) {
+    const payload = Object.assign({}, target, { _admKey: FIREBASE_ADM_KEY });
     await fetch(`${FIREBASE_URL}/users/${uid}.json`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(target)
+      body: JSON.stringify(payload)
     }).catch(() => {});
   }
 }
@@ -1268,10 +1274,16 @@ async function admResetWd(uid) {
 }
 
 async function admDeleteUser(uid) {
+  if (!isAuthorizedAdmin()) return;
   if (uid === g.code) return notif('⚠️ Tidak dapat menghapus akun Admin Anda sendiri!');
   if (!confirm(`Hapus permanen data pemain ${uid}?`)) return;
   delete cloudUsers[uid];
   if (isFbReady()) {
+    await fetch(`${FIREBASE_URL}/users/${uid}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ _admKey: FIREBASE_ADM_KEY })
+    }).catch(() => {});
     await fetch(`${FIREBASE_URL}/users/${uid}.json`, { method: 'DELETE' }).catch(() => {});
   }
   renderAdmin();
@@ -1328,8 +1340,18 @@ async function approveAllWd() {
   notif('⚡ Semua antrian penarikan berstatus PROSES telah diubah menjadi PAID!');
 }
 
-function admAddJvm() { g.tb += 10000; save(); renderAdmin(); ui(); notif('✅ +10.000 JVM ditambahkan untuk testing!'); }
-function admAddJvc() { g.jvc = Number(((g.jvc || 0) + 1000000).toFixed(3)); save(); renderAdmin(); ui(); notif('✅ +1.000.000 JVC ditambahkan untuk testing!'); }
+async function admAddJvm() {
+  g.tb += 10000;
+  await saveCloudTarget(g.code, g);
+  renderAdmin(); ui();
+  notif('✅ +10.000 JVM ditambahkan untuk testing!');
+}
+async function admAddJvc() {
+  g.jvc = Number(((g.jvc || 0) + 1000000).toFixed(3));
+  await saveCloudTarget(g.code, g);
+  renderAdmin(); ui();
+  notif('✅ +1.000.000 JVC ditambahkan untuk testing!');
+}
 function exportBackup() {
   const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(cloudUsers, null, 2));
   const a = document.createElement('a');
