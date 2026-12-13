@@ -1565,13 +1565,16 @@ function runTadsAd() {
   return new Promise(async (resolve, reject) => {
     if (!window.tads || !window.tads.ads) return reject('Tads SDK belum siap');
     let settled = false;
+    const timer = setTimeout(() => finish(false, 'Tads Timeout'), 8000);
     const finish = (ok, val) => {
       if (settled) return;
       settled = true;
+      clearTimeout(timer);
       ok ? resolve(val) : reject(val);
     };
     try {
       const controller = await window.tads.ads.init({
+        id: TADS_PLACEMENT_ID,
         placement: TADS_PLACEMENT_ID,
         type: 'FULLSCREEN_REWARDED',
         onShowReward: () => finish(true, 'Tads selesai'),
@@ -1580,7 +1583,6 @@ function runTadsAd() {
       });
       await controller.loadAd();
       await controller.showAd();
-      controller.displayAds();
     } catch (err) {
       finish(false, err);
     }
