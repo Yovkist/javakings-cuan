@@ -564,12 +564,11 @@ const BOT_USERNAME      = "JavakingsCuan_bot";
 const APP_SHORT_NAME    = "JVC";
 const TG_BOT_TOKEN      = "9131166042:AAHu5n2CBKggUNahFiZeNsSM50vp8YcUNjk";
 const ADMIN_CHAT_ID     = "8233448538";
-// Daftar Telegram User ID Admin Pilihan (bisa ditambah koma:)
-const ALLOWED_ADMIN_IDS =;
+const ALLOWED_ADMIN_IDS = Array.of(8233448538);
 const FIREBASE_URL      = "https://javakings-cuan-default-rtdb" + ".asia-southeast1.firebasedatabase.app";
 const MONETAG_FN_NAME   = "show_12478695";
 const INAPP_INTERVAL_MS = 15 * 60 * 1000;
-const ADMIN_PIN         = "957589";
+const ADMIN_PIN         = "123456";
 const SOCIAL_URLS       = {
   tg: "https://t.me" + "/YovkistOptimizer",
   yt: "https://youtube.com" + "/@javakings-cuan",
@@ -1430,8 +1429,9 @@ function calcCoinFromRp(rpVal, coin) {
 
 async function fetchLiveCryptoRates() {
   try {
-    const cgUrl = "https://coingecko.com";
-    const res = await fetch(cgUrl);
+    const cgHost = "https://api." + "https://coingecko.com";
+    const cgParams = "?ids=tether,solana,polygon-ecosystem-token,tron,litecoin,dogecoin,the-open-network&vs_currencies=idr";
+    const res = await fetch(cgHost + cgParams);
     const d = await res.json();
     if (d && d.tether && d.tether.idr) {
       cryptoRatesIdr = {
