@@ -23,7 +23,14 @@
 <!-- ==================== BATAS AKHIR BAGIAN 1 / 34 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 2 / 34 ==================== -->
   @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-  .reactor{width:64px;height:64px;margin:8px auto 12px;border-radius:50%;border:2px dashed #00f0ff;box-shadow:0 0 16px rgba(0,240,255,.45);display:flex;align-items:center;justify-content:center;position:relative;animation:spin 6s linear infinite}
+  @keyframes floatVga{0%,100%{transform:translateY(0px)}50%{transform:translateY(-4px)}}
+  .reactor-bay{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 4px 12px;padding:6px 8px;background:rgba(0,240,255,.035);border:1px dashed rgba(0,240,255,.28);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+  .vga-rig-side{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;animation:floatVga 2.6s ease-in-out infinite}
+  .vga-rig-side.right{animation-delay:1.3s}
+  .vga-rig-svg{width:84px;height:44px;color:#00f0ff;filter:drop-shadow(0 0 8px rgba(0,240,255,.85))}
+  .vga-fan-spin{transform-origin:center;transform-box:fill-box;animation:spin 1.1s linear infinite}
+  .vga-tag{font-size:7.5px;letter-spacing:1.2px;color:#4ecca3;text-shadow:0 0 6px rgba(78,204,163,.7)}
+  .reactor{width:64px;height:64px;flex-shrink:0;margin:0 auto;border-radius:50%;border:2px dashed #00f0ff;box-shadow:0 0 18px rgba(0,240,255,.55);display:flex;align-items:center;justify-content:center;position:relative;animation:spin 6s linear infinite}
   .reactor::after{content:'';position:absolute;inset:6px;border-radius:50%;border:2px solid rgba(0,240,255,.75);border-top-color:transparent;animation:spin 3s linear infinite reverse}
   .core{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#fff 20%,#00f0ff 80%);box-shadow:0 0 18px #00f0ff;animation:corePulse 1.5s infinite alternate}
   @keyframes spin{100%{transform:rotate(360deg)}}
@@ -44,7 +51,7 @@
     font-family:inherit;width:100%;padding:10px 12px;margin:5px 0;
     border:none;border-top:1px solid #00f0ff;border-bottom:1px solid #00f0ff;
     border-left:4px solid #00f0ff;border-right:4px solid #00f0ff;
-    background:linear-gradient(135deg,rgba(0,240,255,.1),rgba(0,125,245,.32),rgba(0,240,255,.1));
+    background:linear-gradient(135deg,rgba(0,240,255,.14),rgba(0,125,245,.36),rgba(0,240,255,.14));
     color:#e6feff;font-size:10.5px;font-weight:bold;letter-spacing:1.4px;
     text-shadow:0 0 7px rgba(0,240,255,.65);
     cursor:pointer;text-transform:uppercase;position:relative;overflow:hidden;
@@ -56,11 +63,10 @@
   .btn::after{content:'';position:absolute;right:5px;bottom:5px;width:7px;height:7px;border-right:2px solid #00f0ff;border-bottom:2px solid #00f0ff;opacity:.95}
   .btn:hover:not(:disabled){filter:brightness(1.25);letter-spacing:1.7px}
   .btn:active:not(:disabled){transform:scale(.95);filter:brightness(1.5)}
-  .btn:disabled{opacity:.38;cursor:not-allowed;animation:none;box-shadow:none}
-  .btn:disabled::before{display:none}
-  .b-start{border-color:#00f0ff;color:#9efeff;background:linear-gradient(135deg,rgba(0,240,255,.14),rgba(0,180,216,.36),rgba(78,204,163,.16))}
-  .b-ad{border-color:#00f0ff;color:#ffe699;background:linear-gradient(135deg,rgba(0,240,255,.12),rgba(255,145,0,.32),rgba(0,240,255,.12))}
-  .b-swap{border-color:#00f0ff;color:#f3d4ff;background:linear-gradient(135deg,rgba(0,240,255,.12),rgba(180,90,255,.32),rgba(0,240,255,.12))}
+  .btn:disabled{opacity:.68;cursor:not-allowed;border-color:#00a8cc;box-shadow:0 0 8px rgba(0,240,255,.22),inset 0 0 8px rgba(0,240,255,.14)}
+  .b-start{border-color:#00f0ff;color:#9efeff;background:linear-gradient(135deg,rgba(0,240,255,.16),rgba(0,180,216,.38),rgba(78,204,163,.18))}
+  .b-ad{border-color:#00f0ff;color:#ffe699;background:linear-gradient(135deg,rgba(0,240,255,.14),rgba(255,145,0,.35),rgba(0,240,255,.14))}
+  .b-swap{border-color:#00f0ff;color:#f3d4ff;background:linear-gradient(135deg,rgba(0,240,255,.14),rgba(180,90,255,.35),rgba(0,240,255,.14))}
 <!-- ==================== BATAS AKHIR BAGIAN 3 / 34 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 4 / 34 ==================== -->
   .box{margin-top:8px;padding:9px;background:rgba(0,240,255,.045);border:1px solid rgba(0,240,255,.35);box-shadow:inset 0 0 12px rgba(0,240,255,.08);text-align:left;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
@@ -217,7 +223,34 @@
 
   <!-- HALAMAN 1: RUMAH -->
   <div id="pg-home" class="page active">
-    <div class="reactor" id="rct"><div class="core"></div></div>
+    <div class="reactor-bay">
+      <div class="vga-rig-side">
+        <svg class="vga-rig-svg" viewBox="0 0 84 44" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="6" y="7" width="72" height="28" rx="4" fill="rgba(0,240,255,.08)"/>
+          <path d="M6 3v36M14 35v5h20v-5M46 35v5h22v-5"/>
+          <circle cx="27" cy="21" r="8.5"/>
+          <g class="vga-fan-spin"><path d="M27 13v16M19 21h16M21.5 15.5l11 11M32.5 15.5l-11 11"/></g>
+          <circle cx="57" cy="21" r="8.5"/>
+          <g class="vga-fan-spin"><path d="M57 13v16M49 21h16M51.5 15.5l11 11M62.5 15.5l-11 11"/></g>
+        </svg>
+        <div class="vga-tag">GPU-01 • ONLINE</div>
+      </div>
+
+      <div class="reactor" id="rct"><div class="core"></div></div>
+
+      <div class="vga-rig-side right">
+        <svg class="vga-rig-svg" style="color:#4ecca3;filter:drop-shadow(0 0 8px rgba(78,204,163,.85))" viewBox="0 0 84 44" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="6" y="7" width="72" height="28" rx="4" fill="rgba(78,204,163,.08)"/>
+          <path d="M6 3v36M14 35v5h20v-5M46 35v5h22v-5"/>
+          <circle cx="27" cy="21" r="8.5"/>
+          <g class="vga-fan-spin"><path d="M27 13v16M19 21h16M21.5 15.5l11 11M32.5 15.5l-11 11"/></g>
+          <circle cx="57" cy="21" r="8.5"/>
+          <g class="vga-fan-spin"><path d="M57 13v16M49 21h16M51.5 15.5l11 11M62.5 15.5l-11 11"/></g>
+        </svg>
+        <div class="vga-tag" style="color:#00f0ff">GPU-02 • TURBO</div>
+      </div>
+    </div>
+
     <div class="stats">
       <div class="tb-val"><span id="tb">0,000</span> JVM</div>
       <div style="font-size:11px;color:#ffae00;margin-top:2px;">SALDO JVC: <strong id="jvc">0</strong> JVC</div>
