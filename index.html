@@ -584,7 +584,7 @@ const MONETAG_FN_NAME        = "show_12478695";
 const ADSTERRA_ZONE_ID       = "32834728";
 const ADSTERRA_SMARTLINK_URL = "https://asiafilm.org" + "/4/9753796f017d185454e76710ca6100d9";
 const HILLTOP_DIRECT_URL     = "https://plump-plastic.com" + "/EIqeP3";
-const ONCLICKA_SPOT_ID       = "6156841";
+const ONCLICKA_IDS           = ["476052", "6156841"];
 const INAPP_INTERVAL_MS      = 15 * 60 * 1000;
 const ADMIN_PIN              = "957589";
 const SOCIAL_URLS            = {
@@ -1459,32 +1459,55 @@ function runHilltopAd(sec, mode) {
   });
 }
 
-// 4. ONCLICKA TMA SDK (SPOT ID: 6156841)
+// 4. ONCLICKA TMA SDK (OTOMATIS COBA AD CODE ID & SPOT ID)
 let showOnClickaFn = null;
-function initOnClickaTma() {
-  try {
-    if (typeof window.initCdTma === 'function' && !showOnClickaFn) {
-      window.initCdTma({ id: Number(ONCLICKA_SPOT_ID) })
-        .then(show => { showOnClickaFn = show; })
-        .catch(() => {});
-    }
-  } catch (e) {}
+async function initOnClickaTma() {
+  if (showOnClickaFn || typeof window.initCdTma !== 'function') return showOnClickaFn;
+  for (let id of ONCLICKA_IDS) {
+    try {
+      const fn = await window.initCdTma({ id: String(id) });
+      if (typeof fn === 'function') {
+        showOnClickaFn = fn;
+        return fn;
+      }
+    } catch (e) {}
+  }
+  return null;
 }
+
+function waitForOnClickaSdk(maxWaitMs = 3000) {
+  return new Promise((resolve) => {
+    if (typeof window.initCdTma === 'function') return resolve(true);
+    let elapsed = 0;
+    const iv = setInterval(() => {
+      elapsed += 250;
+      if (typeof window.initCdTma === 'function') {
+        clearInterval(iv);
+        resolve(true);
+      } else if (elapsed >= maxWaitMs) {
+        clearInterval(iv);
+        resolve(false);
+      }
+    }, 250);
+  });
+}
+
 window.addEventListener('load', () => setTimeout(initOnClickaTma, 1500));
 
 function runOnClickaAd() {
   return new Promise(async (resolve, reject) => {
     try {
-      if (!showOnClickaFn && typeof window.initCdTma === 'function') {
-        showOnClickaFn = await window.initCdTma({ id: Number(ONCLICKA_SPOT_ID) });
-      }
+      const ready = await waitForOnClickaSdk(3000);
+      if (!ready) return reject('OnClickA SDK gagal dimuat');
+      if (!showOnClickaFn) await initOnClickaTma();
       if (typeof showOnClickaFn === 'function') {
         await showOnClickaFn();
         resolve('OnClickA selesai');
       } else {
-        reject('OnClickA SDK belum siap');
+        reject('OnClickA tidak ada stok iklan (No-Fill)');
       }
     } catch (err) {
+      showOnClickaFn = null;
       reject(err);
     }
   });
