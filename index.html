@@ -568,7 +568,7 @@ const ALLOWED_ADMIN_IDS = Array.of(8233448538);
 const FIREBASE_URL      = "https://javakings-cuan-default-rtdb" + ".asia-southeast1.firebasedatabase.app";
 const MONETAG_FN_NAME   = "show_12478695";
 const INAPP_INTERVAL_MS = 15 * 60 * 1000;
-const ADMIN_PIN         = "123456";
+const ADMIN_PIN         = "957589";
 const SOCIAL_URLS       = {
   tg: "https://t.me" + "/YovkistOptimizer",
   yt: "https://youtube.com" + "/@javakings-cuan",
@@ -752,18 +752,75 @@ function getTodayStr() { return new Date().toLocaleDateString('en-CA'); }
 function getDailyWdCount() { return (g.wdDay === getTodayStr()) ? (g.wdCountToday || 0) : 0; }
 function notif(msg) { haptic('medium'); if (tg && tg.showAlert) tg.showAlert(msg); else alert(msg); }
 
-function beep(f1, f2, dur) {
+function getAudioCtx() {
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+}
+
+function playCyberFx(type = 'tap') {
   try {
-    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === 'suspended') ctx.resume();
-    let o = ctx.createOscillator(), gn = ctx.createGain();
-    o.connect(gn); gn.connect(ctx.destination);
-    o.frequency.setValueAtTime(f1, ctx.currentTime);
-    o.frequency.exponentialRampToValueAtTime(f2, ctx.currentTime + dur);
-    gn.gain.setValueAtTime(0.08, ctx.currentTime);
-    gn.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + dur);
-    o.start(); o.stop(ctx.currentTime + dur);
+    const ac = getAudioCtx();
+    const now = ac.currentTime;
+    const playTone = (fStart, fEnd, dur, wave = 'sine', vol = 0.07, delay = 0) => {
+      const o = ac.createOscillator();
+      const gn = ac.createGain();
+      o.type = wave;
+      o.frequency.setValueAtTime(fStart, now + delay);
+      o.frequency.exponentialRampToValueAtTime(Math.max(20, fEnd), now + delay + dur);
+      gn.gain.setValueAtTime(0.001, now + delay);
+      gn.gain.linearRampToValueAtTime(vol, now + delay + 0.015);
+      gn.gain.exponentialRampToValueAtTime(0.0001, now + delay + dur);
+      o.connect(gn);
+      gn.connect(ac.destination);
+      o.start(now + delay);
+      o.stop(now + delay + dur);
+    };
+
+    if (type === 'tap') {
+      playTone(880, 1480, 0.09, 'sine', 0.06, 0);
+      playTone(1320, 1980, 0.08, 'triangle', 0.04, 0.03);
+    } else if (type === 'powerup') {
+      playTone(220, 880, 0.35, 'sawtooth', 0.05, 0);
+      playTone(440, 1760, 0.4, 'sine', 0.07, 0.05);
+      playTone(880, 2200, 0.25, 'triangle', 0.05, 0.18);
+    } else if (type === 'mission') {
+      playTone(587.33, 587.33, 0.14, 'triangle', 0.08, 0);
+      playTone(880.00, 880.00, 0.14, 'triangle', 0.08, 0.09);
+      playTone(1174.66, 1174.66, 0.16, 'sine', 0.09, 0.18);
+      playTone(1760.00, 2093.00, 0.35, 'sine', 0.08, 0.27);
+    } else if (type === 'coin') {
+      playTone(1200, 1800, 0.12, 'sine', 0.07, 0);
+      playTone(1600, 2400, 0.18, 'triangle', 0.06, 0.07);
+    }
   } catch (e) {}
+}
+
+function beep(f1, f2, dur) {
+  if (dur >= 0.25) playCyberFx('mission');
+  else playCyberFx('tap');
+}
+
+function speakFemaleAI(text) {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const voices = window.speechSynthesis.getVoices();
+    const idFemale = voices.find(v => /id[-_]ID/i.test(v.lang) && /(female|wanita|gadis|google|damayanti|siti)/i.test(v.name))
+                  || voices.find(v => /id[-_]ID/i.test(v.lang))
+                  || voices.find(v => /(female|samantha|zira|google)/i.test(v.name));
+    if (idFemale) u.voice = idFemale;
+    u.lang = 'id-ID';
+    u.pitch = 1.28; // Nada suara cewek futuristik jernih
+    u.rate = 1.06;  // Tempo halus seperti asisten AI
+    u.volume = 0.95;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
 
 function isAuthorizedAdmin() {
@@ -778,7 +835,7 @@ function go(pg) {
   }
   haptic('light');
   inAdminMode = (pg === 'admin');
-  beep(750, 1250, 0.08);
+  playCyberFx('tap');
   document.querySelectorAll('.page').forEach(e => { e.style.display = ''; e.classList.remove('active'); });
   document.querySelectorAll('.nav-btn').forEach(e => e.classList.remove('act'));
   document.getElementById('pg-' + pg).classList.add('active');
@@ -954,14 +1011,15 @@ function soc(k) {
   if (g.soc[k]) return;
   let now = Date.now();
   if (g.socVerify[k] && now >= g.socVerify[k]) {
-    beep(300, 1200, 0.3);
+    playCyberFx('mission');
+    speakFemaleAI('Misi selesai. Bonus sembilan ratus sembilan puluh sembilan JVC telah ditambahkan.');
     g.soc[k] = true;
     g.jvc = Number(((g.jvc || 0) + 999).toFixed(3));
     save(); ui();
     notif('✅ Verifikasi Follow/Subscribe Berhasil! Anda mendapatkan +999 JVC.');
     return;
   }
-  beep(850, 1300, 0.08);
+  playCyberFx('tap');
   g.socVerify[k] = now + 10000;
   save(); ui();
   let u = SOCIAL_URLS[k] || 'https://t.me';
@@ -971,6 +1029,7 @@ function soc(k) {
 
 function setHzTab(tab) {
   haptic('light');
+  playCyberFx('tap');
   ['harian', 'mingguan', 'bulanan'].forEach(t => {
     document.getElementById('tab-' + t).classList.toggle('act', t === tab);
     document.getElementById('hz-' + t).classList.toggle('act', t === tab);
@@ -979,6 +1038,7 @@ function setHzTab(tab) {
 
 function setAdmTab(tab) {
   haptic('light');
+  playCyberFx('tap');
   ['players', 'refs', 'wd', 'vip'].forEach(t => {
     document.getElementById('atab-' + t).classList.toggle('act', t === tab);
     document.getElementById('asec-' + t).style.display = (t === tab) ? 'block' : 'none';
@@ -986,6 +1046,7 @@ function setAdmTab(tab) {
 }
 
 function tapTitle() {
+  playCyberFx('tap');
   if (!isAuthorizedAdmin()) return;
   if (++titleTaps >= 13) {
     titleTaps = 0;
@@ -998,8 +1059,14 @@ function openAdmin() {
     return notif('🚫 Akses Ditolak! Menu Admin hanya untuk akun Telegram pilihan.');
   }
   let pin = prompt('🔐 MASUKKAN PIN ADMIN:');
-  if (pin === ADMIN_PIN) { renderAdmin(); go('admin'); }
-  else if (pin !== null) { notif('❌ PIN Admin Salah!'); }
+  if (pin === ADMIN_PIN) {
+    playCyberFx('powerup');
+    speakFemaleAI('Selamat datang kembali, Komandan Admin.');
+    renderAdmin();
+    go('admin');
+  } else if (pin !== null) {
+    notif('❌ PIN Admin Salah!');
+  }
 }
 
 function filterAdminPlayers() {
@@ -1234,14 +1301,22 @@ function exportBackup() {
 }
 <!-- ==================== BATAS AKHIR BAGIAN 22 / 28 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 23 / 28 ==================== -->
-function startMining() { if (!g.banned && g.end <= Date.now()) { haptic('light'); beep(850, 1300, 0.08); watchAd(15, 'start', 0); } }
-function upgrade() { if (!g.banned && g.tb >= g.cost) { haptic('light'); beep(850, 1300, 0.08); watchAd(15, 'upgrade', 0); } }
-function swapJvm() { if (!g.banned && Math.floor(g.tb) >= 1) { haptic('light'); beep(850, 1300, 0.08); watchAd(15, 'swap', 0); } }
+function startMining() { if (!g.banned && g.end <= Date.now()) { haptic('light'); playCyberFx('tap'); watchAd(15, 'start', 0); } }
+function upgrade() { if (!g.banned && g.tb >= g.cost) { haptic('light'); playCyberFx('tap'); watchAd(15, 'upgrade', 0); } }
+function swapJvm() { if (!g.banned && Math.floor(g.tb) >= 1) { haptic('light'); playCyberFx('tap'); watchAd(15, 'swap', 0); } }
 
 function berikanHadiahIklan(mode, slotId) {
-  beep(150, 650, 0.3);
-  if (mode === 'boost') { mult = 3.99; boost = 30; }
-  if (mode === 'start') { g.end = Date.now() + JAM3; notif('▶️ Sesi Mining 3 Jam Dimulai!'); }
+  if (mode === 'boost') {
+    mult = 3.99; boost = 30;
+    playCyberFx('powerup');
+    speakFemaleAI('Mode turbo aktif. Kecepatan mining meningkat tiga ratus sembilan puluh sembilan persen.');
+  }
+  if (mode === 'start') {
+    g.end = Date.now() + JAM3;
+    playCyberFx('powerup');
+    speakFemaleAI('Sistem reaktor aktif. Sesi mining tiga jam dimulai.');
+    notif('▶️ Sesi Mining 3 Jam Dimulai!');
+  }
   if (mode === 'upgrade' && g.tb >= g.cost) {
     g.tb -= g.cost;
     if (g.coreLv === 0 || !g.coreResetAt || g.coreResetAt <= Date.now()) {
@@ -1254,6 +1329,8 @@ function berikanHadiahIklan(mode, slotId) {
       g.rate = Number((g.rate * 1.03).toFixed(4));
     }
     g.cost = Math.floor(g.cost * 1.5);
+    playCyberFx('powerup');
+    speakFemaleAI('Upgrade inti berhasil. Kecepatan mining meningkat.');
     notif('✅ UPGRADE CORE BERHASIL! Kecepatan dasar meningkat menjadi ' + g.rate.toFixed(2) + ' JVM/detik (Reset dalam 1 hari).');
   }
   if (mode === 'swap') {
@@ -1261,17 +1338,23 @@ function berikanHadiahIklan(mode, slotId) {
     if (amt >= 1) {
       let hasil = Number((amt * RATE_SWAP).toFixed(3));
       g.tb -= amt; g.jvc = Number(((g.jvc || 0) + hasil).toFixed(3));
+      playCyberFx('coin');
+      speakFemaleAI('Konversi selesai. Saldo JVC Anda telah bertambah.');
       notif('✅ Berhasil tukar ' + amt + ' JVM menjadi ' + hasil + ' JVC!');
     }
   }
   if (mode === 'jvc') {
     g.jvc = Number(((g.jvc || 0) + 139).toFixed(3));
     g.adCd[slotId] = Date.now() + AD_COOLDOWN_MS;
+    playCyberFx('mission');
+    speakFemaleAI('Misi selesai. Hadiah seratus tiga puluh sembilan JVC diterima.');
     notif('📺 REWARD CLAIM! +139 JVC berhasil ditambahkan.');
   }
   if (mode === 'vip_jvc') {
     g.jvc = Number(((g.jvc || 0) + 999).toFixed(3));
     g.adCd[slotId] = Date.now() + (10 * 60 * 1000);
+    playCyberFx('mission');
+    speakFemaleAI('Misi VIP selesai. Hadiah sembilan ratus sembilan puluh sembilan JVC diterima.');
     notif('👑 VIP REWARD CLAIM! +999 JVC berhasil ditambahkan.');
   }
   save(); ui();
@@ -1706,6 +1789,9 @@ function tarikWd() {
   if (!g.wdHistory) g.wdHistory = [];
   g.wdHistory.push({ id: wdId, ew: ew, rek: rek, rp: rpDisplay, jvcAmt: amt, status: 'PROSES' });
   save(); renderLists(); ui();
+
+  playCyberFx('mission');
+  speakFemaleAI('Pengajuan penarikan berhasil dikirim. Mohon tunggu proses verifikasi.');
 
   sendAdminTg(
     "💸 PENGAJUAN PENARIKAN BARU!\n" +
