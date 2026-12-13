@@ -778,20 +778,20 @@ function playCyberFx(type = 'tap') {
     };
 
     if (type === 'tap') {
-      playTone(880, 1480, 0.09, 'sine', 0.06, 0);
-      playTone(1320, 1980, 0.08, 'triangle', 0.04, 0.03);
+      playTone(960, 1680, 0.08, 'sine', 0.06, 0);
+      playTone(1440, 2160, 0.07, 'triangle', 0.04, 0.025);
     } else if (type === 'powerup') {
-      playTone(220, 880, 0.35, 'sawtooth', 0.05, 0);
-      playTone(440, 1760, 0.4, 'sine', 0.07, 0.05);
-      playTone(880, 2200, 0.25, 'triangle', 0.05, 0.18);
+      playTone(260, 1040, 0.3, 'sawtooth', 0.05, 0);
+      playTone(520, 2080, 0.35, 'sine', 0.07, 0.04);
+      playTone(1040, 2480, 0.22, 'triangle', 0.05, 0.14);
     } else if (type === 'mission') {
-      playTone(587.33, 587.33, 0.14, 'triangle', 0.08, 0);
-      playTone(880.00, 880.00, 0.14, 'triangle', 0.08, 0.09);
-      playTone(1174.66, 1174.66, 0.16, 'sine', 0.09, 0.18);
-      playTone(1760.00, 2093.00, 0.35, 'sine', 0.08, 0.27);
+      playTone(659.25, 659.25, 0.12, 'triangle', 0.08, 0);
+      playTone(987.77, 987.77, 0.12, 'triangle', 0.08, 0.07);
+      playTone(1318.51, 1318.51, 0.14, 'sine', 0.09, 0.14);
+      playTone(1975.53, 2349.32, 0.3, 'sine', 0.08, 0.21);
     } else if (type === 'coin') {
-      playTone(1200, 1800, 0.12, 'sine', 0.07, 0);
-      playTone(1600, 2400, 0.18, 'triangle', 0.06, 0.07);
+      playTone(1320, 1980, 0.1, 'sine', 0.07, 0);
+      playTone(1760, 2640, 0.15, 'triangle', 0.06, 0.05);
     }
   } catch (e) {}
 }
@@ -801,26 +801,36 @@ function beep(f1, f2, dur) {
   else playCyberFx('tap');
 }
 
-let aiVoiceAudio = null;
 function speakFemaleAI(text) {
   try {
-    if (aiVoiceAudio) { aiVoiceAudio.pause(); aiVoiceAudio = null; }
-    const ttsUrl = "https://translate.google" + ".com/translate_tts?ie=UTF-8&tl=id&client=tw-ob&q=" + encodeURIComponent(text);
-    aiVoiceAudio = new Audio(ttsUrl);
-    aiVoiceAudio.playbackRate = 1.08;
-    aiVoiceAudio.volume = 1.0;
-    aiVoiceAudio.play().catch(() => {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      const voices = window.speechSynthesis.getVoices();
-      const femaleFallback = voices.find(v => /(female|samantha|victoria|karen|zira|aria|jenny|google us english)/i.test(v.name));
-      if (femaleFallback) u.voice = femaleFallback;
-      u.pitch = 1.45;
-      u.rate = 1.05;
-      window.speechSynthesis.speak(u);
-    });
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+
+    let enLine = "Mission complete. Reward claimed!";
+    const t = (text || '').toLowerCase();
+    if (t.includes('turbo')) enLine = "Hyperdrive activated! Speed boosted to maximum!";
+    else if (t.includes('reaktor') || t.includes('mining')) enLine = "Reactor online! Mining sequence initiated!";
+    else if (t.includes('upgrade')) enLine = "Core upgraded! Hashrate amplified!";
+    else if (t.includes('konversi')) enLine = "Conversion complete! Balance updated!";
+    else if (t.includes('vip')) enLine = "VIP mission complete! Mega reward unlocked!";
+    else if (t.includes('penarikan')) enLine = "Withdrawal request transmitted! Processing now!";
+    else if (t.includes('komandan')) enLine = "Welcome back, Commander!";
+
+    const u = new SpeechSynthesisUtterance(enLine);
+    const voices = window.speechSynthesis.getVoices();
+    const femaleAI = voices.find(v => /(zira|aria|jenny|samantha|victoria|karen|google us english|female)/i.test(v.name) && !/(david|mark|andika|male)/i.test(v.name))
+                  || voices.find(v => /en[-_]US/i.test(v.lang) && !/(david|mark|male)/i.test(v.name));
+    if (femaleAI) u.voice = femaleAI;
+    u.lang = 'en-US';
+    u.pitch = 1.32; // Nada robot cewek jernih & manis
+    u.rate = 1.22;  // Tempo cepat futuristik
+    u.volume = 1.0;
+    window.speechSynthesis.speak(u);
   } catch (e) {}
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
 
 function isAuthorizedAdmin() {
