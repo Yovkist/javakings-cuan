@@ -1536,7 +1536,7 @@ function jalankanModalTimer(sec, mode, onDone) {
   }, 1000);
 }
 
-// ROTASI 4 ARAH (MONETAG -> ADSTERRA -> HILLTOPADS -> ONCLICKA) + AUTO FALLBACK
+// ROTASI 4 ARAH (ONCLICKA PERTAMA -> MONETAG -> ADSTERRA -> HILLTOPADS)
 async function watchAd(sec, mode, slotId) {
   if (g.banned) return;
   if (mode === 'vip_jvc' && !(g.vipEnd && g.vipEnd > Date.now())) {
@@ -1545,14 +1545,14 @@ async function watchAd(sec, mode, slotId) {
   if ((mode === 'jvc' || mode === 'vip_jvc') && (g.adCd[slotId] || 0) > Date.now()) return;
 
   const jaringan = [
+    () => runOnClickaAd(),
     () => runMonetagAd(),
     () => runAdsterraAd(sec, mode),
-    () => runHilltopAd(sec, mode),
-    () => runOnClickaAd()
+    () => runHilltopAd(sec, mode)
   ];
 
-  let turn = parseInt(localStorage.getItem('jk_ad_turn') || '0', 10) % jaringan.length;
-  localStorage.setItem('jk_ad_turn', String((turn + 1) % jaringan.length));
+  let turn = parseInt(localStorage.getItem('jk_ad_turn_v2') || '0', 10) % jaringan.length;
+  localStorage.setItem('jk_ad_turn_v2', String((turn + 1) % jaringan.length));
 
   for (let i = 0; i < jaringan.length; i++) {
     const idx = (turn + i) % jaringan.length;
