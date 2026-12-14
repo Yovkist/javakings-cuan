@@ -1589,7 +1589,7 @@ async function testSingleAd(net) {
   }
 }
 // ==================== BATAS AKHIR BAGIAN 28 / 34 ====================
-// ==================== BATAS AWAL BAGIAN 29 / 34 ====================
+<!-- ==================== BATAS AWAL BAGIAN 29 / 34 ==================== -->
 function startMining() { if (!g.banned && g.end <= Date.now()) { haptic('light'); playCyberFx('tap'); watchAd(10, 'start', 0); } }
 function upgrade() { if (!g.banned && g.tb >= g.cost) { haptic('light'); playCyberFx('tap'); watchAd(10, 'upgrade', 0); } }
 function swapJvm() { if (!g.banned && Math.floor(g.tb) >= 1) { haptic('light'); playCyberFx('tap'); watchAd(10, 'swap', 0); } }
@@ -1667,14 +1667,12 @@ function runTadsAd() {
     };
     try {
       const controller = await window.tads.ads.init({
-        id: TADS_PLACEMENT_ID,
         placement: TADS_PLACEMENT_ID,
         type: 'FULLSCREEN_REWARDED',
         onShowReward: () => finish(true, 'Tads selesai'),
         onClickReward: () => finish(true, 'Tads diklik'),
         onAdsNotFound: () => finish(false, 'Tads No-Fill')
       });
-      await controller.loadAd();
       await controller.showAd();
     } catch (err) {
       finish(false, err);
@@ -1704,7 +1702,7 @@ function runAdsterraAd(sec, mode) {
     jalankanModalTimer(Math.min(sec, 10), mode, resolve, targetUrl);
   });
 }
-// ==================== BATAS AKHIR BAGIAN 29 / 34 ====================
+<!-- ==================== BATAS AKHIR BAGIAN 29 / 34 ==================== -->
 // ==================== BATAS AWAL BAGIAN 30 / 34 ====================
 // 4. HILLTOPADS DIRECTLINK
 function runHilltopAd(sec, mode) {
@@ -1905,8 +1903,8 @@ function calcCoinFromRp(rpVal, coin) {
 
 async function fetchLiveCryptoRates() {
   try {
-    const cgHost = "https://api." + "https://coingecko.com";
-    const cgParams = "?ids=tether,solana,polygon-ecosystem-token,tron,litecoin,dogecoin,the-open-network&vs_currencies=idr";
+     const cgHost = "https://coingecko.com";
+ const cgParams = "?ids=tether,solana,polygon-ecosystem-token,tron,litecoin,dogecoin,the-open-network&vs_currencies=idr";
     const res = await fetch(cgHost + cgParams);
     const d = await res.json();
     if (d && d.tether && d.tether.idr) {
