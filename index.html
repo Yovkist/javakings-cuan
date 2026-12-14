@@ -1669,7 +1669,7 @@ function upgrade() { if (!g.banned && g.tb >= g.cost) { haptic('light'); playCyb
 function swapJvm() { if (!g.banned && Math.floor(g.tb) >= 1) { haptic('light'); playCyberFx('tap'); watchAd(10, 'swap', 0); } }
 
 // ================= SISTEM DAILY 7 HARI & JARVIS SPIN 9 SEKTOR =================
-const DAILY_REWARDS =;
+const DAILY_REWARDS = new Array(99, 199, 399, 999, 1999, 3999, 9999);
 const SPIN_ITEMS = [
   { label: '⚡ SPEEDBOOST 399% (3 MENIT)', type: 'boost3m', val: 180, w: 18 },
   { label: '+139 JVC',                     type: 'jvc',     val: 139, w: 24 },
@@ -1999,6 +1999,8 @@ function runOnClickaAd() {
 function jalankanModalTimer(sec, mode, onDone, reopenUrl = '') {
   let m = document.getElementById('modal'), t = document.getElementById('ad-t'), c = sec;
   const titles = {
+    daily_checkin: '📅 ABSEN HARIAN (+99 ~ +9.999 JVC)',
+    jarvis_spin: '🎡 JARVIS REACTOR SPIN (JACKPOT 99.999 JVC)',
     jvc: '🎯 MISI HARIAN (+139 JVC)',
     vip_jvc: '👑 MISI VIP ELITE (+999 JVC)',
     boost: '⚡ SPEEDBOOST 399% (30s)',
