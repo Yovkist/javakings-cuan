@@ -267,6 +267,38 @@
   @keyframes jkGlow{0%,100%{box-shadow:0 0 8px #00f0ff}50%{box-shadow:0 0 18px #e056fd}}
   .jk-banner-box{display:flex;align-items:center;gap:10px;padding:8px;background:linear-gradient(125deg,#061830,#1c0a38);border:1px solid #00f0ff;border-radius:8px;cursor:pointer;text-align:left;animation:jkGlow 2s infinite}
   #pg-home.active ~ #adcash-sponsor-wrap, #pg-admin.active ~ #adcash-sponsor-wrap { display: none !important; }
+
+  /* JARVIS REACTOR SPIN HUD (9 SEKTOR) */
+  .jarvis-wrap{position:relative;width:214px;height:214px;margin:10px auto;display:flex;align-items:center;justify-content:center}
+  .jarvis-ring-outer{position:absolute;inset:0;border-radius:50%;border:2px dashed #00f0ff;box-shadow:0 0 18px rgba(0,240,255,.55);animation:spin 10s linear infinite}
+  .jarvis-ring-inner{position:absolute;inset:8px;border-radius:50%;border:1.5px solid rgba(255,174,0,.65);border-top-color:transparent;border-bottom-color:transparent;animation:spin 5s linear infinite reverse;pointer-events:none}
+  .jarvis-pointer{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:17px solid #ffae00;filter:drop-shadow(0 0 8px #ffae00);z-index:10}
+  .jarvis-wheel{
+    width:186px;height:186px;border-radius:50%;border:3px solid #00f0ff;
+    box-shadow:inset 0 0 22px rgba(0,0,0,.9),0 0 16px rgba(0,240,255,.65);
+    background:conic-gradient(
+      #004d40 0deg 40deg,
+      #062846 40deg 80deg,
+      #1a1040 80deg 120deg,
+      #0b486b 120deg 160deg,
+      #062846 160deg 200deg,
+      #0b486b 200deg 240deg,
+      #2b1a00 240deg 280deg,
+      #1a1040 280deg 320deg,
+      #4a0757 320deg 360deg
+    );
+    transition:transform 4.3s cubic-bezier(.14,.86,.22,1);position:relative
+  }
+  .jarvis-core-btn{
+    position:absolute;width:64px;height:64px;border-radius:50%;
+    background:radial-gradient(circle,#fff 10%,#00f0ff 55%,#02182b 95%);
+    border:2px solid #fff;box-shadow:0 0 22px #00f0ff;
+    color:#02060d;font-family:'Orbitron',sans-serif;font-weight:900;font-size:9.5px;
+    cursor:pointer;z-index:9;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1
+  }
+  .jarvis-core-btn:disabled{opacity:.6;cursor:not-allowed}
+  .spin-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:8px;margin-top:8px;text-align:left}
+  .spin-tag{padding:3px 4px;background:rgba(0,240,255,.08);border-left:2px solid #00f0ff;color:#e6feff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -498,13 +530,52 @@
   <!-- HALAMAN 4: MISI -->
   <div id="pg-iklan" class="page">
     <div class="box" style="text-align:center">
-      <div class="b-title">🎯 PUSAT MISI HARIAN (+139 JVC • RESET 30 MENIT)</div>
-      <div style="font-size:12px;color:#ffae00;margin-bottom:7px">SALDO JVC: <strong id="jvc-ad">0</strong> JVC</div>
-      <div class="grid2" id="ad-grid"></div>
+      <div class="b-title">🎯 COMMAND CENTER MISI • <strong id="jvc-ad" style="color:#ffae00">0</strong> JVC</div>
+      <div class="grid3" style="margin-bottom:8px">
+        <button class="hz-tab act" id="mtab-daily" onclick="setMisiTab('daily')">📅 DAILY</button>
+        <button class="hz-tab" id="mtab-iklan" onclick="setMisiTab('iklan')">🎬 IKLAN</button>
+        <button class="hz-tab" id="mtab-spin" onclick="setMisiTab('spin')">🎡 SPIN</button>
+      </div>
 
-      <div class="b-title" style="color:#00f0ff;margin-top:10px">👑 MISI VIP ELITE (+999 JVC • RESET 10 MENIT)</div>
-      <div style="font-size:9px;color:#70d6ff;margin-bottom:6px">Khusus Operator Aktif Paket Upgrade-HZ / VIP</div>
-      <div class="grid2" id="vip-ad-grid"></div>
+      <!-- SUB-TAB 1: DAILY CHECK-IN 7 HARI -->
+      <div id="msec-daily">
+        <div style="font-size:9px;color:#70d6ff;margin-bottom:6px">ABSEN 7 HARI BERUNTUN • RESET OTOMATIS KE HARI 1</div>
+        <div class="grid3" id="daily-grid" style="margin-bottom:8px"></div>
+        <button class="btn b-start" id="btn-daily-claim" onclick="claimDailyCheckin()">🎁 KLAIM ABSEN HARI INI</button>
+      </div>
+
+      <!-- SUB-TAB 2: MISI IKLAN -->
+      <div id="msec-iklan" style="display:none">
+        <div style="font-size:9px;color:#ffae00;margin-bottom:6px">MISI REGULER (+139 JVC • RESET 30 MENIT)</div>
+        <div class="grid2" id="ad-grid"></div>
+        <div class="b-title" style="color:#00f0ff;margin-top:10px">👑 MISI VIP ELITE (+999 JVC • RESET 10 MENIT)</div>
+        <div style="font-size:9px;color:#70d6ff;margin-bottom:6px">Khusus Operator Aktif Paket Upgrade-HZ / VIP</div>
+        <div class="grid2" id="vip-ad-grid"></div>
+      </div>
+
+      <!-- SUB-TAB 3: JARVIS REACTOR SPIN (9 SEKTOR) -->
+      <div id="msec-spin" style="display:none">
+        <div style="font-size:9.5px;color:#4ecca3;font-weight:bold">⚡ JARVIS REACTOR SPIN • JACKPOT 99.999 JVC ⚡</div>
+        <div class="jarvis-wrap">
+          <div class="jarvis-ring-outer"></div>
+          <div class="jarvis-ring-inner"></div>
+          <div class="jarvis-pointer"></div>
+          <div class="jarvis-wheel" id="jarvis-wheel"></div>
+          <button class="jarvis-core-btn" id="btn-jarvis-spin" onclick="startJarvisSpin()">CORE<br>SPIN</button>
+        </div>
+        <div id="spin-status" style="font-size:9.5px;color:#ffae00;margin-top:4px">Tonton 1x Iklan untuk memutar Reaktor!</div>
+        <div class="spin-legend">
+          <div class="spin-tag" style="border-color:#4ecca3;color:#4ecca3">⚡ Boost 3M</div>
+          <div class="spin-tag">🔹 +139 JVC</div>
+          <div class="spin-tag">🟣 +399 JVM</div>
+          <div class="spin-tag">🔹 +999 JVC</div>
+          <div class="spin-tag">🔹 +1.399 JVC</div>
+          <div class="spin-tag">🔹 +3.999 JVC</div>
+          <div class="spin-tag" style="border-color:#38bdf8;color:#7ef9ff">💎 +9.999 JVM</div>
+          <div class="spin-tag" style="border-color:#ffae00;color:#ffe082">🔥 +19.999 JVC</div>
+          <div class="spin-tag" style="border-color:#e056fd;color:#f3d4ff">👑 99.999 JVC</div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1597,6 +1668,130 @@ function startMining() { if (!g.banned && g.end <= Date.now()) { haptic('light')
 function upgrade() { if (!g.banned && g.tb >= g.cost) { haptic('light'); playCyberFx('tap'); watchAd(10, 'upgrade', 0); } }
 function swapJvm() { if (!g.banned && Math.floor(g.tb) >= 1) { haptic('light'); playCyberFx('tap'); watchAd(10, 'swap', 0); } }
 
+// ================= SISTEM DAILY 7 HARI & JARVIS SPIN 9 SEKTOR =================
+const DAILY_REWARDS =;
+const SPIN_ITEMS = [
+  { label: '⚡ SPEEDBOOST 399% (3 MENIT)', type: 'boost3m', val: 180, w: 18 },
+  { label: '+139 JVC',                     type: 'jvc',     val: 139, w: 24 },
+  { label: '+399 JVM',                     type: 'jvm',     val: 399, w: 20 },
+  { label: '+999 JVC',                     type: 'jvc',     val: 999, w: 15 },
+  { label: '+1.399 JVC',                   type: 'jvc',     val: 1399, w: 10 },
+  { label: '+3.999 JVC',                   type: 'jvc',     val: 3999, w: 6 },
+  { label: '💎 +9.999 JVM',                type: 'jvm',     val: 9999, w: 4 },
+  { label: '🔥 +19.999 JVC',               type: 'jvc',     val: 19999, w: 2.5 },
+  { label: '👑 MEGA JACKPOT +99.999 JVC',  type: 'jvc',     val: 99999, w: 0.5 }
+];
+
+let wheelDeg = 0;
+let isSpinning = false;
+
+function setMisiTab(tab) {
+  haptic('light');
+  playCyberFx('tap');
+  ['daily', 'iklan', 'spin'].forEach(t => {
+    const btn = document.getElementById('mtab-' + t);
+    const sec = document.getElementById('msec-' + t);
+    if (btn) btn.classList.toggle('act', t === tab);
+    if (sec) sec.style.display = (t === tab) ? 'block' : 'none';
+  });
+  if (tab === 'daily') renderDailyGrid();
+}
+
+function renderDailyGrid() {
+  const grid = document.getElementById('daily-grid');
+  const btn = document.getElementById('btn-daily-claim');
+  if (!grid || !btn) return;
+
+  const today = getTodayStr();
+  let dayIdx = Number(g.dailyStreak || 0);
+  if (dayIdx >= 7 && g.lastDailyDate !== today) dayIdx = 0;
+
+  const claimedToday = (g.lastDailyDate === today);
+
+  grid.innerHTML = DAILY_REWARDS.map((rew, idx) => {
+    const isDone = idx < dayIdx;
+    const isCurrent = (idx === dayIdx && !claimedToday);
+    const isDay7 = (idx === 6);
+    let style = isDone
+      ? 'border-color:#4ecca3;color:#4ecca3;opacity:0.65;'
+      : (isCurrent ? 'border-color:#ffae00;color:#ffe082;box-shadow:0 0 12px rgba(255,174,0,.6);' : '');
+    if (isDay7) style += 'grid-column: span 3;';
+    return `<div class="pkg-btn" style="${style}cursor:default">
+      <div style="font-size:8.5px">HARI ${idx + 1} ${isDone ? '✓' : (isDay7 ? '👑' : '')}</div>
+      <strong style="font-size:10px">+${rew.toLocaleString('id-ID')} JVC</strong>
+    </div>`;
+  }).join('');
+
+  if (claimedToday) {
+    btn.disabled = true;
+    btn.innerText = '✓ ABSEN HARI INI SELESAI (KEMBALI BESOK)';
+  } else {
+    btn.disabled = false;
+    btn.innerText = `🎁 KLAIM HARI ${dayIdx + 1} (+${DAILY_REWARDS[dayIdx].toLocaleString('id-ID')} JVC)`;
+  }
+}
+
+function claimDailyCheckin() {
+  if (g.banned || g.lastDailyDate === getTodayStr()) return;
+  haptic('medium');
+  playCyberFx('tap');
+  watchAd(10, 'daily_checkin', 0);
+}
+
+function startJarvisSpin() {
+  if (g.banned || isSpinning) return;
+  haptic('medium');
+  playCyberFx('tap');
+  watchAd(10, 'jarvis_spin', 0);
+}
+
+function executeJarvisWheel() {
+  isSpinning = true;
+  const btn = document.getElementById('btn-jarvis-spin');
+  const stEl = document.getElementById('spin-status');
+  const wheel = document.getElementById('jarvis-wheel');
+  if (btn) btn.disabled = true;
+  if (stEl) stEl.innerText = '🌀 REAKTOR BERPUTAR... MENGUNCI HADIAH...';
+
+  const totalW = SPIN_ITEMS.reduce((a, b) => a + b.w, 0);
+  let rnd = Math.random() * totalW, winIdx = 0;
+  for (let i = 0; i < SPIN_ITEMS.length; i++) {
+    if (rnd < SPIN_ITEMS[i].w) { winIdx = i; break; }
+    rnd -= SPIN_ITEMS[i].w;
+  }
+
+  const sectorAngle = 360 / SPIN_ITEMS.length;
+  const targetAngle = 360 - (winIdx * sectorAngle + sectorAngle / 2);
+  wheelDeg += (360 * 6) + ((targetAngle - (wheelDeg % 360) + 360) % 360);
+  if (wheel) wheel.style.transform = `rotate(${wheelDeg}deg)`;
+
+  setTimeout(() => {
+    const prize = SPIN_ITEMS[winIdx];
+    if (prize.type === 'boost3m') {
+      mult = 3.99;
+      boost = Math.max(boost, 180);
+      g.end = Math.max(g.end, Date.now() + 180000);
+      playCyberFx('powerup');
+      speakFemaleAI('Mode turbo aktif. Kecepatan mining meningkat tiga ratus sembilan puluh sembilan persen.');
+    } else if (prize.type === 'jvc') {
+      g.jvc = Number(((g.jvc || 0) + prize.val).toFixed(3));
+      g.weeklyPts = Number(((g.weeklyPts || 0) + prize.val).toFixed(3));
+      playCyberFx('mission');
+      speakFemaleAI('Misi selesai. Hadiah JVC telah ditambahkan.');
+    } else if (prize.type === 'jvm') {
+      g.tb = Number(((g.tb || 0) + prize.val).toFixed(3));
+      g.weeklyPts = Number(((g.weeklyPts || 0) + prize.val).toFixed(3));
+      playCyberFx('coin');
+      speakFemaleAI('Misi selesai. Saldo JVM Anda telah bertambah.');
+    }
+
+    isSpinning = false;
+    if (btn) btn.disabled = false;
+    if (stEl) stEl.innerHTML = `🎉 HASIL SPIN: <strong style="color:#4ecca3">${prize.label}</strong>`;
+    save(); ui();
+    notif(`🎡 JARVIS REACTOR SPIN!\nSelamat! Anda mendapatkan: ${prize.label}`);
+  }, 4400);
+}
 function berikanHadiahIklan(mode, slotId) {
   if (mode === 'boost') {
     mult = 3.99; boost = 30;
@@ -1652,6 +1847,23 @@ function berikanHadiahIklan(mode, slotId) {
     playCyberFx('mission');
     speakFemaleAI('Misi VIP selesai. Hadiah sembilan ratus sembilan puluh sembilan JVC diterima.');
     notif('👑 MISI VIP SELESAI! +999 JVC berhasil ditambahkan.');
+  }
+  if (mode === 'daily_checkin') {
+    const today = getTodayStr();
+    let dayIdx = Number(g.dailyStreak || 0);
+    if (dayIdx >= 7) dayIdx = 0;
+    const reward = DAILY_REWARDS[dayIdx] || 99;
+    g.jvc = Number(((g.jvc || 0) + reward).toFixed(3));
+    g.weeklyPts = Number(((g.weeklyPts || 0) + reward).toFixed(3));
+    g.dailyStreak = (dayIdx + 1 >= 7) ? 0 : (dayIdx + 1);
+    g.lastDailyDate = today;
+    renderDailyGrid();
+    playCyberFx('mission');
+    speakFemaleAI('Misi selesai. Hadiah absen harian telah ditambahkan.');
+    notif(`📅 ABSEN HARI ${dayIdx + 1} BERHASIL!\n+${reward.toLocaleString('id-ID')} JVC masuk ke saldo!`);
+  }
+  if (mode === 'jarvis_spin') {
+    executeJarvisWheel();
   }
   save(); ui();
 }
@@ -2226,7 +2438,7 @@ async function renderLeaderboard(forceRefresh = false) {
   }).join('');
 }
 // ==================== BATAS AKHIR BAGIAN 33 / 34 ====================
-// ==================== BATAS AWAL BAGIAN 34 / 34 ====================
+<!-- ==================== BATAS AWAL BAGIAN 34 / 34 ==================== -->
 function tarikWd() {
   if (!isValidTelegramSession || g.banned) return;
   if (!g.soc || !g.soc.tg || !g.soc.yt) {
@@ -2333,6 +2545,7 @@ if (isValidTelegramSession) {
   renderLeaderboard();
   setInterval(syncFromCloud, 8000);
   renderLists();
+  renderDailyGrid();
 }
 ui();
 
@@ -2358,4 +2571,3 @@ setInterval(() => {
 </body>
 </html>
 <!-- ==================== BATAS AKHIR BAGIAN 34 / 34 ==================== -->
-
