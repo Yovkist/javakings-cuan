@@ -299,6 +299,7 @@
   .jarvis-core-btn:disabled{opacity:.6;cursor:not-allowed}
   .spin-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:8px;margin-top:8px;text-align:left}
   .spin-tag{padding:3px 4px;background:rgba(0,240,255,.08);border-left:2px solid #00f0ff;color:#e6feff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .jarvis-lbl{position:absolute;top:50%;left:50%;width:82px;height:18px;margin-top:-9px;transform-origin:0 50%;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;box-sizing:border-box;font-family:'Orbitron',sans-serif;font-size:6.8px;font-weight:900;color:#fff;text-shadow:0 0 5px #000,0 0 8px #00f0ff;pointer-events:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1684,6 +1685,20 @@ const SPIN_ITEMS = [
 
 let wheelDeg = 0;
 let isSpinning = false;
+function renderJarvisWheelLabels() {
+  const wheel = document.getElementById('jarvis-wheel');
+  if (!wheel) return;
+  const shortLabels = new Array(
+    '⚡3M BOOST', '+139 JVC', '+399 JVM',
+    '+999 JVC', '+1.399 JVC', '+3.999 JVC',
+    '💎9.999 JVM', '🔥19.999', '👑99.999'
+  );
+  wheel.innerHTML = shortLabels.map((txt, idx) => {
+    const deg = (idx * 40) + 20 - 90;
+    const isGold = idx >= 6;
+    return `<div class="jarvis-lbl" style="transform:rotate(${deg}deg);${isGold ? 'color:#ffe082;text-shadow:0 0 6px #ffae00;' : ''}">${txt}</div>`;
+  }).join('');
+}
 
 function setMisiTab(tab) {
   haptic('light');
@@ -2548,6 +2563,9 @@ if (isValidTelegramSession) {
   setInterval(syncFromCloud, 8000);
   renderLists();
   renderDailyGrid();
+  renderLists();
+  renderDailyGrid();
+  renderJarvisWheelLabels();
 }
 ui();
 
