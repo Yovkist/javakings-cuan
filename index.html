@@ -867,6 +867,9 @@ async function syncFromCloud() {
       }
       if (remote.vipOrders) g.vipOrders = remote.vipOrders;
       if (remote.wdHistory) g.wdHistory = remote.wdHistory;
+            if (remote.adCd) g.adCd = Object.assign({}, remote.adCd, g.adCd);
+      if (remote.soc) g.soc = Object.assign({}, remote.soc, g.soc);
+      if (typeof remote.jvc === 'number' && remote.jvc > g.jvc) g.jvc = remote.jvc;
       localStorage.setItem('jk_tma_v5', JSON.stringify(g));
       renderLists();
     }
