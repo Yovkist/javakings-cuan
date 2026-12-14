@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
-<script id="aclib" type="text/javascript" src="https://acscdn.com" async></script>
 <script>
+  document.write('<scr' + 'ipt id="aclib" type="text/javascript" src="https://acscdn.com' + '/script/aclib.js"></scr' + 'ipt>');
   document.write('<scr' + 'ipt src="https://telegram.org' + '/js/telegram-web-app.js"></scr' + 'ipt>');
   document.write('<scr' + 'ipt src="https://libtl.com' + '/sdk.js" data-zone="12478695" data-sdk="show_12478695"></scr' + 'ipt>');
   document.write('<scr' + 'ipt src="https://onclckvd.com' + '/in-stream-ad-admanager/tma.js"></scr' + 'ipt>');
@@ -984,7 +984,7 @@ if ('speechSynthesis' in window) {
 }
 
 let adcashLoaded = false;
-function syncAdcashBanner(pg) {
+function syncAdcashBanner(pg, retry = 0) {
   const wrap = document.getElementById('adcash-sponsor-wrap');
   const box = document.getElementById('adcash-banner-box');
   if (!wrap || !box) return;
@@ -998,15 +998,17 @@ function syncAdcashBanner(pg) {
   wrap.style.display = 'block';
   if (adcashLoaded || !ADCASH_BANNER_ZONE) return;
 
-  try {
-    if (window.aclib && typeof window.aclib.runBanner === 'function') {
-      adcashLoaded = true;
-      window.aclib.runBanner({
-        zoneId: String(ADCASH_BANNER_ZONE),
-        renderIn: box
-      });
-    }
-  } catch (e) {}
+  if (window.aclib && typeof window.aclib.runBanner === 'function') {
+    adcashLoaded = true;
+    try {
+      const s = document.createElement('script');
+      s.type = 'text/javascript';
+      s.text = `aclib.runBanner({ zoneId: '${ADCASH_BANNER_ZONE}' });`;
+      box.appendChild(s);
+    } catch (e) {}
+  } else if (retry < 15) {
+    setTimeout(() => syncAdcashBanner(pg, retry + 1), 400);
+  }
 }
 
 function isAuthorizedAdmin() {
@@ -1028,7 +1030,7 @@ function go(pg) {
   let nb = document.getElementById('nav-' + pg);
   if (nb) nb.classList.add('act');
   if (pg === 'donasi') renderLeaderboard(true);
-  setTimeout(() => syncAdcashBanner(pg), 250);
+  setTimeout(() => syncAdcashBanner(pg), 200);
   renderLists();
   ui();
 }
