@@ -701,7 +701,7 @@ const MONETAG_FN_NAME        = "show_12478695";
 const ADSTERRA_ZONE_ID       = "32834728";
 const ADSTERRA_SMARTLINK_URL = "https://asiafilm.org" + "/4/9753796f017d185454e76710ca6100d9";
 const HILLTOP_DIRECT_URL     = "https://plump-plastic.com" + "/EIqeP3";
-const ONCLICKA_SPOT_ID       = "6156841";
+const ONCLICKA_SPOT_ID       = "476052";
 const TADS_PLACEMENT_ID      = 13865;
 const ADCASH_BANNER_ZONE     = "12556850";
 const INAPP_INTERVAL_MS      = 15 * 60 * 1000;
@@ -1583,9 +1583,9 @@ async function testSingleAd(net) {
     if (net === 'tads') {
       await runTadsAd();
       notif('✅ SUKSES! Iklan Tads.me (13865) berhasil tampil & selesai!');
-    } else if (net === 'onclicka') {
+        } else if (net === 'onclicka') {
       await runOnClickaAd();
-      notif('✅ SUKSES! Iklan OnClickA (6156841) berhasil tampil & selesai!');
+      notif('✅ SUKSES! Iklan OnClickA (476052) berhasil tampil & selesai!');
     }
   } catch (err) {
     notif('❌ Gagal / No-Fill (' + net.toUpperCase() + '): ' + (err && err.message ? err.message : String(err)));
