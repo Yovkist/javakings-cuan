@@ -1703,7 +1703,7 @@ function runAdsterraAd(sec, mode) {
   });
 }
 <!-- ==================== BATAS AKHIR BAGIAN 29 / 34 ==================== -->
-// ==================== BATAS AWAL BAGIAN 30 / 34 ====================
+<!-- ==================== BATAS AWAL BAGIAN 30 / 34 ==================== -->
 // 4. HILLTOPADS DIRECTLINK
 function runHilltopAd(sec, mode) {
   return new Promise((resolve, reject) => {
@@ -1801,7 +1801,7 @@ function jalankanModalTimer(sec, mode, onDone, reopenUrl = '') {
   }, 1000);
 }
 
-// ROTASI 5 ARAH (TADS -> ONCLICKA -> MONETAG -> ADSTERRA -> HILLTOPADS)
+// ROTASI 5 ARAH (TADS -> MONETAG -> ADSTERRA -> HILLTOPADS -> ONCLICKA)
 async function watchAd(sec, mode, slotId) {
   if (g.banned) return;
   if (mode === 'vip_jvc' && !(g.vipEnd && g.vipEnd > Date.now())) {
@@ -1811,10 +1811,10 @@ async function watchAd(sec, mode, slotId) {
 
   const jaringan = [
     () => runTadsAd(),
-    () => runOnClickaAd(),
     () => runMonetagAd(),
     () => runAdsterraAd(sec, mode),
-    () => runHilltopAd(sec, mode)
+    () => runHilltopAd(sec, mode),
+    () => runOnClickaAd()
   ];
 
   let turn = parseInt(localStorage.getItem('jk_ad_turn_v5') || '0', 10) % jaringan.length;
@@ -1831,7 +1831,7 @@ async function watchAd(sec, mode, slotId) {
 
   jalankanModalTimer(sec, mode, () => berikanHadiahIklan(mode, slotId));
 }
-// ==================== BATAS AKHIR BAGIAN 30 / 34 ====================
+<!-- ==================== BATAS AKHIR BAGIAN 30 / 34 ==================== -->
 // ==================== BATAS AWAL BAGIAN 31 / 34 ====================
 function triggerAutoInAppAd() {
   if (g.banned) return;
