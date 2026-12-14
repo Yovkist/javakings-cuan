@@ -1803,35 +1803,32 @@ function jalankanModalTimer(sec, mode, onDone, reopenUrl = '') {
 }
 
 // ROTASI 5 ARAH (TADS -> MONETAG -> ADSTERRA -> HILLTOPADS -> ONCLICKA)
+let isAdBusy = false, lastExtOpen = 0;
+
+// ROTASI 5 ARAH ANTI-NIMBRUNG (JEDA 5 DETIK)
 async function watchAd(sec, mode, slotId) {
-  if (g.banned) return;
-  if (mode === 'vip_jvc' && !(g.vipEnd && g.vipEnd > Date.now())) {
-    return notif('🔒 Fitur Misi VIP (+999 JVC) khusus untuk pelanggan aktif paket Upgrade-HZ / VIP!');
-  }
+  if (g.banned || isAdBusy) return;
+  if (mode === 'vip_jvc' && !(g.vipEnd && g.vipEnd > Date.now())) return notif('🔒 Khusus VIP!');
   if ((mode === 'jvc' || mode === 'vip_jvc') && (g.adCd[slotId] || 0) > Date.now()) return;
-
-  const jaringan = [
-    () => runTadsAd(),
-    () => runMonetagAd(),
-    () => runAdsterraAd(sec, mode),
-    () => runHilltopAd(sec, mode),
-    () => runOnClickaAd()
-  ];
-
-  let turn = parseInt(localStorage.getItem('jk_ad_turn_v5') || '0', 10) % jaringan.length;
-  localStorage.setItem('jk_ad_turn_v5', String((turn + 1) % jaringan.length));
-
-  for (let i = 0; i < jaringan.length; i++) {
-    const idx = (turn + i) % jaringan.length;
-    try {
-      await jaringan[idx]();
-      berikanHadiahIklan(mode, slotId);
-      return;
-    } catch (e) {}
-  }
-
-  jalankanModalTimer(sec, mode, () => berikanHadiahIklan(mode, slotId));
+  isAdBusy = true;
+  try {
+    const canExt = (Date.now() - lastExtOpen) > 5000;
+    const list = [
+      () => runTadsAd(),
+      () => runMonetagAd(),
+      () => canExt ? (lastExtOpen = Date.now(), runAdsterraAd(sec, mode)) : Promise.reject('Jeda'),
+      () => canExt ? (lastExtOpen = Date.now(), runHilltopAd(sec, mode)) : Promise.reject('Jeda'),
+      () => runOnClickaAd()
+    ];
+    let turn = parseInt(localStorage.getItem('jk_ad_turn_v5') || '0', 10) % list.length;
+    localStorage.setItem('jk_ad_turn_v5', String((turn + 1) % list.length));
+    for (let i = 0; i < list.length; i++) {
+      try { await list[(turn + i) % list.length](); berikanHadiahIklan(mode, slotId); return; } catch (e) {}
+    }
+    jalankanModalTimer(sec, mode, () => berikanHadiahIklan(mode, slotId));
+  } finally { isAdBusy = false; }
 }
+
 <!-- ==================== BATAS AKHIR BAGIAN 30 / 34 ==================== -->
 // ==================== BATAS AWAL BAGIAN 31 / 34 ====================
 function triggerAutoInAppAd() {
