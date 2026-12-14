@@ -261,6 +261,12 @@
   .yo-logo{font-size:13.5px;font-weight:bold;letter-spacing:2px;color:#fff;z-index:2;animation:neonFlicker 3.5s infinite}
   .yo-sub{font-size:8.5px;letter-spacing:1.8px;color:#4ecca3;margin-top:4px;z-index:2;text-shadow:0 0 6px rgba(78,204,163,.8)}
 </style>
+  <script id="aclib" type="text/javascript" src="https://acscdn.com" async></script>
+<style>
+  @keyframes jkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes jkGlow{0%,100%{box-shadow:0 0 8px #00f0ff}50%{box-shadow:0 0 18px #e056fd}}
+  .jk-banner-box{display:flex;align-items:center;gap:10px;padding:8px;background:linear-gradient(125deg,#061830,#1c0a38);border:1px solid #00f0ff;border-radius:8px;cursor:pointer;text-align:left;animation:jkGlow 2s infinite}
+</style>
 </head>
 <body>
 <!-- ==================== BATAS AKHIR BAGIAN 8 / 34 ==================== -->
@@ -624,12 +630,11 @@
   </div>
 <!-- ==================== BATAS AKHIR BAGIAN 15 / 34 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 16 / 34 ==================== -->
-  <!-- SLOT SPONSOR BANNER ADCASH OTOMATIS (AKTIF DI REFERRAL, UPG-HZ, MISI, RANK, TARIK) -->
-  <div id="adcash-sponsor-wrap" style="display:none;margin-top:8px;padding:6px 4px;background:rgba(0,240,255,.04);border:1px dashed rgba(0,240,255,.35);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)">
-    <div style="font-size:8px;color:#70d6ff;letter-spacing:1.2px;margin-bottom:4px">📡 SPONSORED TRANSMISSION</div>
-    <div id="adcash-banner-box" style="display:flex;justify-content:center;align-items:center;min-height:50px;max-width:100%;overflow:hidden"></div>
-  </div>
-
+<!-- WADAH BANNER ROTASI OTOMATIS 1 MENIT (AKTIF DI SEMUA HALAMAN KECUALI RUMAH & ADMIN) -->
+<div id="adcash-sponsor-wrap" style="display:none;margin-top:8px;padding:6px 4px;background:rgba(0,240,255,.04);border:1px dashed rgba(0,240,255,.35);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)">
+  <div style="font-size:8px;color:#70d6ff;letter-spacing:1.2px;margin-bottom:4px">📡 SPONSORED TRANSMISSION • AUTO-ROTATE</div>
+  <div id="adcash-banner-box" style="display:flex;justify-content:center;align-items:center;min-height:68px;max-width:100%;overflow:hidden"></div>
+</div>
   <!-- NAVIGASI BAWAH -->
   <div class="nav-dock" id="nav-dock">
     <div class="grid3">
@@ -983,33 +988,6 @@ if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
 
-let adcashLoaded = false;
-function syncAdcashBanner(pg, retry = 0) {
-  const wrap = document.getElementById('adcash-sponsor-wrap');
-  const box = document.getElementById('adcash-banner-box');
-  if (!wrap || !box) return;
-
-  // Sembunyikan khusus di halaman Rumah & Admin
-  if (pg === 'home' || pg === 'admin') {
-    wrap.style.display = 'none';
-    return;
-  }
-
-  wrap.style.display = 'block';
-  if (adcashLoaded || !ADCASH_BANNER_ZONE) return;
-
-  if (window.aclib && typeof window.aclib.runBanner === 'function') {
-    adcashLoaded = true;
-    try {
-      const s = document.createElement('script');
-      s.type = 'text/javascript';
-      s.text = `aclib.runBanner({ zoneId: '${ADCASH_BANNER_ZONE}' });`;
-      box.appendChild(s);
-    } catch (e) {}
-  } else if (retry < 15) {
-    setTimeout(() => syncAdcashBanner(pg, retry + 1), 400);
-  }
-}
 
 function isAuthorizedAdmin() {
   if (!tgUser || !tgUser.id) return false;
