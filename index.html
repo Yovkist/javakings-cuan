@@ -989,8 +989,8 @@ function speakFemaleAI(text) {
   let key = 'mission';
   const t = (text || '').toLowerCase();
   if (t.includes('turbo')) key = 'turbo';
-  else if (t.includes('reaktor') || t.includes('mining')) key = 'mining';
   else if (t.includes('upgrade')) key = 'upgrade';
+  else if (t.includes('reaktor') || t.includes('mining')) key = 'mining';
   else if (t.includes('konversi')) key = 'swap';
   else if (t.includes('vip')) key = 'vip';
   else if (t.includes('penarikan')) key = 'withdraw';
@@ -1751,7 +1751,7 @@ window.addEventListener('load', () => setTimeout(initOnClickaTma, 1000));
 
 function runOnClickaAd() {
   return new Promise(async (resolve, reject) => {
-    const timer = setTimeout(() => reject('OnClickA Timeout'), 8000);
+    const timer = setTimeout(() => reject('OnClickA Timeout'), 3500);
     try {
       const showFn = await initOnClickaTma();
       if (typeof showFn !== 'function') {
