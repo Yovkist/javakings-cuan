@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
+<script id="aclib" type="text/javascript" src="https://acscdn.com" async></script>
 <script>
   document.write('<scr' + 'ipt src="https://telegram.org' + '/js/telegram-web-app.js"></scr' + 'ipt>');
   document.write('<scr' + 'ipt src="https://libtl.com' + '/sdk.js" data-zone="12478695" data-sdk="show_12478695"></scr' + 'ipt>');
@@ -622,7 +623,13 @@
     </div>
   </div>
 <!-- ==================== BATAS AKHIR BAGIAN 15 / 34 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 16 / 34 ==================== -->
+// ==================== BATAS AWAL BAGIAN 16 / 34 ====================
+  <!-- SLOT SPONSOR BANNER ADCASH OTOMATIS (AKTIF DI REFERRAL, UPG-HZ, MISI, RANK, TARIK) -->
+  <div id="adcash-sponsor-wrap" style="display:none;margin-top:8px;padding:6px 4px;background:rgba(0,240,255,.04);border:1px dashed rgba(0,240,255,.35);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)">
+    <div style="font-size:8px;color:#70d6ff;letter-spacing:1.2px;margin-bottom:4px">📡 SPONSORED TRANSMISSION</div>
+    <div id="adcash-banner-box" style="display:flex;justify-content:center;align-items:center;min-height:50px;max-width:100%;overflow:hidden"></div>
+  </div>
+
   <!-- NAVIGASI BAWAH -->
   <div class="nav-dock" id="nav-dock">
     <div class="grid3">
@@ -664,8 +671,9 @@ const ADSTERRA_SMARTLINK_URL = "https://asiafilm.org" + "/4/9753796f017d185454e7
 const HILLTOP_DIRECT_URL     = "https://plump-plastic.com" + "/EIqeP3";
 const ONCLICKA_SPOT_ID       = "6156841";
 const TADS_PLACEMENT_ID      = 13865;
+const ADCASH_BANNER_ZONE     = "12556850";
 const INAPP_INTERVAL_MS      = 15 * 60 * 1000;
-const ADMIN_PIN              = "957589";
+const ADMIN_PIN              = "575899";
 const SOCIAL_URLS            = {
   tg: "https://t.me" + "/YovkistOptimizer",
   yt: "https://youtube.com" + "/@javakings-cuan",
@@ -677,7 +685,7 @@ const AD_COOLDOWN_MS = 30 * 60 * 1000;
 const JAM3 = 10800000;
 const HARI1_MS = 1 * 24 * 60 * 60 * 1000;
 const RATE_SWAP = 0.789;
-<!-- ==================== BATAS AKHIR BAGIAN 16 / 34 ==================== -->
+// ==================== BATAS AKHIR BAGIAN 16 / 34 ====================
 // ==================== BATAS AWAL BAGIAN 17 / 34 ====================
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) {
@@ -957,7 +965,6 @@ function speakFemaleAI(text) {
   else if (t.includes('komandan')) key = 'admin';
 
   try {
-    // Hentikan audio lain yang sedang berjalan
     Object.values(aiAudioCache).forEach(a => {
       a.pause();
       a.currentTime = 0;
@@ -974,6 +981,32 @@ function speakFemaleAI(text) {
 
 if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+let adcashLoaded = false;
+function syncAdcashBanner(pg) {
+  const wrap = document.getElementById('adcash-sponsor-wrap');
+  const box = document.getElementById('adcash-banner-box');
+  if (!wrap || !box) return;
+
+  // Sembunyikan khusus di halaman Rumah & Admin
+  if (pg === 'home' || pg === 'admin') {
+    wrap.style.display = 'none';
+    return;
+  }
+
+  wrap.style.display = 'block';
+  if (adcashLoaded || !ADCASH_BANNER_ZONE) return;
+
+  try {
+    if (window.aclib && typeof window.aclib.runBanner === 'function') {
+      adcashLoaded = true;
+      window.aclib.runBanner({
+        zoneId: String(ADCASH_BANNER_ZONE),
+        renderIn: box
+      });
+    }
+  } catch (e) {}
 }
 
 function isAuthorizedAdmin() {
@@ -995,6 +1028,7 @@ function go(pg) {
   let nb = document.getElementById('nav-' + pg);
   if (nb) nb.classList.add('act');
   if (pg === 'donasi') renderLeaderboard(true);
+  setTimeout(() => syncAdcashBanner(pg), 250);
   renderLists();
   ui();
 }
