@@ -1654,29 +1654,30 @@ function berikanHadiahIklan(mode, slotId) {
 }
 
 // 1. TADS.ME FULLSCREEN REWARDED (PLACEMENT 13865)
+let readyTadsController = null;
+function preloadTads() {
+  if (window.tads && window.tads.ads && !readyTadsController) {
+    window.tads.ads.init({
+      placement: TADS_PLACEMENT_ID,
+      type: 'FULLSCREEN_REWARDED',
+      onShowReward: () => window._tadsDone && window._tadsDone(true),
+      onAdsNotFound: () => window._tadsDone && window._tadsDone(false)
+    }).then(c => { readyTadsController = c; }).catch(() => {});
+  }
+}
+window.addEventListener('load', () => setTimeout(preloadTads, 1500));
+
 function runTadsAd() {
   return new Promise(async (resolve, reject) => {
-    if (!window.tads || !window.tads.ads) return reject('Tads SDK belum siap');
-    let settled = false;
-    const timer = setTimeout(() => finish(false, 'Tads Timeout'), 8000);
-    const finish = (ok, val) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      ok ? resolve(val) : reject(val);
+    if (!readyTadsController) { preloadTads(); return reject('Tads belum siap'); }
+    const ctrl = readyTadsController;
+    readyTadsController = null;
+    const t = setTimeout(() => { window._tadsDone = null; preloadTads(); reject('Timeout'); }, 4000);
+    window._tadsDone = (ok) => {
+      clearTimeout(t); window._tadsDone = null; preloadTads();
+      ok ? resolve('OK') : reject('No-Fill');
     };
-    try {
-      const controller = await window.tads.ads.init({
-        placement: TADS_PLACEMENT_ID,
-        type: 'FULLSCREEN_REWARDED',
-        onShowReward: () => finish(true, 'Tads selesai'),
-        onClickReward: () => finish(true, 'Tads diklik'),
-        onAdsNotFound: () => finish(false, 'Tads No-Fill')
-      });
-      await controller.showAd();
-    } catch (err) {
-      finish(false, err);
-    }
+    try { await ctrl.showAd(); } catch (e) { window._tadsDone(false); }
   });
 }
 
