@@ -1729,7 +1729,7 @@ function initOnClickaTma() {
 
   onClickaInitPromise = new Promise(async (resolve) => {
     let waited = 0;
-    while (typeof window.initCdTma !== 'function' && waited < 4000) {
+    while (typeof window.initCdTma !== 'function' && waited < 6000) {
       await new Promise(r => setTimeout(r, 250));
       waited += 250;
     }
@@ -1751,24 +1751,34 @@ function initOnClickaTma() {
   return onClickaInitPromise;
 }
 
-window.addEventListener('load', () => setTimeout(initOnClickaTma, 1000));
+window.addEventListener('load', () => setTimeout(initOnClickaTma, 1200));
 
 function runOnClickaAd() {
   return new Promise(async (resolve, reject) => {
-    const timer = setTimeout(() => reject('OnClickA Timeout'), 3500);
+    let isDone = false;
+    const loadTimer = setTimeout(() => {
+      const overlay = document.getElementById('i_s_a_overlay');
+      if (!isDone && (!overlay || overlay.style.display === 'none')) {
+        isDone = true;
+        reject('OnClickA Load Timeout');
+      }
+    }, 10000);
+
     try {
       const showFn = await initOnClickaTma();
       if (typeof showFn !== 'function') {
-        clearTimeout(timer);
-        return reject('OnClickA Spot tidak siap');
+        clearTimeout(loadTimer);
+        if (!isDone) { isDone = true; reject('OnClickA Spot tidak siap'); }
+        return;
       }
       await showFn();
-      clearTimeout(timer);
-      resolve('OnClickA selesai');
+      clearTimeout(loadTimer);
+      if (!isDone) { isDone = true; resolve('OnClickA selesai'); }
     } catch (err) {
-      clearTimeout(timer);
+      clearTimeout(loadTimer);
       showOnClickaFn = null;
-      reject(err);
+      onClickaInitPromise = null;
+      if (!isDone) { isDone = true; reject(err || 'OnClickA No-Fill'); }
     }
   });
 }
