@@ -10,11 +10,13 @@
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 <script>
-  document.write('<scr' + 'ipt src="https://' + 'telegram.org/js/' + 'telegram-web-app.js"></scr' + 'ipt>');
-  document.write('<scr' + 'ipt src="https://' + 'https://onclckvd.com' + 'tma.js"></scr' + 'ipt>');
-  document.write('<scr' + 'ipt id="aclib" type="text/javascript" src="https://' + 'https://acscdn.com' + 'aclib.js"></scr' + 'ipt>');
-  document.write('<scr' + 'ipt src="https://' + 'https://libtl.com' + 'sdk.js" data-zone="12478695" data-sdk="show_12478695"></scr' + 'ipt>');
-  document.write('<scr' + 'ipt src="https://' + 'w.tads.me/' + 'widget.js" data-app="app_KL5t5v6eHVFnIISr"></scr' + 'ipt>');
+<script>
+    document.write('<scr' + 'ipt src="https://' + 'telegram.org/js/' + 'telegram-web-app.js"></scr' + 'ipt>');
+  document.write('<scr' + 'ipt src="https://' + 'https://js.onclckvd.com' + 'tma.js"></scr' + 'ipt>');
+  document.write('<scr' + 'ipt id="aclib" type="text/javascript" src="https://acscdn.com"></scr' + 'ipt>');
+  document.write('<scr' + 'ipt src="https://libtl.com" data-zone="12478695" data-sdk="show_12478695"></scr' + 'ipt>');
+  document.write('<scr' + 'ipt src="https://w.tads.me" data-app="app_KL5t5v6eHVFnIISr"></scr' + 'ipt>');
+</script>
 </script>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -2237,7 +2239,7 @@ function calcCoinFromRp(rpVal, coin) {
 
 async function fetchLiveCryptoRates() {
   try {
-    const cgHost = "https://coingecko.com";
+    const cgHost = "https://api." + "coingecko.com" + "/api/v3/simple/price";
     const cgParams = "?ids=tether,solana,polygon-ecosystem-token,tron,litecoin,dogecoin,the-open-network&vs_currencies=idr";
     const res = await fetch(cgHost + cgParams);
     const d = await res.json();
