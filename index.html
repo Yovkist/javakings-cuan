@@ -744,13 +744,16 @@
         <div class="hist" id="adm-vip-list" style="max-height:215px"></div>
       </div>
 
-      <div class="grid2" style="margin-top:8px;margin-bottom:0">
+            <div class="grid2" style="margin-top:8px;margin-bottom:0">
         <button class="m-btn" style="border-color:#00f0ff;color:#7ef9ff" onclick="testSingleAd('tads')">🧪 TES TADS.ME</button>
+        <button class="m-btn" style="border-color:#ffae00;color:#ffe082" onclick="testSingleAd('monetag')">🧪 TES MONETAG</button>
+        <button class="m-btn" style="border-color:#4ecca3;color:#a3ffdf" onclick="testSingleAd('adsterra')">🧪 TES ADSTERRA</button>
+        <button class="m-btn" style="border-color:#38bdf8;color:#bae6fd" onclick="testSingleAd('hilltop')">🧪 TES HILLTOP</button>
         <button class="m-btn" style="border-color:#e056fd;color:#f3d4ff" onclick="testSingleAd('onclicka')">🧪 TES ONCLICKA</button>
         <button class="m-btn" onclick="admAddJvm()">+10K JVM (TEST)</button>
         <button class="m-btn" onclick="admAddJvc()">+1M JVC (TEST)</button>
         <button class="m-btn" onclick="exportBackup()">📥 BACKUP JSON</button>
-        <button class="m-btn" onclick="go('home')">🚪 KELUAR ADMIN</button>
+        <button class="m-btn" style="grid-column:span 2" onclick="go('home')">🚪 KELUAR ADMIN</button>
       </div>
     </div>
   </div>
@@ -1744,13 +1747,25 @@ async function testSingleAd(net) {
   try {
     if (net === 'tads') {
       await runTadsAd();
-      notif('✅ SUKSES! Iklan Tads.me (13865) berhasil tampil & selesai!');
+      notif('✅ SUKSES! Iklan Tads.me (' + TADS_PLACEMENT_ID + ') berhasil tampil & selesai!');
+    } else if (net === 'monetag') {
+      await runMonetagAd();
+      notif('✅ SUKSES! Iklan Monetag (12478695) berhasil tampil & selesai!');
+    } else if (net === 'adsterra') {
+      await runAdsterraAd(5, 'jvc');
+      notif('✅ SUKSES! Smartlink Adsterra (' + ADSTERRA_ZONE_ID + ') berhasil dibuka!');
+    } else if (net === 'hilltop') {
+      await runHilltopAd(5, 'jvc');
+      notif('✅ SUKSES! Directlink HilltopAds berhasil dibuka!');
     } else if (net === 'onclicka') {
       await runOnClickaAd();
-      notif('✅ SUKSES! Iklan OnClickA (476052) berhasil tampil & selesai!');
+      notif('✅ SUKSES! Iklan OnClickA (' + ONCLICKA_SPOT_ID + ') berhasil tampil & selesai!');
     }
   } catch (err) {
-    notif('❌ Gagal / No-Fill (' + net.toUpperCase() + '): ' + (err && err.message ? err.message : String(err)));
+    const detail = (err && typeof err === 'object')
+      ? (err.message || JSON.stringify(err))
+      : String(err || 'Empty Feed / Tidak ada stok');
+    notif('❌ GAGAL (' + net.toUpperCase() + '):\n' + detail);
   }
 }
 <!-- ==================== BATAS AKHIR BAGIAN 31 / 44 ==================== -->
