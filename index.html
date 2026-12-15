@@ -1171,16 +1171,18 @@ function beep(f1, f2, dur) {
 }
 <!-- ==================== BATAS AKHIR BAGIAN 22 / 44 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 23 / 44 ==================== -->
-// ================= PEMUTAR SUARA GADIS ROBOT (MP3) =================
+// ================= PEMUTAR SUARA GADIS ROBOT & KLIK (MP3) =================
 const AI_AUDIO_FILES = {
-  mission:  'ai_mission.mp3',
-  turbo:    'ai_turbo.mp3',
-  mining:   'ai_mining.mp3',
-  upgrade:  'ai_upgrade.mp3',
-  swap:     'ai_swap.mp3',
-  vip:      'ai_vip.mp3',
-  withdraw: 'ai_withdraw.mp3',
-  admin:    'ai_admin.mp3'
+  mission:     'ai_mission.mp3',
+  turbo:       'ai_turbo.mp3',
+  mining:      'ai_mining.mp3',
+  upgrade:     'ai_upgrade.mp3',
+  swap:        'ai_swap.mp3',
+  vip:         'ai_vip.mp3',
+  withdraw:    'ai_withdraw.mp3',
+  admin:       'ai_admin.mp3',
+  spin_ticket: 'ai_spin_ticket.mp3',
+  click:       'ai_click.mp3'
 };
 
 const aiAudioCache = {};
@@ -1193,7 +1195,7 @@ Object.keys(AI_AUDIO_FILES).forEach(key => {
   aiAudioCache[key] = aud;
 });
 
-// Buka kunci audio Android WebView & aktifkan efek klik HUD Jarvis
+// Buka kunci audio Android WebView
 const unlockedKeys = new Set();
 
 function unlockAllAiAudio() {
@@ -1223,33 +1225,19 @@ function unlockAllAiAudio() {
   });
 }
 
-// Efek suara klik futuristik ala Jarvis untuk semua tombol (HP & PC)
+// Efek suara klik MP3 (ai_click.mp3) seimbang untuk semua tombol
 let _lastJarvisClick = 0;
 function playJarvisHudClick() {
   try {
-    const ctx = (typeof getAudioCtx === 'function') ? getAudioCtx() : null;
-    if (!ctx) return;
-    const fire = () => {
-      const now = ctx.currentTime;
-      if (now - _lastJarvisClick < 0.05) return;
-      _lastJarvisClick = now;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(1180, now);
-      osc.frequency.exponentialRampToValueAtTime(560, now + 0.048);
-      gain.gain.setValueAtTime(0.16, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.06);
-    };
-    if (ctx.state === 'suspended') {
-      ctx.resume().then(fire).catch(() => {});
-    } else {
-      fire();
-    }
+    const now = Date.now();
+    if (now - _lastJarvisClick < 60) return;
+    _lastJarvisClick = now;
+
+    const clickAud = aiAudioCache['click'] || new Audio(AI_AUDIO_FILES['click']);
+    clickAud.muted = false;
+    clickAud.volume = 0.65; // Seimbang agar tidak menutupi suara gadis robot
+    clickAud.currentTime = 0;
+    clickAud.play().catch(() => {});
   } catch (e) {}
 }
 
@@ -1263,7 +1251,8 @@ document.addEventListener('pointerdown', (e) => {
 function speakFemaleAI(text) {
   let key = 'mission';
   const t = (text || '').toLowerCase();
-  if (t.includes('turbo')) key = 'turbo';
+  if (t.includes('tiket')) key = 'spin_ticket';
+  else if (t.includes('turbo')) key = 'turbo';
   else if (t.includes('upgrade')) key = 'upgrade';
   else if (t.includes('reaktor') || t.includes('mining')) key = 'mining';
   else if (t.includes('konversi')) key = 'swap';
@@ -1272,9 +1261,11 @@ function speakFemaleAI(text) {
   else if (t.includes('komandan')) key = 'admin';
 
   try {
-    Object.values(aiAudioCache).forEach(a => {
-      a.pause();
-      a.currentTime = 0;
+    Object.entries(aiAudioCache).forEach(([k, a]) => {
+      if (k !== 'click') {
+        a.pause();
+        a.currentTime = 0;
+      }
     });
 
     const targetAud = aiAudioCache[key] || new Audio(AI_AUDIO_FILES[key]);
@@ -2122,14 +2113,14 @@ function berikanHadiahIklan(mode, slotId) {
     notif(`📅 ABSEN HARI ${dayIdx + 1} BERHASIL!\n+${reward.toLocaleString('id-ID')} JVC masuk ke saldo!`);
   }
   if (mode === 'spin_ticket') {
-  g.spinTickets = (g.spinTickets || 0) + 1;
-  g.adCd[slotId] = Date.now() + (15 * 60 * 1000);
-  playCyberFx('mission');
-  speakFemaleAI('Misi selesai. Satu tiket putaran reaktor telah ditambahkan.');
-  notif('🎟️ +1 TIKET SPIN DITERIMA!\nSisa Putaran Anda sekarang: ' + g.spinTickets + 'x. Klik PUTAR untuk memutar roda!');
-}
+    g.spinTickets = (g.spinTickets || 0) + 1;
+    g.adCd[slotId] = Date.now() + (15 * 60 * 1000);
+    playCyberFx('mission');
+    speakFemaleAI('Misi selesai. Selamat tiket spin bertambah.');
+    notif('🎟️ +1 TIKET SPIN DITERIMA!\nSisa Putaran Anda sekarang: ' + g.spinTickets + 'x. Klik PUTAR untuk memutar roda!');
+  }
   save(); ui();
-}    
+}
 <!-- ==================== BATAS AKHIR BAGIAN 35 / 44 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 36 / 44 ==================== -->
 // 1. TADS.ME FULLSCREEN REWARDED (PLACEMENT 13865)
