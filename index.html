@@ -267,38 +267,67 @@
   .jk-banner-box{display:flex;align-items:center;gap:10px;padding:8px;background:linear-gradient(125deg,#061830,#1c0a38);border:1px solid #00f0ff;border-radius:8px;cursor:pointer;text-align:left;animation:jkGlow 2s infinite}
   #pg-home.active ~ #adcash-sponsor-wrap, #pg-admin.active ~ #adcash-sponsor-wrap { display: none !important; }
 
-  /* JARVIS REACTOR SPIN HUD (9 SEKTOR) */
-  .jarvis-wrap{position:relative;width:214px;height:214px;margin:10px auto;display:flex;align-items:center;justify-content:center}
-  .jarvis-ring-outer{position:absolute;inset:0;border-radius:50%;border:2px dashed #00f0ff;box-shadow:0 0 18px rgba(0,240,255,.55);animation:spin 10s linear infinite}
-  .jarvis-ring-inner{position:absolute;inset:8px;border-radius:50%;border:1.5px solid rgba(255,174,0,.65);border-top-color:transparent;border-bottom-color:transparent;animation:spin 5s linear infinite reverse;pointer-events:none}
-  .jarvis-pointer{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:17px solid #ffae00;filter:drop-shadow(0 0 8px #ffae00);z-index:10}
+  /* JARVIS REACTOR SPIN COCKPIT (KIRI - RODA - KANAN) */
+  .spin-cockpit{
+    display:grid;grid-template-columns:1fr 164px 1fr;gap:5px;align-items:stretch;margin:8px 0
+  }
+  .spin-wing{
+    background:linear-gradient(160deg,rgba(0,240,255,.12),rgba(2,12,28,.92));
+    border:1px solid #00f0ff;padding:6px 4px;display:flex;flex-direction:column;justify-content:space-between;
+    box-shadow:inset 0 0 12px rgba(0,240,255,.22),0 0 10px rgba(0,240,255,.18);
+    position:relative;overflow:hidden
+  }
+  .spin-wing.left{
+    border-left:3px solid #00f0ff;text-align:center;
+    clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 calc(100% - 10px),0 10px)
+  }
+  .spin-wing.right{
+    border-right:3px solid #ffae00;border-color:#ffae00;
+    box-shadow:inset 0 0 12px rgba(255,174,0,.22),0 0 10px rgba(255,174,0,.18);
+    clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)
+  }
+  .spin-ticket-box{
+    background:rgba(0,240,255,.14);border:1px dashed #4ecca3;padding:4px 2px;margin-bottom:4px
+  }
+  .spin-ticket-num{
+    font-family:'Orbitron',sans-serif;font-size:18px;font-weight:900;color:#4ecca3;
+    text-shadow:0 0 10px rgba(78,204,163,.85);line-height:1.1
+  }
+  .spin-guide{font-size:7.5px;line-height:1.35;color:#a0f4ff;text-align:left;padding:2px}
+  .spin-ad-mini{
+    width:100%;padding:4px 2px;margin:1.5px 0;font-family:inherit;font-size:7.5px;font-weight:bold;
+    color:#ffe082;background:linear-gradient(135deg,rgba(255,174,0,.22),rgba(0,115,230,.32));
+    border:1px solid #ffae00;cursor:pointer;text-transform:uppercase;
+    clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)
+  }
+  .spin-ad-mini:disabled{
+    opacity:.55;border-color:#4ecca3;color:#8ce8ff;background:rgba(2,12,28,.8);cursor:not-allowed
+  }
+  .jarvis-wrap{position:relative;width:164px;height:164px;margin:auto;display:flex;align-items:center;justify-content:center}
+  .jarvis-ring-outer{position:absolute;inset:0;border-radius:50%;border:2px dashed #00f0ff;box-shadow:0 0 16px rgba(0,240,255,.55);animation:spin 10s linear infinite}
+  .jarvis-ring-inner{position:absolute;inset:6px;border-radius:50%;border:1.5px solid rgba(255,174,0,.65);border-top-color:transparent;border-bottom-color:transparent;animation:spin 5s linear infinite reverse;pointer-events:none}
+  .jarvis-pointer{position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:15px solid #ffae00;filter:drop-shadow(0 0 8px #ffae00);z-index:10}
   .jarvis-wheel{
-    width:186px;height:186px;border-radius:50%;border:3px solid #00f0ff;
-    box-shadow:inset 0 0 22px rgba(0,0,0,.9),0 0 16px rgba(0,240,255,.65);
+    width:144px;height:144px;border-radius:50%;border:2.5px solid #00f0ff;
+    box-shadow:inset 0 0 18px rgba(0,0,0,.9),0 0 14px rgba(0,240,255,.65);
     background:conic-gradient(
-      #004d40 0deg 40deg,
-      #062846 40deg 80deg,
-      #1a1040 80deg 120deg,
-      #0b486b 120deg 160deg,
-      #062846 160deg 200deg,
-      #0b486b 200deg 240deg,
-      #2b1a00 240deg 280deg,
-      #1a1040 280deg 320deg,
-      #4a0757 320deg 360deg
+      #004d40 0deg 40deg,#062846 40deg 80deg,#1a1040 80deg 120deg,
+      #0b486b 120deg 160deg,#062846 160deg 200deg,#0b486b 200deg 240deg,
+      #2b1a00 240deg 280deg,#1a1040 280deg 320deg,#4a0757 320deg 360deg
     );
     transition:transform 4.3s cubic-bezier(.14,.86,.22,1);position:relative
   }
   .jarvis-core-btn{
-    position:absolute;width:64px;height:64px;border-radius:50%;
+    position:absolute;width:48px;height:48px;border-radius:50%;
     background:radial-gradient(circle,#fff 10%,#00f0ff 55%,#02182b 95%);
-    border:2px solid #fff;box-shadow:0 0 22px #00f0ff;
-    color:#02060d;font-family:'Orbitron',sans-serif;font-weight:900;font-size:9.5px;
+    border:2px solid #fff;box-shadow:0 0 18px #00f0ff;
+    color:#02060d;font-family:'Orbitron',sans-serif;font-weight:900;font-size:8px;
     cursor:pointer;z-index:9;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1
   }
-  .jarvis-core-btn:disabled{opacity:.6;cursor:not-allowed}
-  .spin-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:8px;margin-top:8px;text-align:left}
+  .jarvis-core-btn:disabled{opacity:.55;cursor:not-allowed}
+  .spin-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:8px;margin-top:6px;text-align:left}
   .spin-tag{padding:3px 4px;background:rgba(0,240,255,.08);border-left:2px solid #00f0ff;color:#e6feff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .jarvis-lbl{position:absolute;top:50%;left:50%;width:82px;height:18px;margin-top:-9px;transform-origin:0 50%;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;box-sizing:border-box;font-family:'Orbitron',sans-serif;font-size:6.8px;font-weight:900;color:#fff;text-shadow:0 0 5px #000,0 0 8px #00f0ff;pointer-events:none;white-space:nowrap}
+  .jarvis-lbl{position:absolute;top:50%;left:50%;width:64px;height:14px;margin-top:-7px;transform-origin:0 50%;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;box-sizing:border-box;font-family:'Orbitron',sans-serif;font-size:5.6px;font-weight:900;color:#fff;text-shadow:0 0 4px #000,0 0 6px #00f0ff;pointer-events:none;white-space:nowrap}
 
   /* FRAME PEMBERITAHUAN FUTURISTIK TENGAH LAYAR */
   #jk-notif-overlay{
@@ -899,6 +928,7 @@ try {
   if (s && typeof s.tb === 'number') g = Object.assign(g, s);
 } catch (e) {}
 if (!g.adCd) g.adCd = {};
+if (typeof g.spinTickets !== 'number') g.spinTickets = 0;
 if (!g.socVerify) g.socVerify = {};
 if (!g.vipOrders) g.vipOrders = [];
 if (!g.refHistory) g.refHistory = [];
@@ -1444,7 +1474,20 @@ function ui() {
       }
     }
   }
-
+  const tkEl = document.getElementById('spin-tickets');
+if (tkEl) tkEl.innerText = g.spinTickets || 0;
+for (let s = 1; s <= 5; s++) {
+  let sbtn = document.getElementById('spin-ad-slot-' + s);
+  if (!sbtn) continue;
+  let readyAt = g.adCd['spin' + s] || 0;
+  if (readyAt > now) {
+    sbtn.disabled = true;
+    sbtn.innerText = '⏳ ' + fmtMin(readyAt - now);
+  } else {
+    sbtn.disabled = false;
+    sbtn.innerText = '▶️ ADS #' + s + ' (+1)';
+  }
+}
   const socNames = { tg: 'TELEGRAM', yt: 'YOUTUBE', x: 'TWITTER/X' };
   ['tg', 'yt', 'x'].forEach(k => {
     let b = document.getElementById('s-' + k);
@@ -1902,11 +1945,25 @@ function claimDailyCheckin() {
   watchAd(10, 'daily_checkin', 0);
 }
 
+function watchSpinTicketAd(slotNum) {
+  if (g.banned) return;
+  const key = 'spin' + slotNum;
+  if ((g.adCd[key] || 0) > Date.now()) return;
+  haptic('light');
+  playCyberFx('tap');
+  watchAd(10, 'spin_ticket', key);
+}
+
 function startJarvisSpin() {
   if (g.banned || isSpinning) return;
+  if ((g.spinTickets || 0) < 1) {
+    return notif('⚠️ Sisa Putaran Anda 0!\nTonton salah satu iklan di panel kanan (+1 Tiket) untuk memutar roda.');
+  }
+  g.spinTickets = Math.max(0, (g.spinTickets || 0) - 1);
+  save(); ui();
   haptic('medium');
-  playCyberFx('tap');
-  watchAd(10, 'jarvis_spin', 0);
+  playCyberFx('powerup');
+  executeJarvisWheel();
 }
 <!-- ==================== BATAS AKHIR BAGIAN 33 / 44 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 34 / 44 ==================== -->
@@ -2029,10 +2086,12 @@ function berikanHadiahIklan(mode, slotId) {
     speakFemaleAI('Misi selesai. Hadiah absen harian telah ditambahkan.');
     notif(`📅 ABSEN HARI ${dayIdx + 1} BERHASIL!\n+${reward.toLocaleString('id-ID')} JVC masuk ke saldo!`);
   }
-  if (mode === 'jarvis_spin') {
-    executeJarvisWheel();
-  }
-  save(); ui();
+  if (mode === 'spin_ticket') {
+  g.spinTickets = (g.spinTickets || 0) + 1;
+  g.adCd[slotId] = Date.now() + (15 * 60 * 1000);
+  playCyberFx('mission');
+  speakFemaleAI('Misi selesai. Satu tiket putaran reaktor telah ditambahkan.');
+  notif('🎟️ +1 TIKET SPIN DITERIMA!\nSisa Putaran Anda sekarang: ' + g.spinTickets + 'x. Klik PUTAR untuk memutar roda!');
 }
 <!-- ==================== BATAS AKHIR BAGIAN 35 / 44 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 36 / 44 ==================== -->
@@ -2265,7 +2324,7 @@ let isAdBusy = false, lastExtOpen = 0;
 async function watchAd(sec, mode, slotId) {
   if (g.banned || isAdBusy) return;
   if (mode === 'vip_jvc' && !(g.vipEnd && g.vipEnd > Date.now())) return notif('🔒 Khusus VIP!');
-  if ((mode === 'jvc' || mode === 'vip_jvc') && (g.adCd[slotId] || 0) > Date.now()) return;
+  if ((mode === 'jvc' || mode === 'vip_jvc' || mode === 'spin_ticket') && (g.adCd[slotId] || 0) > Date.now()) return;
   isAdBusy = true;
   try {
     const canExt = (Date.now() - lastExtOpen) > 5000;
@@ -2765,6 +2824,16 @@ for (let v = 1; v <= 6; v++) {
   vb.id = 'vip-ad-slot-' + v;
   vb.onclick = () => watchAd(12, 'vip_jvc', 'vip' + v);
   vipAdG.appendChild(vb);
+}
+const spinAdWrap = document.getElementById('spin-ad-slots');
+if (spinAdWrap) {
+  for (let s = 1; s <= 5; s++) {
+    let sb = document.createElement('button');
+    sb.className = 'spin-ad-mini';
+    sb.id = 'spin-ad-slot-' + s;
+    sb.onclick = () => watchSpinTicketAd(s);
+    spinAdWrap.appendChild(sb);
+  }
 }
 
 if (isValidTelegramSession) {
