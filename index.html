@@ -2007,15 +2007,43 @@ window.addEventListener('load', () => setTimeout(preloadTads, 1500));
 
 function runTadsAd() {
   return new Promise(async (resolve, reject) => {
-    if (!readyTadsController) { preloadTads(); return reject('Tads belum siap'); }
+    if (!readyTadsController) {
+      preloadTads();
+      return reject('Tads belum siap / sedang memuat');
+    }
     const ctrl = readyTadsController;
     readyTadsController = null;
-    const t = setTimeout(() => { window._tadsDone = null; preloadTads(); reject('Timeout'); }, 4000);
+    let isFinished = false;
+
+    const t = setTimeout(() => {
+      if (!isFinished) {
+        isFinished = true;
+        window._tadsDone = null;
+        preloadTads();
+        reject('Timeout (Iklan lambat merespons)');
+      }
+    }, 15000);
+
     window._tadsDone = (ok) => {
-      clearTimeout(t); window._tadsDone = null; preloadTads();
-      ok ? resolve('OK') : reject('No-Fill');
+      if (isFinished) return;
+      isFinished = true;
+      clearTimeout(t);
+      window._tadsDone = null;
+      preloadTads();
+      ok ? resolve('OK') : reject('No-Fill (Stok kosong)');
     };
-    try { await ctrl.showAd(); } catch (e) { window._tadsDone(false); }
+
+    try {
+      await ctrl.showAd();
+    } catch (e) {
+      if (!isFinished) {
+        isFinished = true;
+        clearTimeout(t);
+        window._tadsDone = null;
+        preloadTads();
+        reject(e && e.message ? e.message : 'Gagal menampilkan Tads');
+      }
+    }
   });
 }
 
