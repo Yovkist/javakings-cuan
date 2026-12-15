@@ -2103,6 +2103,35 @@ function runMonetagAd() {
   });
 }
 
+// Penahan agar modal & suara tidak bunyi sebelum pemain kembali dari browser iklan
+function tungguKembaliDariBrowser(callback) {
+  let pernahKeluar = false;
+  const mulai = Date.now();
+
+  const cekKembali = () => {
+    if (document.visibilityState === 'hidden') {
+      pernahKeluar = true;
+    } else if (document.visibilityState === 'visible' && pernahKeluar) {
+      selesai();
+    }
+  };
+
+  // Cadangan khusus PC / Telegram Desktop jika jendela tidak terdeteksi hidden
+  const cadanganPC = setInterval(() => {
+    if (document.visibilityState === 'visible' && document.hasFocus() && (Date.now() - mulai >= 4000)) {
+      selesai();
+    }
+  }, 700);
+
+  function selesai() {
+    document.removeEventListener('visibilitychange', cekKembali);
+    clearInterval(cadanganPC);
+    callback();
+  }
+
+  document.addEventListener('visibilitychange', cekKembali);
+}
+
 // 3. ADSTERRA SMARTLINK
 function runAdsterraAd(sec, mode) {
   return new Promise((resolve, reject) => {
@@ -2111,7 +2140,9 @@ function runAdsterraAd(sec, mode) {
     if (tg && tg.openLink) tg.openLink(targetUrl);
     else window.open(targetUrl, '_blank');
 
-    jalankanModalTimer(Math.min(sec, 10), mode, resolve, targetUrl);
+    tungguKembaliDariBrowser(() => {
+      jalankanModalTimer(Math.min(sec, 10), mode, resolve, targetUrl);
+    });
   });
 }
 
@@ -2122,11 +2153,12 @@ function runHilltopAd(sec, mode) {
     if (tg && tg.openLink) tg.openLink(HILLTOP_DIRECT_URL);
     else window.open(HILLTOP_DIRECT_URL, '_blank');
 
-    jalankanModalTimer(Math.min(sec, 10), mode, resolve, HILLTOP_DIRECT_URL);
+    tungguKembaliDariBrowser(() => {
+      jalankanModalTimer(Math.min(sec, 10), mode, resolve, HILLTOP_DIRECT_URL);
+    });
   });
 }
 <!-- ==================== BATAS AKHIR BAGIAN 36 / 44 ==================== -->
-
 <!-- ==================== BATAS AWAL BAGIAN 37 / 44 ==================== -->
 // 5. ONCLICKA TMA SDK (SPOT ID: 6156841)
 let showOnClickaFn = null;
