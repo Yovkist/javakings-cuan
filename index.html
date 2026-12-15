@@ -756,7 +756,10 @@
       <div id="fp-note" style="display:none;font-size:9px;color:#4ecca3;margin:-3px 0 6px;text-align:left">
         ℹ️ Crypto FaucetPay: Minimal <strong>1.000 JVC</strong> & <strong>Tanpa Batas Maksimal</strong> (Tetap mengikuti limit harian).
       </div>
-      <input type="number" class="inp" id="wd-amt" value="1000000" min="1000000" step="1000" oninput="calcCryptoEst()">
+      <div class="row" style="margin-bottom:7px">
+        <input type="number" class="inp" id="wd-amt" value="1000000" min="1000000" step="1000" style="margin:0" oninput="calcCryptoEst()">
+        <button class="m-btn" type="button" onclick="setMaxWd()" style="border-color:#ffae00;color:#ffe082;flex-shrink:0;padding:0 12px">MAX</button>
+      </div>
       <div id="fp-est-box" style="display:none;background:rgba(78,204,163,.12);border:1px dashed #4ecca3;padding:7px;margin-bottom:7px;text-align:center">
         <div style="font-size:9px;color:#70d6ff">ESTIMASI DITERIMA (KURS LIVE IDR):</div>
         <strong id="fp-est-val" style="color:#4ecca3;font-size:13px;text-shadow:0 0 8px rgba(78,204,163,.6)">Memuat kurs...</strong>
@@ -2787,6 +2790,27 @@ async function renderLeaderboard(forceRefresh = false) {
 }
 <!-- ==================== BATAS AKHIR BAGIAN 42 / 44 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 43 / 44 ==================== -->
+function setMaxWd() {
+  haptic('light');
+  playCyberFx('tap');
+  const ew = document.getElementById('wd-ew').value;
+  const amtInp = document.getElementById('wd-amt');
+  const isFaucetPay = ew.startsWith('FaucetPay');
+  const isVip = (g.vipEnd && g.vipEnd > Date.now());
+  const saldoJvc = Math.floor(Number(g.jvc || 0));
+
+  if (isFaucetPay) {
+    // Crypto FaucetPay: Unlimited sesuai total saldo JVC (minimal 1.000 JVC)
+    amtInp.value = saldoJvc >= 1000 ? saldoJvc : 1000;
+    calcCryptoEst();
+  } else {
+    // E-Wallet: Gratis maks 3.000.000 JVC (Rp 3rb), VIP maks 90.000.000 JVC (Rp 90rb)
+    const batasMax = isVip ? 90000000 : 3000000;
+    const nilai = Math.min(saldoJvc, batasMax);
+    amtInp.value = nilai >= 1000000 ? nilai : 1000000;
+  }
+}
+
 function tarikWd() {
   if (!isValidTelegramSession || g.banned) return;
   if (!g.soc || !g.soc.tg || !g.soc.yt) {
