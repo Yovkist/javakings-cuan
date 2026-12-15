@@ -2373,21 +2373,51 @@ async function watchAd(sec, mode, slotId) {
 }
 <!-- ==================== BATAS AKHIR BAGIAN 38 / 44 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 39 / 44 ==================== -->
+let autoInAppTurn = 0;
+
 function triggerAutoInAppAd() {
-  if (g.banned) return;
-  try {
-    if (typeof window[MONETAG_FN_NAME] === 'function') {
-      window[MONETAG_FN_NAME]({
-        type: 'inApp',
-        inAppSettings: { frequency: 1, capping: 1, interval: 900, timeout: 3, everyPage: false }
-      });
+  if (g.banned || isAdBusy) return;
+
+  // Rotasi khusus 3 jaringan yang tampil langsung di dalam Telegram Mini App
+  const inAppRotators = [
+    // 1. Monetag In-App Interstitial
+    () => {
+      if (typeof window[MONETAG_FN_NAME] === 'function') {
+        return window[MONETAG_FN_NAME]({
+          type: 'inApp',
+          inAppSettings: { frequency: 2, capping: 0.1, interval: 180, timeout: 3, everyPage: false }
+        });
+      }
+      return Promise.reject('Monetag tidak siap');
+    },
+    // 2. Tads.me Fullscreen Rewarded/Interstitial Dalam App
+    () => runTadsAd(),
+    // 3. OnClickA TMA Overlay Dalam App
+    () => runOnClickaAd()
+  ];
+
+  const idx = autoInAppTurn % inAppRotators.length;
+  autoInAppTurn++;
+
+  (async () => {
+    isAdBusy = true;
+    try {
+      for (let i = 0; i < inAppRotators.length; i++) {
+        try {
+          await inAppRotators[(idx + i) % inAppRotators.length]();
+          break; // Berhenti begitu satu iklan dalam app berhasil tampil
+        } catch (e) {}
+      }
+    } finally {
+      isAdBusy = false;
     }
-  } catch (e) {}
+  })();
 }
 
 window.addEventListener('load', () => {
-  setTimeout(triggerAutoInAppAd, 2500);
-  setInterval(triggerAutoInAppAd, INAPP_INTERVAL_MS);
+  // Muncul otomatis 8 detik setelah buka app, lalu rotasi tiap 3 menit (180.000 ms)
+  setTimeout(triggerAutoInAppAd, 8000);
+  setInterval(triggerAutoInAppAd, 180000);
 });
 
 function copyRef() {
