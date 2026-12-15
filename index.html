@@ -1128,12 +1128,19 @@ Object.keys(AI_AUDIO_FILES).forEach(key => {
   aiAudioCache[key] = aud;
 });
 
-// Buka kunci audio Android WebView pada sentuhan pertama pemain
+// Buka kunci audio Android WebView & aktifkan efek klik HUD Jarvis
+const unlockedKeys = new Set();
+
 function unlockAllAiAudio() {
-  if (audioUnlocked) return;
-  audioUnlocked = true;
-  getAudioCtx();
-  Object.values(aiAudioCache).forEach(aud => {
+  try {
+    const ctx = (typeof getAudioCtx === 'function') ? getAudioCtx() : null;
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+  } catch (e) {}
+
+  Object.entries(aiAudioCache).forEach(([key, aud]) => {
+    if (unlockedKeys.has(key)) return;
     try {
       aud.muted = true;
       const p = aud.play();
@@ -1142,13 +1149,51 @@ function unlockAllAiAudio() {
           aud.pause();
           aud.currentTime = 0;
           aud.muted = false;
-        }).catch(() => { aud.muted = false; });
+          unlockedKeys.add(key);
+        }).catch(() => {
+          aud.muted = false;
+        });
       }
     } catch (e) {}
   });
 }
-document.addEventListener('touchstart', unlockAllAiAudio, { once: true });
-document.addEventListener('click', unlockAllAiAudio, { once: true });
+
+// Efek suara klik futuristik ala Jarvis untuk semua tombol (HP & PC)
+let _lastJarvisClick = 0;
+function playJarvisHudClick() {
+  try {
+    const ctx = (typeof getAudioCtx === 'function') ? getAudioCtx() : null;
+    if (!ctx) return;
+    const fire = () => {
+      const now = ctx.currentTime;
+      if (now - _lastJarvisClick < 0.05) return;
+      _lastJarvisClick = now;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(1180, now);
+      osc.frequency.exponentialRampToValueAtTime(560, now + 0.048);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    };
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(fire).catch(() => {});
+    } else {
+      fire();
+    }
+  } catch (e) {}
+}
+
+document.addEventListener('pointerdown', (e) => {
+  unlockAllAiAudio();
+  if (e.target.closest('button, .btn, .m-btn, .tab, .nav-item, [onclick]')) {
+    playJarvisHudClick();
+  }
+}, { passive: true, capture: true });
 
 function speakFemaleAI(text) {
   let key = 'mission';
