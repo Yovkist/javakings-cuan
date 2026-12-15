@@ -633,17 +633,46 @@
         <div class="grid2" id="vip-ad-grid"></div>
       </div>
 
-      <!-- SUB-TAB 3: JARVIS REACTOR SPIN (9 SEKTOR) -->
+            <!-- SUB-TAB 3: JARVIS REACTOR SPIN (COCKPIT KIRI-TENGAH-KANAN) -->
       <div id="msec-spin" style="display:none">
-        <div style="font-size:9.5px;color:#4ecca3;font-weight:bold">⚡ JARVIS REACTOR SPIN • JACKPOT 99.999 JVC ⚡</div>
-        <div class="jarvis-wrap">
-          <div class="jarvis-ring-outer"></div>
-          <div class="jarvis-ring-inner"></div>
-          <div class="jarvis-pointer"></div>
-          <div class="jarvis-wheel" id="jarvis-wheel"></div>
-          <button class="jarvis-core-btn" id="btn-jarvis-spin" onclick="startJarvisSpin()">CORE<br>SPIN</button>
+        <div style="font-size:9px;color:#4ecca3;font-weight:bold;letter-spacing:.6px">⚡ JARVIS REACTOR SPIN • JACKPOT 99.999 JVC ⚡</div>
+
+        <div class="spin-cockpit">
+          <!-- SAYAP KIRI: DISPLAY SISA PUTARAN & CARA DAPAT -->
+          <div class="spin-wing left">
+            <div class="spin-ticket-box">
+              <div style="font-size:7px;color:#7ef9ff;letter-spacing:.6px">SISA PUTARAN</div>
+              <div class="spin-ticket-num" id="spin-tickets">0</div>
+              <div style="font-size:7px;color:#ffae00">TIKET AKTIF</div>
+            </div>
+            <div class="spin-guide">
+              <strong style="color:#00f0ff">📋 CARA PUTAR:</strong><br>
+              1. Klik 1-5 tombol iklan di kanan.<br>
+              2. 1 Iklan = <strong>+1 Tiket</strong> (Reset 15m).<br>
+              3. Klik <strong>PUTAR</strong> tanpa iklan lagi!
+            </div>
+          </div>
+
+          <!-- TENGAH: RODA REAKTOR MURNI -->
+          <div class="jarvis-wrap">
+            <div class="jarvis-ring-outer"></div>
+            <div class="jarvis-ring-inner"></div>
+            <div class="jarvis-pointer"></div>
+            <div class="jarvis-wheel" id="jarvis-wheel"></div>
+            <button class="jarvis-core-btn" id="btn-jarvis-spin" onclick="startJarvisSpin()">PUTAR<br>SPIN</button>
+          </div>
+
+          <!-- SAYAP KANAN: 5 TOMBOL IKLAN 15 MENIT + TOMBOL PUTAR -->
+          <div class="spin-wing right">
+            <div>
+              <div style="font-size:7px;color:#ffae00;font-weight:bold;margin-bottom:2px">🎬 +1 TIKET (15m)</div>
+              <div id="spin-ad-slots"></div>
+            </div>
+            <button class="m-btn" id="btn-spin-side" onclick="startJarvisSpin()" style="width:100%;padding:5px 2px;font-size:8px;margin-top:3px;border-color:#4ecca3;color:#4ecca3">🎡 PUTAR</button>
+          </div>
         </div>
-        <div id="spin-status" style="font-size:9.5px;color:#ffae00;margin-top:4px">Tonton 1x Iklan untuk memutar Reaktor!</div>
+
+        <div id="spin-status" style="font-size:9px;color:#ffae00;margin-top:2px">Kumpulkan tiket di kanan, lalu klik PUTAR!</div>
         <div class="spin-legend">
           <div class="spin-tag" style="border-color:#4ecca3;color:#4ecca3">⚡ Boost 3M</div>
           <div class="spin-tag">🔹 +139 JVC</div>
