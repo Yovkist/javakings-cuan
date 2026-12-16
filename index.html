@@ -386,70 +386,89 @@
   .jk-notif-btn:active{transform:scale(.96)}
   @keyframes hudNotifPop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
   /* UPGRADE KOKPIT HALAMAN RUMAH (GPU LANCIP + TELEMETRY + TOMBOL SAYAP) */
+    /* UPGRADE KOKPIT PADAT & PENUH INSTRUMEN */
   .reactor-bay{
     position:relative;overflow:hidden;
-    display:grid;grid-template-columns:1fr 78px 1fr;align-items:center;gap:4px;
-    margin:6px 0 9px;padding:8px 5px;
+    display:grid;grid-template-columns:1fr 74px 1fr;align-items:center;gap:3px;
+    margin:3px 0 4px;padding:6px 4px;
     background:
-      radial-gradient(circle at center,rgba(0,240,255,.2),rgba(2,10,24,.94) 80%),
+      radial-gradient(circle at center,rgba(0,240,255,.22),rgba(2,10,24,.95) 80%),
       linear-gradient(rgba(0,240,255,.07) 1px,transparent 1px),
       linear-gradient(90deg,rgba(0,240,255,.07) 1px,transparent 1px);
-    background-size:100% 100%,12px 12px,12px 12px;
+    background-size:100% 100%,11px 11px,11px 11px;
     border-top:1px solid #00f0ff;border-bottom:1px solid #00f0ff;
     border-left:3px solid #00f0ff;border-right:3px solid #4ecca3;
-    box-shadow:inset 0 0 18px rgba(0,240,255,.25),0 0 14px rgba(0,240,255,.22);
-    clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)
+    box-shadow:inset 0 0 18px rgba(0,240,255,.25),0 0 12px rgba(0,240,255,.22);
+    clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 11px,100% calc(100% - 11px),calc(100% - 11px) 100%,11px 100%,0 calc(100% - 11px),0 11px)
   }
   .reactor-hub{
-    position:relative;width:74px;height:74px;margin:auto;
+    position:relative;width:70px;height:70px;margin:auto;
     display:flex;align-items:center;justify-content:center
   }
   .reactor-hub::before{
     content:'';position:absolute;inset:-2px;border-radius:50%;
-    border:1.5px solid rgba(0,240,255,.55);
+    border:1.5px solid rgba(0,240,255,.6);
     border-left-color:#ffae00;border-right-color:#4ecca3;
     animation:spin 4s linear infinite
   }
+  #pg-home .stats{
+    padding:6px 5px !important;margin-bottom:4px !important
+  }
   .stats-hud-top{
     display:flex;justify-content:space-between;align-items:center;
-    font-size:7.5px;font-weight:bold;letter-spacing:.9px;color:#7ef9ff;
-    border-bottom:1px dashed rgba(0,240,255,.35);padding-bottom:4px;margin-bottom:5px
+    font-size:7px;font-weight:bold;letter-spacing:.8px;color:#7ef9ff;
+    border-bottom:1px dashed rgba(0,240,255,.35);padding-bottom:3px;margin-bottom:4px
   }
-  .stats-main-row{
-    display:grid;grid-template-columns:46px 1fr 46px;align-items:center;gap:4px
+  /* 2 SAYAP KIRI + TENGAH + 2 SAYAP KANAN */
+  .stats-quad-row{
+    display:grid;grid-template-columns:36px 36px 1fr 36px 36px;align-items:center;gap:3px
   }
-  .stats-side-gauge{
-    display:flex;flex-direction:column;gap:3px;font-size:6.8px;color:#8ce8ff;
-    background:rgba(0,240,255,.07);border:1px solid rgba(0,240,255,.35);
-    padding:4px 2px;
-    clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)
+  .stats-mini-pod{
+    display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+    height:46px;padding:3px 1px;font-size:6.2px;line-height:1.1;color:#8ce8ff;
+    background:linear-gradient(180deg,rgba(0,240,255,.12),rgba(2,12,28,.85));
+    border:1px solid rgba(0,240,255,.42);
+    clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)
   }
-  .gauge-bars{display:flex;gap:2px;justify-content:center;align-items:flex-end;height:14px}
-  .gauge-bars span{width:3px;background:#00f0ff;box-shadow:0 0 6px #00f0ff;animation:corePulse .9s infinite alternate}
-  .gauge-bars span:nth-child(2){height:12px;animation-delay:.2s;background:#4ecca3}
-  .gauge-bars span:nth-child(3){height:8px;animation-delay:.4s}
-  .gauge-bars span:nth-child(4){height:14px;animation-delay:.1s;background:#ffae00}
+  .stats-mini-pod.amber{border-color:rgba(255,174,0,.55);background:linear-gradient(180deg,rgba(255,174,0,.12),rgba(2,12,28,.85))}
+  .gauge-bars{display:flex;gap:1.5px;justify-content:center;align-items:flex-end;height:13px}
+  .gauge-bars span{width:2.5px;background:#00f0ff;box-shadow:0 0 5px #00f0ff;animation:corePulse .85s infinite alternate}
+  .gauge-bars span:nth-child(2){height:11px;animation-delay:.2s;background:#4ecca3}
+  .gauge-bars span:nth-child(3){height:7px;animation-delay:.4s}
+  .gauge-bars span:nth-child(4){height:13px;animation-delay:.1s;background:#ffae00}
 
-  /* TOMBOL KOKPIT PESAWAT TEMPUR */
+  /* TOMBOL KOKPIT RAPAT + HIASAN SAYAP DALAM */
   .cockpit-controls{
-    display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:7px 0
+    display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 0
   }
   .cockpit-controls button.btn{
-    margin:0 !important;padding:10px 6px !important;font-size:9.3px !important;
-    line-height:1.25;min-height:44px;display:flex !important;align-items:center;justify-content:center;text-align:center
+    margin:0 !important;padding:7px 6px !important;font-size:9px !important;
+    line-height:1.2;min-height:38px;display:flex !important;align-items:center;justify-content:center;text-align:center
   }
   .cockpit-controls button.btn.span-full{
-    grid-column:span 2;min-height:46px;font-size:10.5px !important;
-    clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px) !important
+    grid-column:span 2;min-height:40px;font-size:10px !important;
+    justify-content:space-between !important;padding:7px 12px !important;
+    clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px),0 13px) !important
   }
+  .btn-wing-deco{
+    display:inline-flex;align-items:center;gap:2px;font-size:7.5px;letter-spacing:.5px;
+    color:#4ecca3;opacity:.9;flex-shrink:0
+  }
+  .btn-wing-deco i{
+    display:inline-block;width:3px;height:11px;background:#00f0ff;
+    box-shadow:0 0 6px #00f0ff;transform:skewX(-18deg)
+  }
+  .btn-wing-deco i:nth-child(2){height:8px;background:#4ecca3}
+  .btn-wing-deco i:nth-child(3){height:5px;background:#ffae00}
   .cockpit-controls button.btn.wing-l{
-    clip-path:polygon(12px 0,100% 0,calc(100% - 8px) 100%,0 100%,0 12px) !important;
+    clip-path:polygon(11px 0,100% 0,calc(100% - 7px) 100%,0 100%,0 11px) !important;
     border-right:2px solid #00f0ff !important
   }
   .cockpit-controls button.btn.wing-r{
-    clip-path:polygon(8px 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%) !important;
+    clip-path:polygon(7px 0,calc(100% - 11px) 0,100% 11px,100% 100%,0 100%) !important;
     border-left:2px solid #e056fd !important
   }
+  #pg-home .box{margin-top:4px !important;padding:7px !important}
 
 </style>
 </head>
@@ -553,40 +572,64 @@
       </div>
     </div>
 
-    <!-- PANEL TELEMETRI KOKPIT SALDO JVM & JVC -->
+        <!-- PANEL TELEMETRI KOKPIT 4 SAYAP (2 KIRI + 2 KANAN) -->
     <div class="stats">
       <div class="stats-hud-top">
         <span>◈ REACTOR OUTPUT</span>
         <span style="color:#4ecca3">● NEURAL LINK 99.9%</span>
         <span>SYS: v5.0</span>
       </div>
-      <div class="stats-main-row">
-        <div class="stats-side-gauge">
+      <div class="stats-quad-row">
+        <!-- SAYAP KIRI 1 -->
+        <div class="stats-mini-pod">
           <span style="color:#00f0ff;font-weight:bold">HASH</span>
           <div class="gauge-bars"><span style="height:9px"></span><span></span><span></span><span></span></div>
-          <span style="color:#4ecca3">MAX</span>
+          <span style="color:#4ecca3;font-weight:bold">MAX</span>
         </div>
-        <div>
-          <div class="tb-val"><span id="tb">0,000</span> JVM</div>
-          <div style="font-size:11px;color:#ffae00;margin-top:2px;">SALDO JVC: <strong id="jvc">0</strong> JVC</div>
+        <!-- SAYAP KIRI 2 -->
+        <div class="stats-mini-pod amber">
+          <span style="color:#ffae00;font-weight:bold">VOLT</span>
+          <div class="gauge-bars"><span style="height:12px"></span><span style="height:8px"></span><span style="height:13px"></span></div>
+          <span style="color:#ffe082;font-weight:bold">1.35V</span>
         </div>
-        <div class="stats-side-gauge">
+
+        <!-- TENGAH: SALDO JVM & JVC -->
+        <div style="min-width:0">
+          <div class="tb-val" style="font-size:24px"><span id="tb">0,000</span> JVM</div>
+          <div style="font-size:10.5px;color:#ffae00;margin-top:1px;">SALDO JVC: <strong id="jvc">0</strong> JVC</div>
+        </div>
+
+        <!-- SAYAP KANAN 1 -->
+        <div class="stats-mini-pod amber">
           <span style="color:#ffae00;font-weight:bold">TEMP</span>
-          <div class="gauge-bars"><span style="height:13px"></span><span></span><span></span><span></span></div>
-          <span style="color:#7ef9ff">39°C</span>
+          <div class="gauge-bars"><span style="height:13px"></span><span style="height:10px"></span><span style="height:7px"></span></div>
+          <span style="color:#7ef9ff;font-weight:bold">39°C</span>
+        </div>
+        <!-- SAYAP KANAN 2 -->
+        <div class="stats-mini-pod">
+          <span style="color:#4ecca3;font-weight:bold">FAN</span>
+          <div class="gauge-bars"><span style="height:8px"></span><span style="height:13px"></span><span style="height:11px"></span><span></span></div>
+          <span style="color:#00f0ff;font-weight:bold">9.9K</span>
         </div>
       </div>
-      <div class="sub" style="margin-top:5px">AUTO-SYNC: <span id="rate">1.00</span> JVM / DETIK</div>
-      <div class="sub" id="core-rst-info" style="font-size:9.5px;color:#70d6ff;">CORE LV.1 (BASE) • RESET TIAP 1 HARI</div>
-      <div class="sub" id="st" style="font-weight:bold;color:#4ecca3;">MINING ACTIVE</div>
+      <div class="sub" style="margin-top:4px">AUTO-SYNC: <span id="rate">1.00</span> JVM / DETIK • <span id="core-rst-info" style="color:#70d6ff">CORE LV.1 (BASE) • RESET TIAP 1 HARI</span></div>
+      <div class="sub" id="st" style="font-weight:bold;color:#4ecca3;margin-top:3px">MINING ACTIVE</div>
     </div>
 
-    <!-- PANEL TOMBOL KOKPIT PESAWAT TEMPUR -->
+    <!-- PANEL TOMBOL KOKPIT RAPAT + HIASAN SAYAP DALAM -->
     <div class="cockpit-controls">
-      <button class="btn b-start span-full" id="b-start" onclick="startMining()">⏳ AKTIF: 03:00:00</button>
+      <button class="btn b-start span-full" onclick="startMining()">
+        <span class="btn-wing-deco"><i></i><i></i><i></i> PWR</span>
+        <span id="b-start">⏳ AKTIF: 03:00:00</span>
+        <span class="btn-wing-deco">ON <i></i><i></i><i></i></span>
+      </button>
       <button class="btn wing-l" id="b-up" onclick="upgrade()">⚙️ UPGRADE CORE<br>(<span id="cost">1.999</span> JVM)</button>
       <button class="btn b-swap wing-r" id="b-swap" onclick="swapJvm()">🔄 TUKAR JVM ➡️ JVC<br>(1:0.789)</button>
-      <button class="btn b-ad span-full" id="b-ad" onclick="watchAd(15, 'boost', 0)">⚡ SPEEDBOOST 399% (30s)</button>
+      <button class="btn b-ad span-full" id="b-ad" onclick="watchAd(15, 'boost', 0)">
+        <span class="btn-wing-deco" style="color:#ffae00"><i></i><i></i> MAX</span>
+        <span>⚡ SPEEDBOOST 399% (30s)</span>
+        <span class="btn-wing-deco" style="color:#ffae00">3.99X <i></i><i></i></span>
+      </button>
     </div>
 
     <div class="box">
@@ -1567,6 +1610,7 @@ function ui() {
     st.innerText = 'SYSTEM: STANDBY (KLIK START)'; st.style.color = '#ffae00';
     document.getElementById('b-ad').disabled = true;
   }
+    if (bs && bs.parentElement && bs.parentElement.tagName === 'BUTTON') bs.parentElement.disabled = bs.disabled;
 <!-- ==================== BATAS AKHIR BAGIAN 26 / 44 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 27 / 44 ==================== -->
   for (let i = 1; i <= 10; i++) {
