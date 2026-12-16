@@ -531,22 +531,15 @@
         </div>
         <button class="m-btn" id="cp-hz-fp" onclick="copyPayTarget('cp-hz-fp',FP_ADMIN_ACCOUNT,'Akun FaucetPay Admin')">📋 COPY FP</button>
       </div>
-      <select id="up-ew" onchange="updateHzPayMode()">
-        <optgroup label="🇮🇩 E-WALLET UTAMA INDONESIA">
-          <option value="ShopeePay (085875222789)">🟠 ShopeePay (Utama) - 085875222789</option>
-          <option value="DANA (085875222789)">🔵 DANA - 085875222789</option>
-        </optgroup>
-        <optgroup label="🪙 FAUCETPAY CRYPTO (TANPA GAS FEE)">
-          <option value="FaucetPay (USDT)">🟢 FaucetPay • USDT (Tether)</option>
-          <option value="FaucetPay (SOL)">🟣 FaucetPay • SOL (Solana)</option>
-          <option value="FaucetPay (POL)">🟪 FaucetPay • POL (Polygon)</option>
-          <option value="FaucetPay (TRX)">🔴 FaucetPay • TRX (TRON)</option>
-          <option value="FaucetPay (LTC)">⚪ FaucetPay • LTC (Litecoin)</option>
-          <option value="FaucetPay (DOGE)">🟡 FaucetPay • DOGE (Dogecoin)</option>
-          <option value="FaucetPay (TON)">💎 FaucetPay • TON (Toncoin)</option>
-        </optgroup>
-      </select>
-      <input type="text" class="inp" id="up-hp" placeholder="Nomor HP / Nama Pengirim ShopeePay">
+            <input type="hidden" id="up-ew" value="ShopeePay (085875222789)">
+      <div id="up-brand-preview" onclick="openHzMethodModal()" class="brand-badge" style="cursor:pointer;background:rgba(238,77,45,.2);border:1px solid #ee4d2d;border-left:4px solid #ee4d2d;border-right:4px solid #ee4d2d;color:#ff8a65;width:100%;justify-content:space-between;padding:8px 10px;margin-bottom:7px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)">
+        <div style="display:flex;align-items:center;gap:7px">
+          <span class="brand-ico" style="background:#ee4d2d;color:#fff">S</span>
+          <span>SHOPEEPAY (UTAMA) • 085875222789</span>
+        </div>
+        <span style="font-size:9px;color:#00f0ff;flex-shrink:0">▼ GANTI</span>
+      </div>
+     <input type="text" class="inp" id="up-hp" placeholder="Nomor HP / Nama Pengirim ShopeePay">
       <div class="grid3">
         <button class="hz-tab act" id="tab-harian" onclick="setHzTab('harian')">⏱️ HARIAN</button>
         <button class="hz-tab" id="tab-mingguan" onclick="setHzTab('mingguan')">📅 MINGGUAN</button>
@@ -874,7 +867,14 @@
     <button class="jk-notif-btn" type="button" onclick="closeWdMethodModal()" style="margin-top:8px;padding:8px">TUTUP</button>
   </div>
 </div>
-
+<!-- MODAL PILIH METODE PEMBAYARAN UPG-HZ FUTURISTIK -->
+<div id="jk-hz-modal" onclick="if(event.target===this) closeHzMethodModal()" style="display:none;position:fixed;inset:0;background:rgba(2,6,13,.9);backdrop-filter:blur(3px);z-index:10045;justify-content:center;align-items:center;padding:14px">
+  <div class="jk-notif-frame" style="max-width:340px;max-height:82vh;padding:14px 12px">
+    <div class="jk-notif-head" style="margin-bottom:6px">⚡ METODE PEMBAYARAN UPG-HZ</div>
+    <div id="jk-hz-method-list" style="flex:1;overflow-y:auto;text-align:left;padding-right:2px;display:flex;flex-direction:column;gap:6px"></div>
+    <button class="jk-notif-btn" type="button" onclick="closeHzMethodModal()" style="margin-top:8px;padding:8px">TUTUP</button>
+  </div>
+</div>
 <!-- POPUP PEMBERITAHUAN FUTURISTIK TENGAH LAYAR -->
 <div id="jk-notif-overlay" onclick="if(event.target===this) closeNotifHud()">
   <div class="jk-notif-frame">
@@ -2519,13 +2519,86 @@ function copyPayTarget(btnId, textToCopy, label) {
 }
 <!-- ==================== BATAS AKHIR BAGIAN 40 / 44 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 41 / 44 ==================== -->
-function updateHzPayMode() {
+  const HZ_BRAND_STYLES = {
+  'ShopeePay (085875222789)': { bg: 'rgba(238,77,45,.2)',   border: '#ee4d2d', text: '#ff8a65', icoBg: '#ee4d2d', icoFg: '#fff', sym: 'S',  title: 'ShopeePay (Utama)', sub: 'Nomor Tujuan: 085875222789' },
+  'DANA (085875222789)':      { bg: 'rgba(17,142,234,.2)',  border: '#118eea', text: '#64b5f6', icoBg: '#118eea', icoFg: '#fff', sym: 'D',  title: 'DANA E-Wallet',     sub: 'Nomor Tujuan: 085875222789' },
+  'FaucetPay (USDT)':         { bg: 'rgba(38,161,123,.2)',  border: '#26a17b', text: '#64ffda', icoBg: '#26a17b', icoFg: '#fff', sym: '₮',  title: 'FaucetPay • USDT',  sub: 'Tether (Tanpa Gas Fee)' },
+  'FaucetPay (SOL)':          { bg: 'rgba(153,69,255,.22)', border: '#9945ff', text: '#14f195', icoBg: '#9945ff', icoFg: '#fff', sym: '◎',  title: 'FaucetPay • SOL',   sub: 'Solana (Tanpa Gas Fee)' },
+  'FaucetPay (POL)':          { bg: 'rgba(130,71,229,.22)', border: '#8247e5', text: '#d1c4e9', icoBg: '#8247e5', icoFg: '#fff', sym: '⬡',  title: 'FaucetPay • POL',   sub: 'Polygon (Tanpa Gas Fee)' },
+  'FaucetPay (TRX)':          { bg: 'rgba(235,0,41,.2)',    border: '#eb0029', text: '#ff8a80', icoBg: '#eb0029', icoFg: '#fff', sym: '◈',  title: 'FaucetPay • TRX',   sub: 'TRON (Tanpa Gas Fee)' },
+  'FaucetPay (LTC)':          { bg: 'rgba(52,93,157,.24)',  border: '#345d9d', text: '#bbdefb', icoBg: '#345d9d', icoFg: '#fff', sym: 'Ł',  title: 'FaucetPay • LTC',   sub: 'Litecoin (Tanpa Gas Fee)' },
+  'FaucetPay (DOGE)':         { bg: 'rgba(194,166,51,.22)', border: '#c2a633', text: '#fff59d', icoBg: '#c2a633', icoFg: '#fff', sym: 'Ð',  title: 'FaucetPay • DOGE',  sub: 'Dogecoin (Tanpa Gas Fee)' },
+  'FaucetPay (TON)':          { bg: 'rgba(0,152,234,.22)',  border: '#0098ea', text: '#80d8ff', icoBg: '#0098ea', icoFg: '#fff', sym: '💎', title: 'FaucetPay • TON',   sub: 'Toncoin (Tanpa Gas Fee)' }
+};
+
+function openHzMethodModal() {
+  haptic('light');
+  playCyberFx('tap');
+  const modal = document.getElementById('jk-hz-modal');
+  const listEl = document.getElementById('jk-hz-method-list');
+  if (!modal || !listEl) return;
+
+  const curEw = document.getElementById('up-ew').value;
+  const keys = Object.keys(HZ_BRAND_STYLES);
+  const ewKeys = keys.filter(k => !k.startsWith('FaucetPay'));
+  const fpKeys = keys.filter(k => k.startsWith('FaucetPay'));
+
+  const renderItem = (k) => {
+    const st = HZ_BRAND_STYLES[k];
+    const isSel = (k === curEw);
+    return `
+      <button type="button" onclick="selectHzMethod('${k}')" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:7px 9px;cursor:pointer;font-family:inherit;text-align:left;background:${isSel ? 'rgba(0,240,255,.22)' : st.bg};border:1px solid ${isSel ? '#00f0ff' : st.border};border-left:4px solid ${st.border};color:#fff;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0">
+          <span class="brand-ico" style="background:${st.icoBg};color:${st.icoFg}">${st.sym}</span>
+          <div style="min-width:0">
+            <div style="font-size:10.5px;font-weight:bold;color:${st.text}">${st.title}</div>
+            <div style="font-size:8px;color:#a0f4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${st.sub}</div>
+          </div>
+        </div>
+        <span style="font-size:10px;color:${isSel ? '#4ecca3' : '#70d6ff'};font-weight:bold;flex-shrink:0">${isSel ? '✓ AKTIF' : 'PILIH ➔'}</span>
+      </button>`;
+  };
+
+  listEl.innerHTML =
+    `<div style="font-size:8.5px;color:#00f0ff;font-weight:bold;letter-spacing:.8px;margin-top:2px">🇮🇩 E-WALLET UTAMA INDONESIA</div>` +
+    ewKeys.map(renderItem).join('') +
+    `<div style="font-size:8.5px;color:#4ecca3;font-weight:bold;letter-spacing:.8px;margin-top:6px">🪙 FAUCETPAY CRYPTO (TANPA GAS FEE)</div>` +
+    fpKeys.map(renderItem).join('');
+
+  modal.style.display = 'flex';
+}
+
+function closeHzMethodModal() {
+  haptic('light');
+  playCyberFx('tap');
+  const modal = document.getElementById('jk-hz-modal');
+  if (modal) modal.style.display = 'none';
+}
+
+function selectHzMethod(ew) {
+  haptic('medium');
+  playCyberFx('tap');
+  const ewInp = document.getElementById('up-ew');
+  if (ewInp) ewInp.value = ew;
+  updateHzPayMode();
+  closeHzMethodModal();
+}
+
+  function updateHzPayMode() {
   const ewEl = document.getElementById('up-ew');
   if (!ewEl) return;
   const ew = ewEl.value;
   const isFp = ew.startsWith('FaucetPay');
   const coin = getSelectedCoinSymbol(ew);
   const hpInp = document.getElementById('up-hp');
+  const badge = document.getElementById('up-brand-preview');
+  const st = HZ_BRAND_STYLES[ew] || HZ_BRAND_STYLES['ShopeePay (085875222789)'];
+  if (badge) {
+    badge.style.background = st.bg;
+    badge.style.borderColor = st.border;
+    badge.style.color = st.text;
+    badge.innerHTML = `<div style="display:flex;align-items:center;gap:7px"><span class="brand-ico" style="background:${st.icoBg};color:${st.icoFg}">${st.sym}</span><span>${st.title.toUpperCase()} • ${st.sub.toUpperCase()}</span></div><span style="font-size:9px;color:#00f0ff;flex-shrink:0">▼ GANTI</span>`;
+  }
 
   document.getElementById('hz-banner-ew').style.display = isFp ? 'none' : 'flex';
   document.getElementById('hz-banner-fp').style.display = isFp ? 'flex' : 'none';
