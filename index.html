@@ -2307,7 +2307,7 @@ function runTadsAd() {
         preloadTads();
         reject('Timeout (Iklan lambat merespons)');
       }
-    }, 15000);
+    }, 20000);
 
     window._tadsDone = (ok) => {
       if (isFinished) return;
@@ -2443,7 +2443,7 @@ function runOnClickaAd() {
         isDone = true;
         reject('OnClickA Load Timeout');
       }
-    }, 10000);
+    }, 20000);
 
     try {
       const showFn = await initOnClickaTma();
@@ -2522,30 +2522,21 @@ async function watchAd(sec, mode, slotId) {
       try { await list[(turn + i) % list.length](); berikanHadiahIklan(mode, slotId); return; } catch (e) {}
     }
     jalankanModalTimer(sec, mode, () => berikanHadiahIklan(mode, slotId));
-  } finally { isAdBusy = false; }
+    } finally { lastAdClosedAt = Date.now(); isAdBusy = false; }
 }
 <!-- ==================== BATAS AKHIR BAGIAN 38 / 44 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 39 / 44 ==================== -->
 let autoInAppTurn = 0;
+let lastAdClosedAt = 0;
 
 function triggerAutoInAppAd() {
-  if (g.banned || isAdBusy) return;
+  // Cegah muncul jika ada iklan aktif, tab tidak terlihat, atau baru saja tutup iklan (< 15 detik)
+  if (g.banned || isAdBusy || document.hidden || (Date.now() - lastAdClosedAt < 15000)) return;
 
-  // Rotasi khusus 3 jaringan yang tampil langsung di dalam Telegram Mini App
+  // Rotasi 1-per-1 terkontrol (tanpa auto-loop inApp Monetag agar tidak menimpa Tads/OnClickA)
   const inAppRotators = [
-    // 1. Monetag In-App Interstitial
-    () => {
-      if (typeof window[MONETAG_FN_NAME] === 'function') {
-        return window[MONETAG_FN_NAME]({
-          type: 'inApp',
-          inAppSettings: { frequency: 2, capping: 0.1, interval: 180, timeout: 3, everyPage: false }
-        });
-      }
-      return Promise.reject('Monetag tidak siap');
-    },
-    // 2. Tads.me Fullscreen Rewarded/Interstitial Dalam App
+    () => runMonetagAd(),
     () => runTadsAd(),
-    // 3. OnClickA TMA Overlay Dalam App
     () => runOnClickaAd()
   ];
 
@@ -2558,18 +2549,19 @@ function triggerAutoInAppAd() {
       for (let i = 0; i < inAppRotators.length; i++) {
         try {
           await inAppRotators[(idx + i) % inAppRotators.length]();
-          break; // Berhenti begitu satu iklan dalam app berhasil tampil
+          break;
         } catch (e) {}
       }
     } finally {
+      lastAdClosedAt = Date.now();
       isAdBusy = false;
     }
   })();
 }
 
 window.addEventListener('load', () => {
-  // Muncul otomatis 8 detik setelah buka app, lalu rotasi tiap 3 menit (180.000 ms)
-  setTimeout(triggerAutoInAppAd, 8000);
+  // Muncul otomatis 12 detik setelah buka app, lalu rotasi tiap 3 menit (180.000 ms)
+  setTimeout(triggerAutoInAppAd, 12000);
   setInterval(triggerAutoInAppAd, 180000);
 });
 
