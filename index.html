@@ -681,14 +681,22 @@
         </div>
         <button class="m-btn" id="cp-hz" onclick="copyPayTarget('cp-hz','085875222789','Nomor ShopeePay / DANA')">📋 COPY NO</button>
       </div>
-      <div class="hz-pay-banner" id="hz-banner-fp" style="display:none;border-color:#4ecca3">
-        <div style="font-size:9.5px;color:#fff;text-align:left">
-          FAUCETPAY DIRECT TRANSFER:<br>
-          <strong id="fp-admin-hz" style="color:#4ecca3;font-size:11px;text-shadow:0 0 8px rgba(78,204,163,.75)">javakings_cuan</strong>
+      <div id="hz-banner-fp" style="display:none;margin-bottom:7px">
+        <div class="hz-pay-banner" style="border-color:#4ecca3;margin-bottom:5px">
+          <div style="font-size:9.5px;color:#fff;text-align:left;min-width:0">
+            <span style="color:#4ecca3;font-weight:bold">🪙 EMAIL FAUCETPAY ADMIN (0% FEE):</span><br>
+            <strong id="fp-admin-hz" style="color:#00f0ff;font-size:11.5px;text-shadow:0 0 8px rgba(0,240,255,.75)">yovkist@gmail.com</strong>
+          </div>
+          <button class="m-btn" id="cp-hz-fp" onclick="copyPayTarget('cp-hz-fp',FP_ADMIN_ACCOUNT,'Email FaucetPay Admin')" style="flex-shrink:0">📋 COPY EMAIL</button>
         </div>
-        <button class="m-btn" id="cp-hz-fp" onclick="copyPayTarget('cp-hz-fp',FP_ADMIN_ACCOUNT,'Akun FaucetPay Admin')">📋 COPY FP</button>
+        <div style="background:linear-gradient(135deg,rgba(255,174,0,.15),rgba(0,240,255,.12));border:1px dashed #ffae00;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)">
+          <div style="font-size:8.5px;color:#ffe082;text-align:left;line-height:1.3">
+            Belum punya akun <strong>FaucetPay</strong>?<br>Daftar gratis &amp; kirim tanpa gas fee!
+          </div>
+          <button type="button" class="m-btn" onclick="openFpReferral()" style="border-color:#ffae00;color:#ffe082;padding:5px 8px;font-size:8.5px;flex-shrink:0">🎁 DAFTAR FP</button>
+        </div>
       </div>
-            <input type="hidden" id="up-ew" value="ShopeePay (085875222789)">
+      <input type="hidden" id="up-ew" value="ShopeePay (085875222789)">
       <div id="up-brand-preview" onclick="openHzMethodModal()" class="brand-badge" style="cursor:pointer;background:rgba(238,77,45,.2);border:1px solid #ee4d2d;border-left:4px solid #ee4d2d;border-right:4px solid #ee4d2d;color:#ff8a65;width:100%;justify-content:space-between;padding:8px 10px;margin-bottom:7px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)">
         <div style="display:flex;align-items:center;gap:7px">
           <span class="brand-ico" style="background:#ee4d2d;color:#fff">S</span>
@@ -696,7 +704,7 @@
         </div>
         <span style="font-size:9px;color:#00f0ff;flex-shrink:0">▼ GANTI</span>
       </div>
-     <input type="text" class="inp" id="up-hp" placeholder="Nomor HP / Nama Pengirim ShopeePay">
+      <input type="text" class="inp" id="up-hp" placeholder="Nomor HP / Nama Pengirim ShopeePay">
       <div class="grid3">
         <button class="hz-tab act" id="tab-harian" onclick="setHzTab('harian')">⏱️ HARIAN</button>
         <button class="hz-tab" id="tab-mingguan" onclick="setHzTab('mingguan')">📅 MINGGUAN</button>
@@ -886,8 +894,12 @@
       </div>
 
       <input type="text" class="inp" id="wd-rek" placeholder="Nomor ShopeePay (08xxxxxxxxxx)">
-      <div id="fp-note" style="display:none;font-size:9px;color:#4ecca3;margin:-3px 0 6px;text-align:left">
-        ℹ️ Crypto FaucetPay: Minimal <strong>1.000 JVC</strong> & <strong>Tanpa Batas Maksimal</strong> (Tetap mengikuti limit harian).
+      <div id="fp-note" style="display:none;font-size:9px;color:#4ecca3;margin:-3px 0 6px;text-align:left;background:rgba(78,204,163,.08);border:1px dashed rgba(78,204,163,.45);padding:6px 8px">
+        ℹ️ Crypto FaucetPay: Minimal <strong>1.000 JVC</strong> &amp; <strong>Tanpa Batas Maksimal</strong> (Tetap mengikuti limit harian).
+        <div style="margin-top:5px;display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px dashed rgba(255,174,0,.4);padding-top:5px">
+          <span style="color:#ffe082;font-size:8.5px">Belum punya akun FaucetPay?</span>
+          <button type="button" class="m-btn" onclick="openFpReferral()" style="border-color:#ffae00;color:#ffe082;padding:3px 8px;font-size:8px;flex-shrink:0">🎁 DAFTAR FP GRATIS</button>
+        </div>
       </div>
       <div class="row" style="margin-bottom:7px">
         <input type="number" class="inp" id="wd-amt" value="1000000" min="1000000" step="1000" style="margin:0" oninput="calcCryptoEst()">
@@ -1037,6 +1049,7 @@
   <div class="jk-notif-frame">
     <div class="jk-notif-head" id="jk-notif-head">⚡ SYSTEM TRANSMISSION ⚡</div>
     <div class="jk-notif-body" id="jk-notif-body"></div>
+    <div id="jk-notif-action" style="margin-top:4px"></div>
     <button class="jk-notif-btn" type="button" onclick="closeNotifHud()">KONFIRMASI</button>
   </div>
 </div>
@@ -1253,11 +1266,12 @@ function closeNotifHud() {
   if (ov) ov.style.display = 'none';
 }
 
-function notif(msg) {
+function notif(msg, actionHtml = '') {
   haptic('medium');
   const ov = document.getElementById('jk-notif-overlay');
   const headEl = document.getElementById('jk-notif-head');
   const bodyEl = document.getElementById('jk-notif-body');
+  const actEl = document.getElementById('jk-notif-action');
   if (ov && bodyEl) {
     const t = String(msg || '');
     if (headEl) {
@@ -1267,6 +1281,7 @@ function notif(msg) {
       else headEl.innerText = '⚡ JARVIS HUD NOTICE ⚡';
     }
     bodyEl.innerText = t;
+    if (actEl) actEl.innerHTML = actionHtml || '';
     ov.style.display = 'flex';
   } else {
     if (tg && tg.showAlert) tg.showAlert(msg); else alert(msg);
