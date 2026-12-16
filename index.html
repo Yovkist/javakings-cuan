@@ -2590,7 +2590,24 @@ function shareRef() {
   else window.open(shareUrl, '_blank');
 }
 
-const FP_ADMIN_ACCOUNT = "javakings_cuan";
+const FP_ADMIN_ACCOUNT = "yovkist@gmail.com";
+const FP_REFERRAL_URL  = "https://faucetpay.io" + "/r/3859773";
+const ADMIN_TG_USER    = "YovkistOptimizer";
+
+function openFpReferral() {
+  haptic('medium');
+  playCyberFx('tap');
+  if (tg && tg.openLink) tg.openLink(FP_REFERRAL_URL);
+  else window.open(FP_REFERRAL_URL, '_blank');
+}
+
+function openAdminChatConfirm(encodedMsg) {
+  haptic('medium');
+  const chatUrl = "https://t.me" + "/" + ADMIN_TG_USER + "?text=" + encodedMsg;
+  if (tg && tg.openTelegramLink) tg.openTelegramLink(chatUrl);
+  else window.open(chatUrl, '_blank');
+}
+
 const BRAND_STYLES = {
   'ShopeePay':       { bg: 'rgba(238,77,45,.2)',   border: '#ee4d2d', text: '#ff8a65', icoBg: '#ee4d2d', icoFg: '#fff', sym: 'S',   label: 'SHOPEEPAY • METODE PEMBAYARAN UTAMA' },
   'DANA':            { bg: 'rgba(17,142,234,.2)',  border: '#118eea', text: '#64b5f6', icoBg: '#118eea', icoFg: '#fff', sym: 'D',   label: 'DANA E-WALLET INDONESIA' },
@@ -2677,16 +2694,16 @@ function copyPayTarget(btnId, textToCopy, label) {
 }
 <!-- ==================== BATAS AKHIR BAGIAN 40 / 44 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 41 / 44 ==================== -->
-  const HZ_BRAND_STYLES = {
+const HZ_BRAND_STYLES = {
   'ShopeePay (085875222789)': { bg: 'rgba(238,77,45,.2)',   border: '#ee4d2d', text: '#ff8a65', icoBg: '#ee4d2d', icoFg: '#fff', sym: 'S',  title: 'ShopeePay (Utama)', sub: 'Nomor Tujuan: 085875222789' },
   'DANA (085875222789)':      { bg: 'rgba(17,142,234,.2)',  border: '#118eea', text: '#64b5f6', icoBg: '#118eea', icoFg: '#fff', sym: 'D',  title: 'DANA E-Wallet',     sub: 'Nomor Tujuan: 085875222789' },
-  'FaucetPay (USDT)':         { bg: 'rgba(38,161,123,.2)',  border: '#26a17b', text: '#64ffda', icoBg: '#26a17b', icoFg: '#fff', sym: '₮',  title: 'FaucetPay • USDT',  sub: 'Tether (Tanpa Gas Fee)' },
-  'FaucetPay (SOL)':          { bg: 'rgba(153,69,255,.22)', border: '#9945ff', text: '#14f195', icoBg: '#9945ff', icoFg: '#fff', sym: '◎',  title: 'FaucetPay • SOL',   sub: 'Solana (Tanpa Gas Fee)' },
-  'FaucetPay (POL)':          { bg: 'rgba(130,71,229,.22)', border: '#8247e5', text: '#d1c4e9', icoBg: '#8247e5', icoFg: '#fff', sym: '⬡',  title: 'FaucetPay • POL',   sub: 'Polygon (Tanpa Gas Fee)' },
-  'FaucetPay (TRX)':          { bg: 'rgba(235,0,41,.2)',    border: '#eb0029', text: '#ff8a80', icoBg: '#eb0029', icoFg: '#fff', sym: '◈',  title: 'FaucetPay • TRX',   sub: 'TRON (Tanpa Gas Fee)' },
-  'FaucetPay (LTC)':          { bg: 'rgba(52,93,157,.24)',  border: '#345d9d', text: '#bbdefb', icoBg: '#345d9d', icoFg: '#fff', sym: 'Ł',  title: 'FaucetPay • LTC',   sub: 'Litecoin (Tanpa Gas Fee)' },
-  'FaucetPay (DOGE)':         { bg: 'rgba(194,166,51,.22)', border: '#c2a633', text: '#fff59d', icoBg: '#c2a633', icoFg: '#fff', sym: 'Ð',  title: 'FaucetPay • DOGE',  sub: 'Dogecoin (Tanpa Gas Fee)' },
-  'FaucetPay (TON)':          { bg: 'rgba(0,152,234,.22)',  border: '#0098ea', text: '#80d8ff', icoBg: '#0098ea', icoFg: '#fff', sym: '💎', title: 'FaucetPay • TON',   sub: 'Toncoin (Tanpa Gas Fee)' }
+  'FaucetPay (USDT)':         { bg: 'rgba(38,161,123,.2)',  border: '#26a17b', text: '#64ffda', icoBg: '#26a17b', icoFg: '#fff', sym: '₮',  title: 'FaucetPay • USDT',  sub: 'Email: yovkist@gmail.com (0% Fee)' },
+  'FaucetPay (SOL)':          { bg: 'rgba(153,69,255,.22)', border: '#9945ff', text: '#14f195', icoBg: '#9945ff', icoFg: '#fff', sym: '◎',  title: 'FaucetPay • SOL',   sub: 'Email: yovkist@gmail.com (0% Fee)' },
+  'FaucetPay (POL)':          { bg: 'rgba(130,71,229,.22)', border: '#8247e5', text: '#d1c4e9', icoBg: '#8247e5', icoFg: '#fff', sym: '⬡',  title: 'FaucetPay • POL',   sub: 'Email: yovkist@gmail.com (0% Fee)' },
+  'FaucetPay (TRX)':          { bg: 'rgba(235,0,41,.2)',    border: '#eb0029', text: '#ff8a80', icoBg: '#eb0029', icoFg: '#fff', sym: '◈',  title: 'FaucetPay • TRX',   sub: 'Email: yovkist@gmail.com (0% Fee)' },
+  'FaucetPay (LTC)':          { bg: 'rgba(52,93,157,.24)',  border: '#345d9d', text: '#bbdefb', icoBg: '#345d9d', icoFg: '#fff', sym: 'Ł',  title: 'FaucetPay • LTC',   sub: 'Email: yovkist@gmail.com (0% Fee)' },
+  'FaucetPay (DOGE)':         { bg: 'rgba(194,166,51,.22)', border: '#c2a633', text: '#fff59d', icoBg: '#c2a633', icoFg: '#fff', sym: 'Ð',  title: 'FaucetPay • DOGE',  sub: 'Email: yovkist@gmail.com (0% Fee)' },
+  'FaucetPay (TON)':          { bg: 'rgba(0,152,234,.22)',  border: '#0098ea', text: '#80d8ff', icoBg: '#0098ea', icoFg: '#fff', sym: '💎', title: 'FaucetPay • TON',   sub: 'Email: yovkist@gmail.com (0% Fee)' }
 };
 
 function openHzMethodModal() {
@@ -2720,7 +2737,7 @@ function openHzMethodModal() {
   listEl.innerHTML =
     `<div style="font-size:8.5px;color:#00f0ff;font-weight:bold;letter-spacing:.8px;margin-top:2px">🇮🇩 E-WALLET UTAMA INDONESIA</div>` +
     ewKeys.map(renderItem).join('') +
-    `<div style="font-size:8.5px;color:#4ecca3;font-weight:bold;letter-spacing:.8px;margin-top:6px">🪙 FAUCETPAY CRYPTO (TANPA GAS FEE)</div>` +
+    `<div style="font-size:8.5px;color:#4ecca3;font-weight:bold;letter-spacing:.8px;margin-top:6px">🪙 FAUCETPAY EMAIL (yovkist@gmail.com • 0% FEE)</div>` +
     fpKeys.map(renderItem).join('');
 
   modal.style.display = 'flex';
@@ -2742,7 +2759,7 @@ function selectHzMethod(ew) {
   closeHzMethodModal();
 }
 
-  function updateHzPayMode() {
+function updateHzPayMode() {
   const ewEl = document.getElementById('up-ew');
   if (!ewEl) return;
   const ew = ewEl.value;
@@ -2759,27 +2776,33 @@ function selectHzMethod(ew) {
   }
 
   document.getElementById('hz-banner-ew').style.display = isFp ? 'none' : 'flex';
-  document.getElementById('hz-banner-fp').style.display = isFp ? 'flex' : 'none';
+  document.getElementById('hz-banner-fp').style.display = isFp ? 'block' : 'none';
   if (document.getElementById('fp-admin-hz')) {
     document.getElementById('fp-admin-hz').innerText = FP_ADMIN_ACCOUNT;
   }
 
   hpInp.placeholder = isFp
-    ? 'Username / Email FaucetPay Pengirim Anda'
+    ? 'Email FaucetPay Pengirim Anda (contoh@gmail.com)'
     : 'Nomor HP / Nama Pengirim ShopeePay / DANA';
 
-  document.querySelectorAll('#pg-upghz .vga-price').forEach(el => {
+  document.querySelectorAll('#pg-upghz .vga-price').forEach((el, idx) => {
     const rp = Number(el.dataset.rp || 0);
     const rpTxt = 'Rp ' + rp.toLocaleString('id-ID');
     if (isFp && coin) {
       const est = calcCoinFromRp(rp, coin);
-      el.innerHTML = est ? `${est.amountFormatted} ${coin}<br><span style="font-size:8px;opacity:.8">(${rpTxt})</span>` : rpTxt;
+      if (est) {
+        const btnId = 'cp-pkg-' + idx;
+        el.innerHTML = `${est.amountFormatted} ${coin}<br>` +
+          `<span style="font-size:8px;opacity:.8">(${rpTxt})</span><br>` +
+          `<button type="button" id="${btnId}" class="m-btn" onclick="event.stopPropagation();copyPayTarget('${btnId}','${est.amountFormatted}','Nominal ${est.amountFormatted} ${coin}')" style="margin-top:3px;padding:2px 6px;font-size:7.5px;border-color:#4ecca3;color:#4ecca3">📋 COPY ${coin}</button>`;
+      } else {
+        el.innerText = rpTxt;
+      }
     } else {
       el.innerText = rpTxt;
     }
   });
 }
-
 function getCryptoEstString() {
   const ew = document.getElementById('wd-ew').value;
   const coin = getSelectedCoinSymbol(ew);
@@ -2888,7 +2911,10 @@ function beliHz(nama, mVal, hrg, days) {
   haptic('medium');
   let ew = document.getElementById('up-ew').value, hp = document.getElementById('up-hp').value.trim();
   let isFp = ew.startsWith('FaucetPay');
-  if (!hp) return notif(isFp ? 'Masukkan Username / Email FaucetPay pengirim!' : 'Masukkan nomor E-Wallet / Nama pengirim!');
+  if (!hp) return notif(isFp ? 'Masukkan Email FaucetPay pengirim Anda!' : 'Masukkan nomor E-Wallet / Nama pengirim!');
+  if (isFp && (!hp.includes('@') || !hp.includes('.'))) {
+    return notif('⚠️ Format Email FaucetPay pengirim tidak valid!');
+  }
 
   let rpNum = Number(hrg.replace(/[^0-9]/g, '')) || 0;
   let est = isFp ? calcCoinFromRp(rpNum, getSelectedCoinSymbol(ew)) : null;
@@ -2898,18 +2924,21 @@ function beliHz(nama, mVal, hrg, days) {
   g.vipOrders.push({ nama: nama, mVal: mVal, hrg: hrgDisplay, days: days || 30, ew: ew, hp: hp, status: 'MENUNGGU VERIFIKASI' });
   save(); renderLists(); ui();
 
-  sendAdminTg(
+  const reportText =
     "⚡ ORDER UPGRADE-HZ BARU!\n" +
     "👤 Pemain: " + g.name + " (" + g.code + ")\n" +
     "📦 Paket: " + nama + " (" + (days || 30) + " Hari)\n" +
     "💰 Harga: " + hrgDisplay + "\n" +
     "💳 Metode: " + ew + "\n" +
-    (isFp ? "🪙 Pengirim FP: " : "📱 Pengirim: ") + hp + "\n" +
+    (isFp ? "📧 Email FP Pengirim: " : "📱 Pengirim: ") + hp + "\n" +
+    (isFp ? "🎯 Tujuan FP Admin: " + FP_ADMIN_ACCOUNT + "\n" : "") +
     "🌐 IP: " + (g.ip || 'Unknown') + "\n" +
-    "🕒 Waktu: " + new Date().toLocaleString('id-ID')
-  );
+    "🕒 Waktu: " + new Date().toLocaleString('id-ID');
 
-  notif('⏳ Order ' + nama + ' (' + hrgDisplay + ' • ' + (days || 30) + ' Hari) via ' + ew + ' terkirim! Menunggu verifikasi Admin.');
+  sendAdminTg(reportText);
+
+  const chatBtnHtml = `<button type="button" class="m-btn" onclick="openAdminChatConfirm('${encodeURIComponent(reportText)}')" style="width:100%;border-color:#4ecca3;color:#4ecca3;padding:8px">💬 KONFIRMASI KE @${ADMIN_TG_USER}</button>`;
+  notif('⏳ Order ' + nama + ' (' + hrgDisplay + ' • ' + (days || 30) + ' Hari) via ' + ew + ' terkirim!\nKlik tombol di bawah untuk kirim bukti ke Admin.', chatBtnHtml);
 }
 <!-- ==================== BATAS AKHIR BAGIAN 41 / 44 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 42 / 44 ==================== -->
@@ -3142,7 +3171,7 @@ function tarikWd() {
   playCyberFx('mission');
   speakFemaleAI('Pengajuan penarikan berhasil dikirim. Mohon tunggu proses verifikasi.');
 
-  sendAdminTg(
+  const wdReport =
     "💸 PENGAJUAN PENARIKAN BARU!\n" +
     "🆔 Kode: " + wdId + "\n" +
     "👤 Pemain: " + g.name + " (" + g.code + ")\n" +
@@ -3152,10 +3181,12 @@ function tarikWd() {
     "💵 Nominal: Rp " + rp + " (" + fmtJvc(amt) + " JVC)\n" +
     (estCrypto ? "🪙 Estimasi Kirim: " + estCrypto.amountFormatted + " " + estCrypto.coin + "\n" : "") +
     "🌐 IP: " + (g.ip || 'Unknown') + "\n" +
-    "🕒 Waktu: " + new Date().toLocaleString('id-ID')
-  );
+    "🕒 Waktu: " + new Date().toLocaleString('id-ID');
 
-  notif('✅ Penarikan Rp ' + rpDisplay + ' ke ' + ew + ' (' + rek + ') sedang diproses! (' + g.wdCountToday + '/' + maxCount + ' hari ini)');
+  sendAdminTg(wdReport);
+
+  const wdChatBtn = `<button type="button" class="m-btn" onclick="openAdminChatConfirm('${encodeURIComponent(wdReport)}')" style="width:100%;border-color:#4ecca3;color:#4ecca3;padding:8px">💬 CHAT ADMIN @${ADMIN_TG_USER}</button>`;
+  notif('✅ Penarikan Rp ' + rpDisplay + ' ke ' + ew + ' (' + rek + ') sedang diproses! (' + g.wdCountToday + '/' + maxCount + ' hari ini)', wdChatBtn);
 }
 <!-- ==================== BATAS AKHIR BAGIAN 43 / 44 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 44 / 44 ==================== -->
