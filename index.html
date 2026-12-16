@@ -419,57 +419,60 @@
     font-size:7px;font-weight:bold;letter-spacing:.8px;color:#7ef9ff;
     border-bottom:1px dashed rgba(0,240,255,.35);padding-bottom:3px;margin-bottom:4px
   }
-  /* 2 SAYAP KIRI + TENGAH + 2 SAYAP KANAN */
+   /* 2 TUMPUK ATAS-BAWAH DI KIRI & KANAN + SALDO JVM LEGA DI TENGAH */
   .stats-quad-row{
-    display:grid;grid-template-columns:36px 36px 1fr 36px 36px;align-items:center;gap:3px
+    display:grid;grid-template-columns:54px 1fr 54px;align-items:stretch;gap:4px
+  }
+  .stats-wing-col{
+    display:flex;flex-direction:column;gap:3px
   }
   .stats-mini-pod{
-    display:flex;flex-direction:column;justify-content:space-between;align-items:center;
-    height:46px;padding:3px 1px;font-size:6.2px;line-height:1.1;color:#8ce8ff;
-    background:linear-gradient(180deg,rgba(0,240,255,.12),rgba(2,12,28,.85));
-    border:1px solid rgba(0,240,255,.42);
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    flex:1;padding:3px 2px;font-size:6.5px;line-height:1.15;color:#8ce8ff;
+    background:linear-gradient(180deg,rgba(0,240,255,.14),rgba(2,12,28,.88));
+    border:1px solid rgba(0,240,255,.45);
     clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)
   }
-  .stats-mini-pod.amber{border-color:rgba(255,174,0,.55);background:linear-gradient(180deg,rgba(255,174,0,.12),rgba(2,12,28,.85))}
-  .gauge-bars{display:flex;gap:1.5px;justify-content:center;align-items:flex-end;height:13px}
+  .stats-mini-pod.amber{border-color:rgba(255,174,0,.55);background:linear-gradient(180deg,rgba(255,174,0,.14),rgba(2,12,28,.88))}
+  .gauge-bars{display:flex;gap:2px;justify-content:center;align-items:flex-end;height:9px;margin:1.5px 0}
   .gauge-bars span{width:2.5px;background:#00f0ff;box-shadow:0 0 5px #00f0ff;animation:corePulse .85s infinite alternate}
-  .gauge-bars span:nth-child(2){height:11px;animation-delay:.2s;background:#4ecca3}
-  .gauge-bars span:nth-child(3){height:7px;animation-delay:.4s}
-  .gauge-bars span:nth-child(4){height:13px;animation-delay:.1s;background:#ffae00}
+  .gauge-bars span:nth-child(2){height:7px;animation-delay:.2s;background:#4ecca3}
+  .gauge-bars span:nth-child(3){height:5px;animation-delay:.4s}
+  .gauge-bars span:nth-child(4){height:9px;animation-delay:.1s;background:#ffae00}
 
-  /* TOMBOL KOKPIT RAPAT + HIASAN SAYAP DALAM */
+  /* TOMBOL KOKPIT SUPER RAPAT */
   .cockpit-controls{
-    display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 0
+    display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:2px 0
   }
   .cockpit-controls button.btn{
-    margin:0 !important;padding:7px 6px !important;font-size:9px !important;
-    line-height:1.2;min-height:38px;display:flex !important;align-items:center;justify-content:center;text-align:center
+    margin:0 !important;padding:5px 6px !important;font-size:8.8px !important;
+    line-height:1.15;min-height:34px;display:flex !important;align-items:center;justify-content:center;text-align:center
   }
   .cockpit-controls button.btn.span-full{
-    grid-column:span 2;min-height:40px;font-size:10px !important;
-    justify-content:space-between !important;padding:7px 12px !important;
-    clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px),0 13px) !important
+    grid-column:span 2;min-height:33px;font-size:9.8px !important;
+    justify-content:space-between !important;padding:5px 11px !important;
+    clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px) !important
   }
   .btn-wing-deco{
     display:inline-flex;align-items:center;gap:2px;font-size:7.5px;letter-spacing:.5px;
-    color:#4ecca3;opacity:.9;flex-shrink:0
+    color:#4ecca3;opacity:.95;flex-shrink:0
   }
   .btn-wing-deco i{
-    display:inline-block;width:3px;height:11px;background:#00f0ff;
+    display:inline-block;width:3px;height:10px;background:#00f0ff;
     box-shadow:0 0 6px #00f0ff;transform:skewX(-18deg)
   }
-  .btn-wing-deco i:nth-child(2){height:8px;background:#4ecca3}
+  .btn-wing-deco i:nth-child(2){height:7px;background:#4ecca3}
   .btn-wing-deco i:nth-child(3){height:5px;background:#ffae00}
   .cockpit-controls button.btn.wing-l{
-    clip-path:polygon(11px 0,100% 0,calc(100% - 7px) 100%,0 100%,0 11px) !important;
+    clip-path:polygon(10px 0,100% 0,calc(100% - 6px) 100%,0 100%,0 10px) !important;
     border-right:2px solid #00f0ff !important
   }
   .cockpit-controls button.btn.wing-r{
-    clip-path:polygon(7px 0,calc(100% - 11px) 0,100% 11px,100% 100%,0 100%) !important;
+    clip-path:polygon(6px 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%) !important;
     border-left:2px solid #e056fd !important
   }
-  #pg-home .box{margin-top:4px !important;padding:7px !important}
-
+  #pg-home .stats{padding:5px !important;margin-bottom:2px !important}
+  #pg-home .box{margin-top:3px !important;padding:6px !important}
 </style>
 </head>
 <body>
@@ -579,37 +582,39 @@
         <span style="color:#4ecca3">● NEURAL LINK 99.9%</span>
         <span>SYS: v5.0</span>
       </div>
-      <div class="stats-quad-row">
-        <!-- SAYAP KIRI 1 -->
-        <div class="stats-mini-pod">
-          <span style="color:#00f0ff;font-weight:bold">HASH</span>
-          <div class="gauge-bars"><span style="height:9px"></span><span></span><span></span><span></span></div>
-          <span style="color:#4ecca3;font-weight:bold">MAX</span>
-        </div>
-        <!-- SAYAP KIRI 2 -->
-        <div class="stats-mini-pod amber">
-          <span style="color:#ffae00;font-weight:bold">VOLT</span>
-          <div class="gauge-bars"><span style="height:12px"></span><span style="height:8px"></span><span style="height:13px"></span></div>
-          <span style="color:#ffe082;font-weight:bold">1.35V</span>
+            <div class="stats-quad-row">
+        <!-- SAYAP KIRI: 2 POD ATAS-BAWAH -->
+        <div class="stats-wing-col">
+          <div class="stats-mini-pod">
+            <span style="color:#00f0ff;font-weight:bold">HASH</span>
+            <div class="gauge-bars"><span style="height:7px"></span><span></span><span></span><span></span></div>
+            <span style="color:#4ecca3;font-weight:bold">MAX</span>
+          </div>
+          <div class="stats-mini-pod amber">
+            <span style="color:#ffae00;font-weight:bold">VOLT</span>
+            <div class="gauge-bars"><span style="height:8px"></span><span style="height:5px"></span><span style="height:9px"></span></div>
+            <span style="color:#ffe082;font-weight:bold">1.35V</span>
+          </div>
         </div>
 
-        <!-- TENGAH: SALDO JVM & JVC -->
-        <div style="min-width:0">
+        <!-- TENGAH: SALDO JVM & JVC LEGA -->
+        <div style="display:flex;flex-direction:column;justify-content:center;min-width:0">
           <div class="tb-val" style="font-size:24px"><span id="tb">0,000</span> JVM</div>
-          <div style="font-size:10.5px;color:#ffae00;margin-top:1px;">SALDO JVC: <strong id="jvc">0</strong> JVC</div>
+          <div style="font-size:10.5px;color:#ffae00;margin-top:2px;">SALDO JVC: <strong id="jvc">0</strong> JVC</div>
         </div>
 
-        <!-- SAYAP KANAN 1 -->
-        <div class="stats-mini-pod amber">
-          <span style="color:#ffae00;font-weight:bold">TEMP</span>
-          <div class="gauge-bars"><span style="height:13px"></span><span style="height:10px"></span><span style="height:7px"></span></div>
-          <span style="color:#7ef9ff;font-weight:bold">39°C</span>
-        </div>
-        <!-- SAYAP KANAN 2 -->
-        <div class="stats-mini-pod">
-          <span style="color:#4ecca3;font-weight:bold">FAN</span>
-          <div class="gauge-bars"><span style="height:8px"></span><span style="height:13px"></span><span style="height:11px"></span><span></span></div>
-          <span style="color:#00f0ff;font-weight:bold">9.9K</span>
+        <!-- SAYAP KANAN: 2 POD ATAS-BAWAH -->
+        <div class="stats-wing-col">
+          <div class="stats-mini-pod amber">
+            <span style="color:#ffae00;font-weight:bold">TEMP</span>
+            <div class="gauge-bars"><span style="height:9px"></span><span style="height:7px"></span><span style="height:5px"></span></div>
+            <span style="color:#7ef9ff;font-weight:bold">39°C</span>
+          </div>
+          <div class="stats-mini-pod">
+            <span style="color:#4ecca3;font-weight:bold">FAN</span>
+            <div class="gauge-bars"><span style="height:6px"></span><span style="height:9px"></span><span style="height:8px"></span><span></span></div>
+            <span style="color:#00f0ff;font-weight:bold">9.9K</span>
+          </div>
         </div>
       </div>
       <div class="sub" style="margin-top:4px">AUTO-SYNC: <span id="rate">1.00</span> JVM / DETIK • <span id="core-rst-info" style="color:#70d6ff">CORE LV.1 (BASE) • RESET TIAP 1 HARI</span></div>
