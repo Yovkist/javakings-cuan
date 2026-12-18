@@ -478,63 +478,54 @@
   }
 <!-- ==================== BATAS AKHIR BAGIAN 15A / 50 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 15B / 50 ==================== -->
-  /* ================= PEMULIHAN FRAME JUDUL + SISIPAN LINE MERAH DI BORDER BIRU ================= */
+  /* ================= FRAME JUDUL & BORDER BIRU TIPIS BERINTI GARIS MERAH ================= */
   .hud .header-cockpit{
     display:block !important;position:relative !important;overflow:hidden !important;
     padding:9px 8px 10px !important;margin:0 0 7px !important;
+    animation:none !important;
     border-top:1px solid #00f0ff !important;border-bottom:1px solid #00f0ff !important;
-    border-left:5px solid #00f0ff !important;border-right:5px solid #00f0ff !important;
+    border-left:4px solid #00f0ff !important;border-right:4px solid #00f0ff !important;
+    border-image:linear-gradient(90deg,#00f0ff 0%,#00f0ff 38%,#ff2a55 38%,#ff2a55 62%,#00f0ff 62%,#00f0ff 100%) 1 !important;
     background:
-      radial-gradient(circle at top center,rgba(0,240,255,.24),rgba(2,10,24,.95) 85%),
-      linear-gradient(rgba(0,240,255,.08) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(0,240,255,.08) 1px,transparent 1px) !important;
+      radial-gradient(circle at top center,rgba(0,240,255,.26),rgba(2,10,24,.96) 85%),
+      linear-gradient(rgba(0,240,255,.09) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,240,255,.09) 1px,transparent 1px) !important;
     background-size:100% 100%,14px 14px,14px 14px !important;
-    box-shadow:
-      inset 2px 0 0 #00f0ff, inset 3.5px 0 0 #ff2a55,
-      inset -2px 0 0 #00f0ff, inset -3.5px 0 0 #ff2a55,
-      inset 0 0 18px rgba(0,240,255,.32), 0 3px 10px rgba(255,42,85,.35) !important;
-    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px) !important
+    box-shadow:inset 0 0 16px rgba(0,240,255,.32),0 2px 8px rgba(255,42,85,.35) !important
   }
 
   #pg-home .stats,.stats{
     display:block !important;position:relative !important;overflow:hidden !important;
+    animation:none !important;
     border-top:1px solid #00f0ff !important;border-bottom:1px solid #00f0ff !important;
-    border-left:5px solid #00f0ff !important;border-right:5px solid #00f0ff !important;
+    border-left:4px solid #00f0ff !important;border-right:4px solid #00f0ff !important;
+    border-image:linear-gradient(90deg,#00f0ff 0%,#00f0ff 38%,#ff2a55 38%,#ff2a55 62%,#00f0ff 62%,#00f0ff 100%) 1 !important;
     background:
-      radial-gradient(circle at top center,rgba(0,240,255,.22),rgba(2,10,24,.94) 85%),
+      radial-gradient(circle at top center,rgba(0,240,255,.22),rgba(2,10,24,.95) 85%),
       linear-gradient(rgba(0,240,255,.08) 1px,transparent 1px),
       linear-gradient(90deg,rgba(0,240,255,.08) 1px,transparent 1px) !important;
     background-size:100% 100%,14px 14px,14px 14px !important;
-    box-shadow:
-      inset 2px 0 0 #00f0ff, inset 3.5px 0 0 #ff2a55,
-      inset -2px 0 0 #00f0ff, inset -3.5px 0 0 #ff2a55,
-      inset 0 0 18px rgba(0,240,255,.28), 0 0 15px rgba(0,240,255,.22) !important;
-    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px) !important;
+    box-shadow:inset 0 0 18px rgba(0,240,255,.28),0 0 12px rgba(0,240,255,.2) !important;
     padding:6px 6px !important;margin:7px 0 !important
   }
 
-  .hud button.btn{
-    border-left:5px solid #00f0ff !important;border-right:5px solid #00f0ff !important;
-    box-shadow:
-      inset 2px 0 0 #00f0ff, inset 3.5px 0 0 #ff2a55,
-      inset -2px 0 0 #00f0ff, inset -3.5px 0 0 #ff2a55,
-      0 0 10px rgba(0,240,255,.35) !important
-  }
   .reactor-bay{
     margin:7px 0 !important;
-    border-left:5px solid #00f0ff !important;border-right:5px solid #4ecca3 !important;
-    box-shadow:
-      inset 2px 0 0 #00f0ff, inset 3.5px 0 0 #ff2a55,
-      inset -2px 0 0 #4ecca3, inset -3.5px 0 0 #ff2a55,
-      inset 0 0 18px rgba(0,240,255,.25), 0 3px 10px rgba(255,42,85,.35) !important
+    border-top:1px solid #00f0ff !important;border-bottom:1px solid #00f0ff !important;
+    border-left:4px solid #00f0ff !important;border-right:4px solid #4ecca3 !important;
+    border-image:linear-gradient(90deg,#00f0ff 0%,#00f0ff 38%,#ff2a55 38%,#ff2a55 62%,#00f0ff 62%,#00f0ff 100%) 1 !important;
+    box-shadow:inset 0 0 16px rgba(0,240,255,.25),0 2px 8px rgba(255,42,85,.35) !important
   }
 
-  /* GARIS MERAH TIPIS DI SELA-SELA PEMISAH ANTAR PANEL */
-  .header-sep-red{
-    height:1px;margin:0 6px 6px;position:relative;
-    background:linear-gradient(90deg,transparent,#ff2a55 25%,#ff2a55 75%,transparent);
-    box-shadow:0 0 6px #ff2a55
+  .hud button.btn{
+    animation:none !important;
+    border-top:1px solid #00f0ff !important;border-bottom:1px solid #00f0ff !important;
+    border-left:4px solid #00f0ff !important;border-right:4px solid #00f0ff !important;
+    border-image:linear-gradient(90deg,#00f0ff 0%,#00f0ff 38%,#ff2a55 38%,#ff2a55 62%,#00f0ff 62%,#00f0ff 100%) 1 !important;
+    box-shadow:inset 0 0 10px rgba(0,240,255,.22),0 0 8px rgba(0,240,255,.2) !important
   }
+
+  /* GARIS MERAH TIPIS PEMISAH ANTAR PANEL */
   .cockpit-controls{
     position:relative;padding:6px 0;margin:6px 0 !important;
     border-top:1px solid rgba(255,42,85,.65);
@@ -746,7 +737,6 @@
     </div>
   </div>
 <!-- ==================== BATAS AKHIR BAGIAN 17 / 50 ==================== -->
-
 <!-- ==================== BATAS AWAL BAGIAN 18 / 50 ==================== -->
   <!-- HALAMAN 2: REFERRAL -->
   <div id="pg-ref" class="page">
@@ -842,7 +832,6 @@
         </button>
       </div>
 <!-- ==================== BATAS AKHIR BAGIAN 19 / 50 ==================== -->
-
 <!-- ==================== BATAS AWAL BAGIAN 20 / 50 ==================== -->
       <div class="hz-sec" id="hz-bulanan">
         <button class="vga-card silver" onclick="beliHz('VIP SILVER • RTX-4080',1.85,'Rp 57.000',30)">
