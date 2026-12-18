@@ -478,50 +478,67 @@
   }
 <!-- ==================== BATAS AKHIR BAGIAN 15A / 50 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 15B / 50 ==================== -->
-  /* ================= FRAME JUDUL & BORDER BIRU TIPIS BERINTI GARIS MERAH ================= */
+  /* ================= FRAME JUDUL & BORDER BIRU 3PX BERINTI GARIS MERAH 1PX ================= */
   .hud .header-cockpit{
     display:block !important;position:relative !important;overflow:hidden !important;
-    padding:9px 8px 10px !important;margin:0 0 7px !important;
+    padding:9px 10px 10px !important;margin:0 0 7px !important;
     animation:none !important;
+    border-image:none !important;
     border-top:1px solid #00f0ff !important;border-bottom:1px solid #00f0ff !important;
-    border-left:4px solid #00f0ff !important;border-right:4px solid #00f0ff !important;
-    border-image:linear-gradient(90deg,#00f0ff 0%,#00f0ff 38%,#ff2a55 38%,#ff2a55 62%,#00f0ff 62%,#00f0ff 100%) 1 !important;
+    border-left:none !important;border-right:none !important;
     background:
+      linear-gradient(90deg,#00f0ff 0 1px,#ff2a55 1px 2px,#00f0ff 2px 3px) left top / 3px 100% no-repeat,
+      linear-gradient(90deg,#00f0ff 0 1px,#ff2a55 1px 2px,#00f0ff 2px 3px) right top / 3px 100% no-repeat,
       radial-gradient(circle at top center,rgba(0,240,255,.26),rgba(2,10,24,.96) 85%),
       linear-gradient(rgba(0,240,255,.09) 1px,transparent 1px),
       linear-gradient(90deg,rgba(0,240,255,.09) 1px,transparent 1px) !important;
-    background-size:100% 100%,14px 14px,14px 14px !important;
-    box-shadow:inset 0 0 16px rgba(0,240,255,.32),0 2px 8px rgba(255,42,85,.35) !important
+    background-size:3px 100%,3px 100%,100% 100%,14px 14px,14px 14px !important;
+    box-shadow:inset 0 0 16px rgba(0,240,255,.32),0 2px 8px rgba(255,42,85,.35) !important;
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px) !important
   }
 
   #pg-home .stats,.stats{
     display:block !important;position:relative !important;overflow:hidden !important;
     animation:none !important;
+    border-image:none !important;
     border-top:1px solid #00f0ff !important;border-bottom:1px solid #00f0ff !important;
-    border-left:4px solid #00f0ff !important;border-right:4px solid #00f0ff !important;
-    border-image:linear-gradient(90deg,#00f0ff 0%,#00f0ff 38%,#ff2a55 38%,#ff2a55 62%,#00f0ff 62%,#00f0ff 100%) 1 !important;
+    border-left:none !important;border-right:none !important;
     background:
+      linear-gradient(90deg,#00f0ff 0 1px,#ff2a55 1px 2px,#00f0ff 2px 3px) left top / 3px 100% no-repeat,
+      linear-gradient(90deg,#00f0ff 0 1px,#ff2a55 1px 2px,#00f0ff 2px 3px) right top / 3px 100% no-repeat,
       radial-gradient(circle at top center,rgba(0,240,255,.22),rgba(2,10,24,.95) 85%),
       linear-gradient(rgba(0,240,255,.08) 1px,transparent 1px),
       linear-gradient(90deg,rgba(0,240,255,.08) 1px,transparent 1px) !important;
-    background-size:100% 100%,14px 14px,14px 14px !important;
+    background-size:3px 100%,3px 100%,100% 100%,14px 14px,14px 14px !important;
     box-shadow:inset 0 0 18px rgba(0,240,255,.28),0 0 12px rgba(0,240,255,.2) !important;
-    padding:6px 6px !important;margin:7px 0 !important
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px) !important;
+    padding:6px 8px !important;margin:7px 0 !important
   }
 
   .reactor-bay{
     margin:7px 0 !important;
+    border-image:none !important;
     border-top:1px solid #00f0ff !important;border-bottom:1px solid #00f0ff !important;
-    border-left:4px solid #00f0ff !important;border-right:4px solid #4ecca3 !important;
-    border-image:linear-gradient(90deg,#00f0ff 0%,#00f0ff 38%,#ff2a55 38%,#ff2a55 62%,#00f0ff 62%,#00f0ff 100%) 1 !important;
+    border-left:none !important;border-right:none !important;
+    background:
+      linear-gradient(90deg,#00f0ff 0 1px,#ff2a55 1px 2px,#00f0ff 2px 3px) left top / 3px 100% no-repeat,
+      linear-gradient(90deg,#00f0ff 0 1px,#ff2a55 1px 2px,#00f0ff 2px 3px) right top / 3px 100% no-repeat,
+      radial-gradient(circle at center,rgba(0,240,255,.22),rgba(2,10,24,.95) 80%),
+      linear-gradient(rgba(0,240,255,.07) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,240,255,.07) 1px,transparent 1px) !important;
+    background-size:3px 100%,3px 100%,100% 100%,11px 11px,11px 11px !important;
     box-shadow:inset 0 0 16px rgba(0,240,255,.25),0 2px 8px rgba(255,42,85,.35) !important
   }
 
   .hud button.btn{
     animation:none !important;
+    border-image:none !important;
     border-top:1px solid #00f0ff !important;border-bottom:1px solid #00f0ff !important;
-    border-left:4px solid #00f0ff !important;border-right:4px solid #00f0ff !important;
-    border-image:linear-gradient(90deg,#00f0ff 0%,#00f0ff 38%,#ff2a55 38%,#ff2a55 62%,#00f0ff 62%,#00f0ff 100%) 1 !important;
+    border-left:none !important;border-right:none !important;
+    background:
+      linear-gradient(90deg,#00f0ff 0 1px,#ff2a55 1px 2px,#00f0ff 2px 3px) left top / 3px 100% no-repeat,
+      linear-gradient(90deg,#00f0ff 0 1px,#ff2a55 1px 2px,#00f0ff 2px 3px) right top / 3px 100% no-repeat,
+      linear-gradient(135deg,rgba(0,240,255,.16),rgba(0,115,230,.4),rgba(0,240,255,.16)) !important;
     box-shadow:inset 0 0 10px rgba(0,240,255,.22),0 0 8px rgba(0,240,255,.2) !important
   }
 
@@ -548,7 +565,7 @@
   /* ================= AKSEN LINE MERAH SUDUT & TOMBOL ================= */
   .hud::before{content:'';position:absolute;top:4px;right:4px;width:14px;height:14px;border-top:2px solid #ff2a55;border-right:2px solid #ff2a55;filter:drop-shadow(0 0 5px #ff2a55);pointer-events:none;z-index:5}
   .hud::after{content:'';position:absolute;bottom:4px;left:4px;width:14px;height:14px;border-bottom:2px solid #ff2a55;border-left:2px solid #ff2a55;filter:drop-shadow(0 0 5px #ff2a55);pointer-events:none;z-index:5}
-  .header-cockpit::before{content:'';position:absolute;top:4px;right:4px;width:10px;height:10px;border-top:2px solid #ff2a55;border-right:2px solid #ff2a55;filter:drop-shadow(0 0 4px #ff2a55);pointer-events:none}
+  .header-cockpit::before{content:'';position:absolute;top:4px;right:5px;width:10px;height:10px;border-top:2px solid #ff2a55;border-right:2px solid #ff2a55;filter:drop-shadow(0 0 4px #ff2a55);pointer-events:none}
   .header-cockpit::after,.stats::after,.jk-notif-frame::after{border-right-color:#ff2a55 !important;border-bottom-color:#ff2a55 !important;filter:drop-shadow(0 0 4px #ff2a55)}
   .box{position:relative}
   .box::before{content:'';position:absolute;top:3px;right:3px;width:8px;height:8px;border-top:1.5px solid #ff2a55;border-right:1.5px solid #ff2a55;filter:drop-shadow(0 0 3px #ff2a55);pointer-events:none}
