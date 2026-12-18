@@ -395,7 +395,7 @@
   .jk-notif-btn:active{transform:scale(.96)}
   @keyframes hudNotifPop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
 <!-- ==================== BATAS AKHIR BAGIAN 14 / 50 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 15 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 15A / 50 ==================== -->
   /* UPGRADE KOKPIT PADAT & PENUH INSTRUMEN */
   .reactor-bay{
     position:relative;overflow:hidden;
@@ -464,7 +464,7 @@
   #pg-home .cockpit-controls > button.btn{margin:0 !important;padding:4px 6px !important;min-height:28px !important;line-height:1.1 !important}
   #pg-home .cockpit-controls > button.btn.span-full{min-height:28px !important;padding:4px 10px !important}
   #pg-home .box{margin-top:2px !important;padding:5px 6px !important}
-      #spin-ad-slots{display:flex;flex-direction:column;gap:3.5px;flex:1;justify-content:center;margin:2px 0}
+  #spin-ad-slots{display:flex;flex-direction:column;gap:3.5px;flex:1;justify-content:center;margin:2px 0}
   .spin-ad-mini{
     display:block;width:100%;padding:4px 2px;margin:0;
     font-family:inherit;font-size:7.6px;font-weight:bold;line-height:1.15;
@@ -476,11 +476,103 @@
   .spin-ad-mini:disabled{
     opacity:.55;border-color:#4ecca3;color:#8ce8ff;background:rgba(2,12,28,.8);cursor:not-allowed
   }
+<!-- ==================== BATAS AKHIR BAGIAN 15A / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 15B / 50 ==================== -->
+  /* ================= AKSEN LINE MERAH SUDUT & TOMBOL ================= */
+  .hud::before{
+    content:'';position:absolute;top:4px;right:4px;width:14px;height:14px;
+    border-top:2px solid #ff2a55;border-right:2px solid #ff2a55;
+    filter:drop-shadow(0 0 5px #ff2a55);pointer-events:none;z-index:5
+  }
+  .hud::after{
+    content:'';position:absolute;bottom:4px;left:4px;width:14px;height:14px;
+    border-bottom:2px solid #ff2a55;border-left:2px solid #ff2a55;
+    filter:drop-shadow(0 0 5px #ff2a55);pointer-events:none;z-index:5
+  }
+  .header-cockpit::before{
+    content:'';position:absolute;top:4px;right:4px;width:10px;height:10px;
+    border-top:2px solid #ff2a55;border-right:2px solid #ff2a55;
+    filter:drop-shadow(0 0 4px #ff2a55);pointer-events:none
+  }
+  .header-cockpit::after{border-right-color:#ff2a55 !important;border-bottom-color:#ff2a55 !important;filter:drop-shadow(0 0 4px #ff2a55)}
+  .stats::after,.jk-notif-frame::after{border-right-color:#ff2a55 !important;border-bottom-color:#ff2a55 !important;filter:drop-shadow(0 0 4px #ff2a55)}
+  .box{position:relative}
+  .box::before{
+    content:'';position:absolute;top:3px;right:3px;width:8px;height:8px;
+    border-top:1.5px solid #ff2a55;border-right:1.5px solid #ff2a55;
+    filter:drop-shadow(0 0 3px #ff2a55);pointer-events:none
+  }
+  .box::after{
+    content:'';position:absolute;bottom:3px;left:3px;width:8px;height:8px;
+    border-bottom:1.5px solid #ff2a55;border-left:1.5px solid #ff2a55;
+    filter:drop-shadow(0 0 3px #ff2a55);pointer-events:none
+  }
+  .nav-dock{position:relative}
+  .nav-dock::before{
+    content:'';position:absolute;top:3px;right:3px;width:9px;height:9px;
+    border-top:1.5px solid #ff2a55;border-right:1.5px solid #ff2a55;pointer-events:none
+  }
+  .nav-dock::after{
+    content:'';position:absolute;bottom:3px;left:3px;width:9px;height:9px;
+    border-bottom:1.5px solid #ff2a55;border-left:1.5px solid #ff2a55;pointer-events:none
+  }
+  /* Garis merah sudut pada setiap tombol */
+  .hud button.btn::after,.m-btn::after,.s-btn::after,.nav-btn::after,.pkg-btn::after,.nom-btn::after,.hz-tab::after,.vga-card::after{
+    border-right:2px solid #ff2a55 !important;
+    border-bottom:2px solid #ff2a55 !important;
+    filter:drop-shadow(0 0 4px rgba(255,42,85,.9))
+  }
+  .spin-ad-mini::after,.jk-notif-btn::after{
+    content:'';position:absolute;right:3px;bottom:3px;width:5px;height:5px;
+    border-right:1.5px solid #ff2a55;border-bottom:1.5px solid #ff2a55;pointer-events:none
+  }
+  .jk-notif-btn{position:relative;overflow:hidden}
 
+  /* ================= POLESAN MISI IKLAN GAHAR (3 KOLOM PADAT) ================= */
+  .misi-header-bar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:4px 7px;margin-bottom:5px;font-size:8px;font-weight:bold;letter-spacing:.7px;
+    background:linear-gradient(90deg,rgba(255,42,85,.18),rgba(0,240,255,.12),rgba(255,174,0,.18));
+    border-left:3px solid #ff2a55;border-right:3px solid #ffae00;
+    border-top:1px solid rgba(255,42,85,.45);border-bottom:1px solid rgba(0,240,255,.4);
+    clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)
+  }
+  .misi-header-bar.vip{
+    background:linear-gradient(90deg,rgba(224,86,253,.24),rgba(255,42,85,.16),rgba(0,240,255,.2));
+    border-left-color:#e056fd;border-right-color:#ff2a55
+  }
+  .ad-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:6px}
+  .ad-card-pro{
+    padding:6px 3px !important;min-height:46px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    background:
+      radial-gradient(circle at top,rgba(255,174,0,.22),rgba(2,12,28,.95) 85%),
+      repeating-linear-gradient(0deg,rgba(0,240,255,.05) 0px,rgba(0,240,255,.05) 1px,transparent 1px,transparent 4px) !important;
+    border-top:1px solid #ffae00 !important;border-bottom:1px solid #00f0ff !important;
+    border-left:2.5px solid #ff2a55 !important;border-right:2.5px solid #ffae00 !important;
+    box-shadow:inset 0 0 10px rgba(255,174,0,.18),0 0 8px rgba(0,240,255,.2) !important
+  }
+  .ad-card-pro.vip{
+    background:
+      radial-gradient(circle at top,rgba(224,86,253,.32),rgba(12,5,28,.96) 85%),
+      repeating-linear-gradient(0deg,rgba(224,86,253,.07) 0px,rgba(224,86,253,.07) 1px,transparent 1px,transparent 4px) !important;
+    border-top:1px solid #e056fd !important;border-bottom:1px solid #00f0ff !important;
+    border-left:2.5px solid #ff2a55 !important;border-right:2.5px solid #e056fd !important;
+    box-shadow:inset 0 0 12px rgba(224,86,253,.28),0 0 10px rgba(224,86,253,.28) !important
+  }
+  .ad-card-pro:disabled{
+    background:rgba(2,10,22,.85) !important;
+    border-color:rgba(0,240,255,.35) !important;border-left-color:rgba(255,42,85,.45) !important;
+    opacity:.62 !important
+  }
+  .ad-tag-top{font-size:6.8px;letter-spacing:.6px;color:#7ef9ff;opacity:.9}
+  .ad-tag-main{font-size:8.5px;font-weight:900;letter-spacing:.5px;color:#fff}
+  .ad-tag-rew{font-size:8.8px;font-weight:900;color:#ffae00;text-shadow:0 0 6px rgba(255,174,0,.8)}
+  .ad-card-pro.vip .ad-tag-rew{color:#00f0ff;text-shadow:0 0 7px rgba(0,240,255,.9)}
 </style>
 </head>
 <body>
-<!-- ==================== BATAS AKHIR BAGIAN 15 / 50 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 15B / 50 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 16 / 50 ==================== -->
 <div class="hud">
   <div class="header-cockpit">
@@ -704,7 +796,6 @@
         <button class="hz-tab" id="tab-bulanan" onclick="setHzTab('bulanan')">👑 BULANAN VIP</button>
       </div>
 <!-- ==================== BATAS AKHIR BAGIAN 18 / 50 ==================== -->
-
 <!-- ==================== BATAS AWAL BAGIAN 19 / 50 ==================== -->
       <div class="hz-sec act" id="hz-harian">
         <button class="vga-card" onclick="beliHz('HARIAN • GTX-1050',1.15,'Rp 1.000',1)">
@@ -765,7 +856,6 @@
     </div>
   </div>
 <!-- ==================== BATAS AKHIR BAGIAN 20 / 50 ==================== -->
-
 <!-- ==================== BATAS AWAL BAGIAN 21 / 50 ==================== -->
   <!-- HALAMAN 4: MISI -->
   <div id="pg-iklan" class="page">
@@ -784,13 +874,20 @@
         <button class="btn b-start" id="btn-daily-claim" onclick="claimDailyCheckin()">🎁 KLAIM ABSEN HARI INI</button>
       </div>
 
-      <!-- SUB-TAB 2: MISI IKLAN -->
+      <!-- SUB-TAB 2: MISI IKLAN GAHAR (15 REGULER + 9 VIP • 3 KOLOM PADAT) -->
       <div id="msec-iklan" style="display:none">
-        <div style="font-size:9px;color:#ffae00;margin-bottom:6px">MISI REGULER (+139 JVC • RESET 30 MENIT)</div>
-        <div class="grid2" id="ad-grid"></div>
-        <div class="b-title" style="color:#00f0ff;margin-top:10px">👑 MISI VIP ELITE (+999 JVC • RESET 10 MENIT)</div>
-        <div style="font-size:9px;color:#70d6ff;margin-bottom:6px">Khusus Operator Aktif Paket Upgrade-HZ / VIP</div>
-        <div class="grid2" id="vip-ad-grid"></div>
+        <div class="misi-header-bar">
+          <span style="color:#ffae00">⚡ REGULER 15 NODE</span>
+          <span style="color:#4ecca3">+139 JVC • 30M</span>
+        </div>
+        <div class="ad-grid-3" id="ad-grid"></div>
+
+        <div class="misi-header-bar vip" style="margin-top:8px">
+          <span style="color:#e056fd">👑 VIP ELITE 9 NODE</span>
+          <span style="color:#00f0ff">+999 JVC • 10M</span>
+        </div>
+        <div style="font-size:8px;color:#70d6ff;margin-bottom:5px">Khusus Operator Aktif Paket Upgrade-HZ / VIP</div>
+        <div class="ad-grid-3" id="vip-ad-grid"></div>
       </div>
 
       <!-- SUB-TAB 3: JARVIS REACTOR SPIN (COCKPIT KIRI-TENGAH-KANAN) -->
@@ -1653,33 +1750,33 @@ function ui() {
   }
   if (bs && bs.parentElement && bs.parentElement.tagName === 'BUTTON') bs.parentElement.disabled = bs.disabled;
 
-  for (let i = 1; i <= 10; i++) {
+  for (let i = 1; i <= 15; i++) {
     let btn = document.getElementById('ad-slot-' + i);
     if (!btn) continue;
     let readyAt = g.adCd[i] || 0;
     if (readyAt > now) {
       btn.disabled = true;
-      btn.innerHTML = '⏳ COOLDOWN #' + i + '<br><strong>' + fmtMin(readyAt - now) + '</strong>';
+      btn.innerHTML = `<span class="ad-tag-top">⏳ NODE #${String(i).padStart(2,'0')}</span><span class="ad-tag-main" style="color:#7ef9ff">${fmtMin(readyAt - now)}</span>`;
     } else {
       btn.disabled = false;
-      btn.innerHTML = '🎯 MISI #' + i + '<br><strong style="color:#ffae00">+139 JVC</strong>';
+      btn.innerHTML = `<span class="ad-tag-top">⚡ NODE #${String(i).padStart(2,'0')}</span><span class="ad-tag-rew">+139 JVC</span>`;
     }
   }
 
-  for (let v = 1; v <= 6; v++) {
+  for (let v = 1; v <= 9; v++) {
     let vbtn = document.getElementById('vip-ad-slot-' + v);
     if (!vbtn) continue;
     if (!isVip) {
       vbtn.disabled = true;
-      vbtn.innerHTML = '🔒 VIP ONLY #' + v + '<br><strong style="color:#ff9100">+999 JVC</strong>';
+      vbtn.innerHTML = `<span class="ad-tag-top" style="color:#ff9100">🔒 VIP #0${v}</span><span class="ad-tag-rew">+999 JVC</span>`;
     } else {
       let readyAt = g.adCd['vip' + v] || 0;
       if (readyAt > now) {
         vbtn.disabled = true;
-        vbtn.innerHTML = '⏳ COOLDOWN #' + v + '<br><strong>' + fmtMin(readyAt - now) + '</strong>';
+        vbtn.innerHTML = `<span class="ad-tag-top">⏳ VIP #0${v}</span><span class="ad-tag-main" style="color:#00f0ff">${fmtMin(readyAt - now)}</span>`;
       } else {
         vbtn.disabled = false;
-        vbtn.innerHTML = '👑 MISI VIP #' + v + '<br><strong style="color:#00f0ff">+999 JVC</strong>';
+        vbtn.innerHTML = `<span class="ad-tag-top" style="color:#e056fd">👑 VIP #0${v}</span><span class="ad-tag-rew">+999 JVC</span>`;
       }
     }
   }
@@ -3280,18 +3377,17 @@ function resetGame() {
 }
 
 const adG = document.getElementById('ad-grid');
-for (let i = 1; i <= 10; i++) {
+for (let i = 1; i <= 15; i++) {
   let b = document.createElement('button');
-  b.className = 'pkg-btn'; b.id = 'ad-slot-' + i;
+  b.className = 'pkg-btn ad-card-pro'; b.id = 'ad-slot-' + i;
   b.onclick = () => watchAd(10, 'jvc', i);
   adG.appendChild(b);
 }
 
 const vipAdG = document.getElementById('vip-ad-grid');
-for (let v = 1; v <= 6; v++) {
+for (let v = 1; v <= 9; v++) {
   let vb = document.createElement('button');
-  vb.className = 'pkg-btn';
-  vb.style.borderColor = '#e056fd';
+  vb.className = 'pkg-btn ad-card-pro vip';
   vb.id = 'vip-ad-slot-' + v;
   vb.onclick = () => watchAd(12, 'vip_jvc', 'vip' + v);
   vipAdG.appendChild(vb);
