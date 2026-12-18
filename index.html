@@ -481,8 +481,8 @@
   /* ================= FRAME JUDUL & BORDER BIRU 3PX BERINTI GARIS MERAH 1PX ================= */
   .hud .header-cockpit, .hud > div:first-child{
     display:block !important;position:relative !important;overflow:hidden !important;
-    padding:9px 10px 10px !important;margin:0 0 8px !important;
-    animation:none !important;border-image:none !important;
+    padding:9px 10px 10px !important;margin:0 0 11px !important;
+    animation:none !important;border-image:none !important;clip-path:none !important;
     border-top:1px solid #00f0ff !important;border-bottom:1px solid #00f0ff !important;
     border-left:none !important;border-right:none !important;
     background:
@@ -492,8 +492,7 @@
       linear-gradient(rgba(0,240,255,.09) 1px,transparent 1px),
       linear-gradient(90deg,rgba(0,240,255,.09) 1px,transparent 1px) !important;
     background-size:3px 100%,3px 100%,100% 100%,14px 14px,14px 14px !important;
-    box-shadow:inset 0 0 16px rgba(0,240,255,.32),0 2px 0 rgba(255,42,85,.85),0 4px 10px rgba(255,42,85,.35) !important;
-    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px) !important
+    box-shadow:inset 0 0 16px rgba(0,240,255,.35),0 0 12px rgba(0,240,255,.25) !important
   }
 
   #pg-home .stats,.stats{
@@ -514,8 +513,8 @@
   }
 
   .reactor-bay{
-    margin:7px 0 8px !important;border-image:none !important;
-    border-top:1px solid #00f0ff !important;border-bottom:1px solid #ff2a55 !important;
+    margin:0 0 11px !important;border-image:none !important;
+    border-top:1px solid #00f0ff !important;border-bottom:1px solid #00f0ff !important;
     border-left:none !important;border-right:none !important;
     background:
       linear-gradient(90deg,#00f0ff 0 1px,#ff2a55 1px 2px,#00f0ff 2px 3px) left top / 3px 100% no-repeat,
@@ -524,11 +523,27 @@
       linear-gradient(rgba(0,240,255,.07) 1px,transparent 1px),
       linear-gradient(90deg,rgba(0,240,255,.07) 1px,transparent 1px) !important;
     background-size:3px 100%,3px 100%,100% 100%,11px 11px,11px 11px !important;
-    box-shadow:inset 0 0 16px rgba(0,240,255,.25),0 2px 8px rgba(255,42,85,.5) !important
+    box-shadow:inset 0 0 16px rgba(0,240,255,.25),0 0 12px rgba(0,240,255,.2) !important
   }
 
-  .hud button.btn,.m-btn,.s-btn,.nav-btn,.pkg-btn,.nom-btn,.hz-tab,.vga-card{
-    animation:none !important;border-image:none !important;
+  /* GARIS MERAH FUTURISTIK BAWAH JUDUL & BAWAH REAKTOR (SAMA DENGAN PEMISAH KOKPIT) */
+  .hud .header-cockpit + *, #pg-home .reactor-bay + .stats{position:relative !important}
+  #pg-home::before, .reactor-bay::after{
+    content:'';position:absolute;left:0;right:0;height:1px;
+    background:rgba(255,42,85,.75);box-shadow:0 0 6px rgba(255,42,85,.65);pointer-events:none
+  }
+  #pg-home::before{top:-6px}
+  .reactor-bay::after{
+    content:'';position:relative;display:block;grid-column:1 / -1;
+    width:100%;height:1px;margin-top:4px;
+    background:linear-gradient(90deg,rgba(255,42,85,.35),#ff2a55 50%,rgba(255,42,85,.35));
+    box-shadow:0 0 6px #ff2a55
+  }
+
+  /* SEMUA TOMBOL TERMASUK TOMBOL REAKTOR 3 JAM & KOKPIT BAWAH IKUT FRAME BARU */
+  .hud button.btn, .hud .cockpit-controls button.btn, .hud .cockpit-controls button.btn.wing-l, .hud .cockpit-controls button.btn.wing-r, .hud .cockpit-controls button.btn.span-full,
+  .m-btn,.s-btn,.nav-btn,.pkg-btn,.nom-btn,.hz-tab,.vga-card{
+    animation:none !important;border-image:none !important;clip-path:none !important;
     border-top:1px solid #00f0ff !important;border-bottom:1px solid #00f0ff !important;
     border-left:none !important;border-right:none !important;
     background:
