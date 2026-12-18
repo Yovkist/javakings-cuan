@@ -1,4 +1,4 @@
-<!-- ==================== BATAS AWAL BAGIAN 1 / 44 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 1 / 50 ==================== -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -20,6 +20,8 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;padding:10px;background:#02060d;color:#a0f4ff;font-family:'Chakra Petch','Courier New',monospace;display:flex;justify-content:center;min-height:100vh;overflow-x:hidden}
   .hud{width:100%;max-width:410px;background:radial-gradient(circle at top,#071930,#02060d 85%);border:1px solid #00f0ff;box-shadow:0 0 24px rgba(0,240,255,.28),inset 0 0 18px rgba(0,240,255,.08);padding:14px;text-align:center;position:relative;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+<!-- ==================== BATAS AKHIR BAGIAN 1 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 2 / 50 ==================== -->
   .header-cockpit{
     position:relative;overflow:hidden;
     background:
@@ -52,8 +54,8 @@
   }
   .page{display:none;animation:fadeIn .25s ease}
   .page.active{display:block}
-<!-- ==================== BATAS AKHIR BAGIAN 1 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 2 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 2 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 3 / 50 ==================== -->
   @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
   @keyframes floatVga{0%,100%{transform:translateY(0px)}50%{transform:translateY(-4px)}}
   .reactor-bay{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 4px 10px;padding:6px 8px;background:rgba(0,240,255,.035);border:1px dashed rgba(0,240,255,.28);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
@@ -67,7 +69,8 @@
   .core{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#fff 20%,#00f0ff 80%);box-shadow:0 0 18px #00f0ff;animation:corePulse 1.5s infinite alternate}
   @keyframes spin{100%{transform:rotate(360deg)}}
   @keyframes corePulse{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.15);opacity:1}}
-
+<!-- ==================== BATAS AKHIR BAGIAN 3 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 4 / 50 ==================== -->
   .stats{
     position:relative;overflow:hidden;
     background:
@@ -94,7 +97,8 @@
   }
   .sub{font-size:10px;color:#8ce8ff;margin-top:3px;letter-spacing:.6px}
   #st{display:inline-block;margin-top:5px;padding:2px 10px;background:rgba(78,204,163,.14);border:1px solid rgba(78,204,163,.5);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
-
+<!-- ==================== BATAS AKHIR BAGIAN 4 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 5 / 50 ==================== -->
   @keyframes cyberSweep{0%{left:-130%}45%,100%{left:150%}}
   @keyframes cyanNeonGlow{
     0%,100%{box-shadow:0 0 8px rgba(0,240,255,.35),inset 0 0 9px rgba(0,240,255,.18);border-color:#00f0ff}
@@ -102,8 +106,6 @@
   }
   @keyframes goldPulse{0%,100%{box-shadow:0 0 8px rgba(255,174,0,.35),inset 0 0 9px rgba(255,174,0,.18)}50%{box-shadow:0 0 18px rgba(255,174,0,.78),inset 0 0 15px rgba(255,174,0,.4)}}
   @keyframes platGlow{0%,100%{box-shadow:0 0 10px rgba(224,86,253,.45),inset 0 0 12px rgba(0,240,255,.3)}50%{box-shadow:0 0 24px rgba(224,86,253,.9),inset 0 0 20px rgba(0,240,255,.55)}}
-<!-- ==================== BATAS AKHIR BAGIAN 2 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 3 / 44 ==================== -->
   .css-sync-guard{display:none}
   .hud button.btn, #pg-home button.btn{
     display:block !important;width:100% !important;
@@ -119,6 +121,8 @@
     clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px) !important;
     animation:cyanNeonGlow 2.4s infinite ease-in-out !important
   }
+<!-- ==================== BATAS AKHIR BAGIAN 5 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 6 / 50 ==================== -->
   .hud button.btn::before{content:'';position:absolute;top:0;left:-130%;width:58%;height:100%;background:linear-gradient(90deg,transparent,rgba(180,250,255,.68),transparent);transform:skewX(-28deg);animation:cyberSweep 2.3s infinite}
   .hud button.btn::after{content:'';position:absolute;right:5px;bottom:5px;width:7px;height:7px;border-right:2px solid #00f0ff;border-bottom:2px solid #00f0ff;opacity:.95}
   .hud button.btn:hover:not(:disabled){filter:brightness(1.25)}
@@ -132,8 +136,8 @@
   .hud button.b-start{background:linear-gradient(135deg,rgba(0,240,255,.2),rgba(0,180,216,.42),rgba(78,204,163,.22)) !important}
   .hud button.b-ad{border-color:#ffae00 !important;color:#ffe699 !important;background:linear-gradient(135deg,rgba(0,240,255,.15),rgba(255,145,0,.4),rgba(0,240,255,.15)) !important}
   .hud button.b-swap{border-color:#e056fd !important;color:#f3d4ff !important;background:linear-gradient(135deg,rgba(0,240,255,.15),rgba(180,90,255,.4),rgba(0,240,255,.15)) !important}
-<!-- ==================== BATAS AKHIR BAGIAN 3 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 4 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 6 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 7 / 50 ==================== -->
   .box{margin-top:8px;padding:9px;background:rgba(0,240,255,.045);border:1px solid rgba(0,240,255,.35);box-shadow:inset 0 0 12px rgba(0,240,255,.08);text-align:left;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
   .b-title{font-size:10px;font-weight:bold;color:#7ef9ff;text-shadow:0 0 6px rgba(0,240,255,.5);margin-bottom:6px;border-bottom:1px dashed rgba(0,240,255,.4);padding-bottom:4px}
   .row{display:flex;gap:5px;margin-bottom:5px}
@@ -160,8 +164,8 @@
     clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
     animation:cyanNeonGlow 2.5s infinite ease-in-out
   }
-<!-- ==================== BATAS AKHIR BAGIAN 4 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 5 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 7 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 8 / 50 ==================== -->
   .m-btn::before,.s-btn::before,.nav-btn::before,.pkg-btn::before,.nom-btn::before,.hz-tab::before,.hz-pay-banner::before{
     content:'';position:absolute;top:0;left:-130%;width:55%;height:100%;
     background:linear-gradient(90deg,transparent,rgba(180,250,255,.55),transparent);
@@ -189,8 +193,8 @@
     clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
     animation:cyanNeonGlow 2.4s infinite ease-in-out
   }
-<!-- ==================== BATAS AKHIR BAGIAN 5 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 6 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 8 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 9 / 50 ==================== -->
   .hz-tab{padding:9px 3px;font-size:9px;letter-spacing:1px}
   .hz-tab.act{background:linear-gradient(135deg,#00f0ff,#4ecca3) !important;color:#02060d !important;text-shadow:none;border-color:#fff !important;box-shadow:0 0 18px rgba(0,240,255,1);transform:translateY(-1px)}
   .hz-sec{display:none;flex-direction:column;gap:7px;margin:8px 0}
@@ -214,8 +218,8 @@
   .vga-name{font-size:10.5px;font-weight:bold;letter-spacing:.8px;text-shadow:0 0 7px rgba(0,240,255,.45)}
   .vga-spec{font-size:9px;color:#8ce8ff}
   .vga-price{font-size:10.5px;font-weight:bold;text-align:right;padding-right:4px}
-<!-- ==================== BATAS AKHIR BAGIAN 6 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 7 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 9 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 10 / 50 ==================== -->
   .vga-card.emerald{border-color:#00f0ff;background:linear-gradient(125deg,rgba(0,240,255,.12),rgba(0,175,165,.34),rgba(0,240,255,.12))}
   .vga-card.amber{border-color:#00f0ff;background:linear-gradient(125deg,rgba(0,240,255,.12),rgba(255,145,0,.3),rgba(0,240,255,.12))}
   .vga-card.silver{border-color:#00f0ff;background:linear-gradient(125deg,rgba(0,240,255,.14),rgba(148,163,184,.36),rgba(0,240,255,.14))}
@@ -234,8 +238,8 @@
   .adm-item{border-bottom:1px dashed rgba(0,240,255,.3);padding:5px 0;font-size:9.5px}
   .adm-ok{background:linear-gradient(135deg,#00f0ff,#00b894);color:#02060d;text-shadow:none;padding:3px 8px;font-size:9px}
   .adm-no{background:linear-gradient(135deg,#ff3b3b,#990000);color:#fff;padding:3px 8px;font-size:9px}
-<!-- ==================== BATAS AKHIR BAGIAN 7 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 8 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 10 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 11 / 50 ==================== -->
   #modal{display:none;position:fixed;inset:0;background:rgba(2,6,13,.96);justify-content:center;align-items:center;z-index:99}
   .mbox{background:#051022;padding:20px;border:2px solid #00f0ff;box-shadow:0 0 25px rgba(0,240,255,.65);color:#7ef9ff;text-align:center;width:280px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
   @keyframes gridScroll{0%{background-position:0 0}100%{background-position:0 24px}}
@@ -261,6 +265,8 @@
   .yo-logo{font-size:13.5px;font-weight:bold;letter-spacing:2px;color:#fff;z-index:2;animation:neonFlicker 3.5s infinite}
   .yo-sub{font-size:8.5px;letter-spacing:1.8px;color:#4ecca3;margin-top:4px;z-index:2;text-shadow:0 0 6px rgba(78,204,163,.8)}
 </style>
+<!-- ==================== BATAS AKHIR BAGIAN 11 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 12 / 50 ==================== -->
 <style>
   @keyframes jkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
   @keyframes jkGlow{0%,100%{box-shadow:0 0 8px #00f0ff}50%{box-shadow:0 0 18px #e056fd}}
@@ -299,6 +305,8 @@
     background:rgba(0,240,255,.06);border-top:1px solid rgba(0,240,255,.25);
     flex:1;display:flex;flex-direction:column;justify-content:center
   }
+<!-- ==================== BATAS AKHIR BAGIAN 12 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 13 / 50 ==================== -->
   .spin-ad-mini{
     width:100%;padding:2.5px 2px;margin:1px 0;font-family:inherit;font-size:6.8px;font-weight:bold;
     white-space:nowrap;overflow:hidden;
@@ -334,7 +342,8 @@
   .spin-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:8px;margin-top:6px;text-align:left}
   .spin-tag{padding:3px 4px;background:rgba(0,240,255,.08);border-left:2px solid #00f0ff;color:#e6feff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .jarvis-lbl{position:absolute;top:50%;left:50%;width:64px;height:14px;margin-top:-7px;transform-origin:0 50%;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;box-sizing:border-box;font-family:'Orbitron',sans-serif;font-size:5.6px;font-weight:900;color:#fff;text-shadow:0 0 4px #000,0 0 6px #00f0ff;pointer-events:none;white-space:nowrap}
-
+<!-- ==================== BATAS AKHIR BAGIAN 13 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 14 / 50 ==================== -->
   /* FRAME PEMBERITAHUAN FUTURISTIK TENGAH LAYAR */
   #jk-notif-overlay{
     display:none;position:fixed;inset:0;background:rgba(2,6,13,.88);
@@ -385,8 +394,9 @@
   }
   .jk-notif-btn:active{transform:scale(.96)}
   @keyframes hudNotifPop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
-  /* UPGRADE KOKPIT HALAMAN RUMAH (GPU LANCIP + TELEMETRY + TOMBOL SAYAP) */
-    /* UPGRADE KOKPIT PADAT & PENUH INSTRUMEN */
+<!-- ==================== BATAS AKHIR BAGIAN 14 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 15 / 50 ==================== -->
+  /* UPGRADE KOKPIT PADAT & PENUH INSTRUMEN */
   .reactor-bay{
     position:relative;overflow:hidden;
     display:grid;grid-template-columns:1fr 74px 1fr;align-items:center;gap:3px;
@@ -411,21 +421,14 @@
     border-left-color:#ffae00;border-right-color:#4ecca3;
     animation:spin 4s linear infinite
   }
-  #pg-home .stats{
-    padding:6px 5px !important;margin-bottom:4px !important
-  }
+  #pg-home .stats{padding:6px 5px !important;margin-bottom:4px !important}
   .stats-hud-top{
     display:flex;justify-content:space-between;align-items:center;
     font-size:7px;font-weight:bold;letter-spacing:.8px;color:#7ef9ff;
     border-bottom:1px dashed rgba(0,240,255,.35);padding-bottom:3px;margin-bottom:4px
   }
-   /* 2 TUMPUK ATAS-BAWAH DI KIRI & KANAN + SALDO JVM LEGA DI TENGAH */
-  .stats-quad-row{
-    display:grid;grid-template-columns:54px 1fr 54px;align-items:stretch;gap:4px
-  }
-  .stats-wing-col{
-    display:flex;flex-direction:column;gap:3px
-  }
+  .stats-quad-row{display:grid;grid-template-columns:54px 1fr 54px;align-items:stretch;gap:4px}
+  .stats-wing-col{display:flex;flex-direction:column;gap:3px}
   .stats-mini-pod{
     display:flex;flex-direction:column;justify-content:center;align-items:center;
     flex:1;padding:3px 2px;font-size:6.5px;line-height:1.15;color:#8ce8ff;
@@ -439,11 +442,7 @@
   .gauge-bars span:nth-child(2){height:7px;animation-delay:.2s;background:#4ecca3}
   .gauge-bars span:nth-child(3){height:5px;animation-delay:.4s}
   .gauge-bars span:nth-child(4){height:9px;animation-delay:.1s;background:#ffae00}
-
-  /* TOMBOL KOKPIT SUPER RAPAT */
-  .cockpit-controls{
-    display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:2px 0
-  }
+  .cockpit-controls{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:2px 0}
   .cockpit-controls button.btn{
     margin:0 !important;padding:5px 6px !important;font-size:8.8px !important;
     line-height:1.15;min-height:34px;display:flex !important;align-items:center;justify-content:center;text-align:center
@@ -453,36 +452,23 @@
     justify-content:space-between !important;padding:5px 11px !important;
     clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px) !important
   }
-  .btn-wing-deco{
-    display:inline-flex;align-items:center;gap:2px;font-size:7.5px;letter-spacing:.5px;
-    color:#4ecca3;opacity:.95;flex-shrink:0
-  }
-  .btn-wing-deco i{
-    display:inline-block;width:3px;height:10px;background:#00f0ff;
-    box-shadow:0 0 6px #00f0ff;transform:skewX(-18deg)
-  }
+  .btn-wing-deco{display:inline-flex;align-items:center;gap:2px;font-size:7.5px;letter-spacing:.5px;color:#4ecca3;opacity:.95;flex-shrink:0}
+  .btn-wing-deco i{display:inline-block;width:3px;height:10px;background:#00f0ff;box-shadow:0 0 6px #00f0ff;transform:skewX(-18deg)}
   .btn-wing-deco i:nth-child(2){height:7px;background:#4ecca3}
   .btn-wing-deco i:nth-child(3){height:5px;background:#ffae00}
-  .cockpit-controls button.btn.wing-l{
-    clip-path:polygon(10px 0,100% 0,calc(100% - 6px) 100%,0 100%,0 10px) !important;
-    border-right:2px solid #00f0ff !important
-  }
-  .cockpit-controls button.btn.wing-r{
-    clip-path:polygon(6px 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%) !important;
-    border-left:2px solid #e056fd !important
-  }
+  .cockpit-controls button.btn.wing-l{clip-path:polygon(10px 0,100% 0,calc(100% - 6px) 100%,0 100%,0 10px) !important;border-right:2px solid #00f0ff !important}
+  .cockpit-controls button.btn.wing-r{clip-path:polygon(6px 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%) !important;border-left:2px solid #e056fd !important}
   #pg-home .stats{padding:5px !important;margin-bottom:2px !important}
   #pg-home .box{margin-top:3px !important;padding:6px !important}
   #pg-home .cockpit-controls{display:grid !important;grid-template-columns:1fr 1fr !important;row-gap:2px !important;column-gap:3px !important;margin:2px 0 !important}
   #pg-home .cockpit-controls > button.btn{margin:0 !important;padding:4px 6px !important;min-height:28px !important;line-height:1.1 !important}
   #pg-home .cockpit-controls > button.btn.span-full{min-height:28px !important;padding:4px 10px !important}
   #pg-home .box{margin-top:2px !important;padding:5px 6px !important}
-
 </style>
 </head>
 <body>
-<!-- ==================== BATAS AKHIR BAGIAN 8 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 9 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 15 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 16 / 50 ==================== -->
 <div class="hud">
   <div class="header-cockpit">
     <h2 onclick="tapTitle()">JAVAKINGS-CUAN</h2>
@@ -507,7 +493,8 @@
   </div>
 
   <!-- HALAMAN 1: RUMAH -->
-  <div id="pg-home" class="page active">    <div class="reactor-bay">
+  <div id="pg-home" class="page active">
+    <div class="reactor-bay">
       <!-- VGA KIRI: STEALTH BLADE CYBER-CYAN (LANCIP AGRESIF) -->
       <div class="vga-rig-side">
         <svg class="vga-rig-svg" style="width:104px;height:52px;filter:drop-shadow(0 0 11px #00f0ff)" viewBox="0 0 110 54" fill="none">
@@ -516,22 +503,17 @@
               <stop offset="0%" stop-color="#031936"/><stop offset="55%" stop-color="#094067"/><stop offset="100%" stop-color="#00f0ff" stop-opacity="0.55"/>
             </linearGradient>
           </defs>
-          <!-- Sirip taring lancip atas & bawah -->
           <polygon points="18,8 30,2 42,8" fill="#00f0ff" opacity="0.85"/>
           <polygon points="56,8 68,2 80,8" fill="#7ef9ff" opacity="0.85"/>
           <path d="M5 4v44M16 42l6 6h22l5-6M56 42l5 6h24l6-6" stroke="#ffae00" stroke-width="2" stroke-linecap="round"/>
-          <!-- Bodi GPU bersudut tajam -->
           <polygon points="8,12 16,8 92,8 106,27 92,42 16,42 8,36" fill="url(#bladeLeft)" stroke="#00f0ff" stroke-width="1.8"/>
           <polyline points="14,12 89,12 100,27 89,38 14,38" stroke="#7ef9ff" stroke-width="1.3" fill="none"/>
-          <!-- Kipas 1 -->
           <circle cx="33" cy="25" r="10.5" fill="#020813" stroke="#00f0ff" stroke-width="1.6"/>
           <g class="vga-fan-spin" stroke="#7ef9ff" stroke-width="1.5">
             <path d="M33 15.5v19M23.5 25h19M26.3 18.3l13.4 13.4M39.7 18.3L26.3 31.7"/>
           </g>
           <circle cx="33" cy="25" r="3" fill="#fff"/>
-          <!-- Sirip tengah tajam -->
           <polygon points="48,15 54,25 48,35 51,25" fill="#00f0ff"/>
-          <!-- Kipas 2 -->
           <circle cx="71" cy="25" r="10.5" fill="#020813" stroke="#00f0ff" stroke-width="1.6"/>
           <g class="vga-fan-spin" stroke="#7ef9ff" stroke-width="1.5">
             <path d="M71 15.5v19M61.5 25h19M64.3 18.3l13.4 13.4M77.7 18.3L64.3 31.7"/>
@@ -554,22 +536,17 @@
               <stop offset="0%" stop-color="#1f083b"/><stop offset="55%" stop-color="#093d38"/><stop offset="100%" stop-color="#4ecca3" stop-opacity="0.55"/>
             </linearGradient>
           </defs>
-          <!-- Sirip taring lancip atas & bawah -->
           <polygon points="30,8 42,2 54,8" fill="#e056fd" opacity="0.85"/>
           <polygon points="68,8 80,2 92,8" fill="#4ecca3" opacity="0.85"/>
           <path d="M105 4v44M19 42l6 6h24l5-6M61 42l5 6h22l6-6" stroke="#ffae00" stroke-width="2" stroke-linecap="round"/>
-          <!-- Bodi GPU bersudut tajam -->
           <polygon points="4,27 18,8 94,8 102,12 102,36 94,42 18,42" fill="url(#bladeRight)" stroke="#4ecca3" stroke-width="1.8"/>
           <polyline points="96,12 21,12 10,27 21,38 96,38" stroke="#e056fd" stroke-width="1.3" fill="none"/>
-          <!-- Kipas 1 -->
           <circle cx="39" cy="25" r="10.5" fill="#020813" stroke="#4ecca3" stroke-width="1.6"/>
           <g class="vga-fan-spin" stroke="#a3ffdf" stroke-width="1.5">
             <path d="M39 15.5v19M29.5 25h19M32.3 18.3l13.4 13.4M45.7 18.3L32.3 31.7"/>
           </g>
           <circle cx="39" cy="25" r="3" fill="#fff"/>
-          <!-- Sirip tengah tajam -->
           <polygon points="62,15 56,25 62,35 59,25" fill="#e056fd"/>
-          <!-- Kipas 2 -->
           <circle cx="77" cy="25" r="10.5" fill="#020813" stroke="#4ecca3" stroke-width="1.6"/>
           <g class="vga-fan-spin" stroke="#a3ffdf" stroke-width="1.5">
             <path d="M77 15.5v19M67.5 25h19M70.3 18.3l13.4 13.4M83.7 18.3L70.3 31.7"/>
@@ -579,15 +556,17 @@
         <div class="vga-tag" style="color:#4ecca3;text-shadow:0 0 8px #4ecca3">🔥 RAPTOR-QTM • TURBO</div>
       </div>
     </div>
+<!-- ==================== BATAS AKHIR BAGIAN 16 / 50 ==================== -->
 
-        <!-- PANEL TELEMETRI KOKPIT 4 SAYAP (2 KIRI + 2 KANAN) -->
+<!-- ==================== BATAS AWAL BAGIAN 17 / 50 ==================== -->
+    <!-- PANEL TELEMETRI KOKPIT 4 SAYAP (2 KIRI + 2 KANAN) -->
     <div class="stats">
       <div class="stats-hud-top">
         <span>◈ REACTOR OUTPUT</span>
         <span style="color:#4ecca3">● NEURAL LINK 99.9%</span>
         <span>SYS: v5.0</span>
       </div>
-            <div class="stats-quad-row">
+      <div class="stats-quad-row">
         <!-- SAYAP KIRI: 2 POD ATAS-BAWAH -->
         <div class="stats-wing-col">
           <div class="stats-mini-pod">
@@ -651,8 +630,9 @@
       </div>
     </div>
   </div>
-<!-- ==================== BATAS AKHIR BAGIAN 9 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 10 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 17 / 50 ==================== -->
+
+<!-- ==================== BATAS AWAL BAGIAN 18 / 50 ==================== -->
   <!-- HALAMAN 2: REFERRAL -->
   <div id="pg-ref" class="page">
     <div class="box" style="text-align:center">
@@ -710,8 +690,9 @@
         <button class="hz-tab" id="tab-mingguan" onclick="setHzTab('mingguan')">📅 MINGGUAN</button>
         <button class="hz-tab" id="tab-bulanan" onclick="setHzTab('bulanan')">👑 BULANAN VIP</button>
       </div>
-<!-- ==================== BATAS AKHIR BAGIAN 10 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 11 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 18 / 50 ==================== -->
+
+<!-- ==================== BATAS AWAL BAGIAN 19 / 50 ==================== -->
       <div class="hz-sec act" id="hz-harian">
         <button class="vga-card" onclick="beliHz('HARIAN • GTX-1050',1.15,'Rp 1.000',1)">
           <svg class="vga-ico" style="color:#00f0ff" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="54" height="22" rx="3"/><path d="M4 3v28M10 28v4h14v-4"/><circle cx="24" cy="17" r="7"/><path d="M24 10v14M17 17h14"/><rect x="38" y="11" width="14" height="12" rx="1"/></svg>
@@ -746,8 +727,9 @@
           <div class="vga-price" data-rp="50000" style="color:#ff9100">Rp 50.000</div>
         </button>
       </div>
-<!-- ==================== BATAS AKHIR BAGIAN 11 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 12 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 19 / 50 ==================== -->
+
+<!-- ==================== BATAS AWAL BAGIAN 20 / 50 ==================== -->
       <div class="hz-sec" id="hz-bulanan">
         <button class="vga-card silver" onclick="beliHz('VIP SILVER • RTX-4080',1.85,'Rp 57.000',30)">
           <svg class="vga-ico" style="color:#d0d8e8" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="56" height="24" rx="3"/><path d="M4 2v30M10 29v4h18v-4"/><circle cx="19" cy="17" r="5.5"/><circle cx="33" cy="17" r="5.5"/><circle cx="47" cy="17" r="5.5"/><circle cx="19" cy="17" r="2"/><circle cx="33" cy="17" r="2"/><circle cx="47" cy="17" r="2"/></svg>
@@ -769,8 +751,9 @@
       <div class="hist" id="vip-hist"></div>
     </div>
   </div>
-<!-- ==================== BATAS AKHIR BAGIAN 12 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 13 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 20 / 50 ==================== -->
+
+<!-- ==================== BATAS AWAL BAGIAN 21 / 50 ==================== -->
   <!-- HALAMAN 4: MISI -->
   <div id="pg-iklan" class="page">
     <div class="box" style="text-align:center">
@@ -797,10 +780,9 @@
         <div class="grid2" id="vip-ad-grid"></div>
       </div>
 
-            <!-- SUB-TAB 3: JARVIS REACTOR SPIN (COCKPIT KIRI-TENGAH-KANAN) -->
+      <!-- SUB-TAB 3: JARVIS REACTOR SPIN (COCKPIT KIRI-TENGAH-KANAN) -->
       <div id="msec-spin" style="display:none">
         <div style="font-size:9px;color:#4ecca3;font-weight:bold;letter-spacing:.6px">⚡ JARVIS REACTOR SPIN • JACKPOT 99.999 JVC ⚡</div>
-
         <div class="spin-cockpit">
           <!-- SAYAP KIRI: DISPLAY SISA PUTARAN & CARA DAPAT -->
           <div class="spin-wing left">
@@ -851,8 +833,8 @@
       </div>
     </div>
   </div>
-<!-- ==================== BATAS AKHIR BAGIAN 13 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 14 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 21 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 22 / 50 ==================== -->
   <!-- HALAMAN 5: LEADERBOARD -->
   <div id="pg-donasi" class="page">
     <div class="box" style="text-align:center">
@@ -871,8 +853,8 @@
       <div class="hist" id="lb-list" style="max-height:220px">⏳ Memuat klasemen 100 besar...</div>
     </div>
   </div>
-<!-- ==================== BATAS AKHIR BAGIAN 14 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 15 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 22 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 23 / 50 ==================== -->
   <!-- HALAMAN 6: TARIK (WITHDRAW) -->
   <div id="pg-wd" class="page">
     <div class="box">
@@ -894,6 +876,7 @@
       </div>
 
       <input type="text" class="inp" id="wd-rek" placeholder="Nomor ShopeePay (08xxxxxxxxxx)">
+      <input type="text" class="inp" id="wd-yt-user" placeholder="Nama / @Handle Akun YouTube (Wajib Subscribe)">
       <div id="fp-note" style="display:none;font-size:9px;color:#4ecca3;margin:-3px 0 6px;text-align:left;background:rgba(78,204,163,.08);border:1px dashed rgba(78,204,163,.45);padding:6px 8px">
         ℹ️ Crypto FaucetPay: Minimal <strong>1.000 JVC</strong> &amp; <strong>Tanpa Batas Maksimal</strong> (Tetap mengikuti limit harian).
         <div style="margin-top:5px;display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px dashed rgba(255,174,0,.4);padding-top:5px">
@@ -914,8 +897,8 @@
       <div class="hist" id="wd-hist"></div>
     </div>
   </div>
-<!-- ==================== BATAS AKHIR BAGIAN 15 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 16 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 23 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 24 / 50 ==================== -->
   <!-- HALAMAN 7: ADMIN -->
   <div id="pg-admin" class="page">
     <div class="box" style="border-color:#00f0ff">
@@ -954,7 +937,7 @@
         <div class="hist" id="adm-vip-list" style="max-height:215px"></div>
       </div>
 
-            <div class="grid2" style="margin-top:8px;margin-bottom:0">
+      <div class="grid2" style="margin-top:8px;margin-bottom:0">
         <button class="m-btn" style="border-color:#00f0ff;color:#7ef9ff" onclick="testSingleAd('tads')">🧪 TES TADS.ME</button>
         <button class="m-btn" style="border-color:#ffae00;color:#ffe082" onclick="testSingleAd('monetag')">🧪 TES MONETAG</button>
         <button class="m-btn" style="border-color:#4ecca3;color:#a3ffdf" onclick="testSingleAd('adsterra')">🧪 TES ADSTERRA</button>
@@ -967,29 +950,29 @@
       </div>
     </div>
   </div>
-<!-- ==================== BATAS AKHIR BAGIAN 16 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 17 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 24 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 25 / 50 ==================== -->
 <!-- WADAH BANNER ROTASI OTOMATIS 1 MENIT -->
 <div id="adcash-sponsor-wrap" style="display:block;margin-top:8px;padding:6px 4px;background:rgba(0,240,255,.04);border:1px dashed rgba(0,240,255,.35);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)">
   <div style="font-size:8px;color:#70d6ff;letter-spacing:1.2px;margin-bottom:4px">📡 SPONSORED TRANSMISSION • AUTO-ROTATE</div>
   <div id="adcash-banner-box" style="display:flex;justify-content:center;align-items:center;min-height:68px;max-width:100%;overflow:hidden">
     <div class="jk-banner-box" onclick="openPromoAd(ADSTERRA_SMARTLINK_URL)" style="width:100%">
       <svg width="52" height="52" viewBox="0 0 64 64" style="flex-shrink:0;animation:jkFloat 2s ease-in-out infinite">
-  <circle cx="32" cy="34" r="28" fill="#09152b" stroke="#00f0ff" stroke-width="2"/>
-  <polygon points="15,18 19,5 26,15" fill="#1b1438" stroke="#e056fd" stroke-width="1.5"/>
-  <polygon points="49,18 45,5 38,15" fill="#1b1438" stroke="#00f0ff" stroke-width="1.5"/>
-  <path d="M16 33c0-11 7-17 16-17s16 6 16 17v13l-5-4-3 5-8-3-8 3-3-5-5 4V33z" fill="#1d1138"/>
-  <path d="M21 29c0-7 5-11 11-11s11 4 11 11v7c0 6-5 10-11 10s-11-4-11-10v-7z" fill="#ffe6d5"/>
-  <path d="M20 27l5-7 4 6 3-7 4 7 4-6 4 7c-2-9-22-9-24 0z" fill="#3b1e78"/>
-  <rect x="24" y="29" width="5" height="5" rx="2.5" fill="#00f0ff"/>
-  <rect x="35" y="29" width="5" height="5" rx="2.5" fill="#e056fd"/>
-  <circle cx="26" cy="30.5" r="1.2" fill="#fff"/>
-  <circle cx="37" cy="30.5" r="1.2" fill="#fff"/>
-  <path d="M29.5 39q2.5 2 5 0" stroke="#ff5e7e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-  <rect x="15" y="26" width="4" height="11" rx="2" fill="#00f0ff"/>
-  <rect x="45" y="26" width="4" height="11" rx="2" fill="#e056fd"/>
-  <path d="M47 36q0 6-9 6" stroke="#00f0ff" stroke-width="1.5" fill="none"/>
-</svg>
+        <circle cx="32" cy="34" r="28" fill="#09152b" stroke="#00f0ff" stroke-width="2"/>
+        <polygon points="15,18 19,5 26,15" fill="#1b1438" stroke="#e056fd" stroke-width="1.5"/>
+        <polygon points="49,18 45,5 38,15" fill="#1b1438" stroke="#00f0ff" stroke-width="1.5"/>
+        <path d="M16 33c0-11 7-17 16-17s16 6 16 17v13l-5-4-3 5-8-3-8 3-3-5-5 4V33z" fill="#1d1138"/>
+        <path d="M21 29c0-7 5-11 11-11s11 4 11 11v7c0 6-5 10-11 10s-11-4-11-10v-7z" fill="#ffe6d5"/>
+        <path d="M20 27l5-7 4 6 3-7 4 7 4-6 4 7c-2-9-22-9-24 0z" fill="#3b1e78"/>
+        <rect x="24" y="29" width="5" height="5" rx="2.5" fill="#00f0ff"/>
+        <rect x="35" y="29" width="5" height="5" rx="2.5" fill="#e056fd"/>
+        <circle cx="26" cy="30.5" r="1.2" fill="#fff"/>
+        <circle cx="37" cy="30.5" r="1.2" fill="#fff"/>
+        <path d="M29.5 39q2.5 2 5 0" stroke="#ff5e7e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <rect x="15" y="26" width="4" height="11" rx="2" fill="#00f0ff"/>
+        <rect x="45" y="26" width="4" height="11" rx="2" fill="#e056fd"/>
+        <path d="M47 36q0 6-9 6" stroke="#00f0ff" stroke-width="1.5" fill="none"/>
+      </svg>
       <div style="flex:1;min-width:0">
         <div style="font-size:8px;color:#ffae00;font-weight:bold;letter-spacing:.8px">🔥 BONUS HARI INI • AKTIF</div>
         <div style="font-size:10.5px;color:#fff;font-weight:bold;margin:2px 0;text-shadow:0 0 6px #00f0ff">KLAIM VOUCHER BOOST 500%!</div>
@@ -1017,8 +1000,8 @@
     <button class="rst" onclick="resetGame()">RESET</button>
   </div>
 </div>
-<!-- ==================== BATAS AKHIR BAGIAN 17 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 18 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 25 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 26 / 50 ==================== -->
 <div id="modal" style="display:none;position:fixed;inset:0;background:rgba(2,6,13,.96);justify-content:center;align-items:center;z-index:9999"><div class="mbox">
   <h3 id="ad-title">⚠️ TRANSMISSION</h3>
   <div class="yo-banner">
@@ -1036,6 +1019,7 @@
     <button class="jk-notif-btn" type="button" onclick="closeWdMethodModal()" style="margin-top:8px;padding:8px">TUTUP</button>
   </div>
 </div>
+
 <!-- MODAL PILIH METODE PEMBAYARAN UPG-HZ FUTURISTIK -->
 <div id="jk-hz-modal" onclick="if(event.target===this) closeHzMethodModal()" style="display:none;position:fixed;inset:0;background:rgba(2,6,13,.9);backdrop-filter:blur(3px);z-index:10045;justify-content:center;align-items:center;padding:14px">
   <div class="jk-notif-frame" style="max-width:340px;max-height:82vh;padding:14px 12px">
@@ -1044,6 +1028,7 @@
     <button class="jk-notif-btn" type="button" onclick="closeHzMethodModal()" style="margin-top:8px;padding:8px">TUTUP</button>
   </div>
 </div>
+
 <!-- POPUP PEMBERITAHUAN FUTURISTIK TENGAH LAYAR -->
 <div id="jk-notif-overlay" onclick="if(event.target===this) closeNotifHud()">
   <div class="jk-notif-frame">
@@ -1071,9 +1056,10 @@ const TADS_PLACEMENT_ID      = 13865;
 const ADCASH_BANNER_ZONE     = "12556850";
 const INAPP_INTERVAL_MS      = 15 * 60 * 1000;
 const ADMIN_PIN              = "575899";
+const YT_CHANNEL_ID          = "UCpG6CFeaHNTbGUJH-uFbWgQ";
 const SOCIAL_URLS            = {
   tg: "https://t.me" + "/YovkistOptimizer",
-  yt: "https://youtube.com" + "/@javakings-cuan",
+  yt: "https://youtube.com",
   x:  "https://x.com" + "/YovkistOptimize"
 };
 // ================================================================
@@ -1082,8 +1068,8 @@ const AD_COOLDOWN_MS = 30 * 60 * 1000;
 const JAM3 = 10800000;
 const HARI1_MS = 1 * 24 * 60 * 60 * 1000;
 const RATE_SWAP = 0.789;
-<!-- ==================== BATAS AKHIR BAGIAN 18 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 19 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 26 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 27 / 50 ==================== -->
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) {
   tg.ready();
@@ -1117,12 +1103,12 @@ let g = {
   refs: 0, referredBy: null, refHistory: [],
   vipMult: 1, vipEnd: 0, vipOrders: [],
   weeklyPts: 0, weekKey: '', lastClaimedWeek: '',
-  banned: false, soc: {}, socVerify: {}, adCd: {}, wdHistory: [], donations: []
+  banned: false, soc: {}, socVerify: {}, ytVerifiedId: '', adCd: {}, wdHistory: [], donations: []
 };
 let mult = 1, boost = 0, ctx = null, titleTaps = 0, inAdminMode = false;
 let cloudUsers = {};
-<!-- ==================== BATAS AKHIR BAGIAN 19 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 20 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 27 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 28 / 50 ==================== -->
 try {
   let s = JSON.parse(localStorage.getItem('jk_tma_v5'));
   if (s && typeof s.tb === 'number') g = Object.assign(g, s);
@@ -1130,6 +1116,10 @@ try {
 if (!g.adCd) g.adCd = {};
 if (typeof g.spinTickets !== 'number') g.spinTickets = 0;
 if (!g.socVerify) g.socVerify = {};
+if (g.ytVerifiedId !== YT_CHANNEL_ID) {
+  if (g.soc) g.soc.yt = false;
+  if (g.socVerify) delete g.socVerify.yt;
+}
 if (!g.vipOrders) g.vipOrders = [];
 if (!g.refHistory) g.refHistory = [];
 if (!g.coreResetAt) g.coreResetAt = 0;
@@ -1172,8 +1162,8 @@ function save() {
     }).catch(() => {});
   }
 }
-<!-- ==================== BATAS AKHIR BAGIAN 20 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 21 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 28 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 29 / 50 ==================== -->
 async function checkReferralParam() {
   if (!tg || !tg.initDataUnsafe || !tg.initDataUnsafe.start_param) return;
   const inviterCode = tg.initDataUnsafe.start_param.trim();
@@ -1235,6 +1225,9 @@ async function syncFromCloud() {
       if (remote.wdHistory) g.wdHistory = remote.wdHistory;
       if (remote.adCd) g.adCd = Object.assign({}, remote.adCd, g.adCd);
       if (remote.soc) g.soc = Object.assign({}, remote.soc, g.soc);
+      if (g.ytVerifiedId !== YT_CHANNEL_ID) {
+        g.soc.yt = false;
+      }
       if (typeof remote.jvc === 'number' && remote.jvc > g.jvc) g.jvc = remote.jvc;
       localStorage.setItem('jk_tma_v5', JSON.stringify(g));
       renderLists();
@@ -1243,8 +1236,8 @@ async function syncFromCloud() {
     document.getElementById('cloud-st').innerText = '⚠️ OFFLINE SYNC';
   }
 }
-<!-- ==================== BATAS AKHIR BAGIAN 21 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 22 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 29 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 30 / 50 ==================== -->
 function checkCoreReset(now) {
   if ((g.rate > 1 || g.coreLv > 0) && g.coreResetAt > 0 && now >= g.coreResetAt) {
     g.rate = 1;
@@ -1337,8 +1330,8 @@ function beep(f1, f2, dur) {
   if (dur >= 0.25) playCyberFx('mission');
   else playCyberFx('tap');
 }
-<!-- ==================== BATAS AKHIR BAGIAN 22 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 23 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 30 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 31 / 50 ==================== -->
 // ================= PEMUTAR SUARA GADIS ROBOT & KLIK (MP3) =================
 const AI_AUDIO_FILES = {
   mission:     'ai_mission.mp3',
@@ -1356,14 +1349,12 @@ const AI_AUDIO_FILES = {
 const aiAudioCache = {};
 let audioUnlocked = false;
 
-// Preload semua file MP3 agar langsung bunyi tanpa jeda
 Object.keys(AI_AUDIO_FILES).forEach(key => {
   const aud = new Audio(AI_AUDIO_FILES[key]);
   aud.preload = 'auto';
   aiAudioCache[key] = aud;
 });
 
-// Buka kunci audio Android WebView
 const unlockedKeys = new Set();
 
 function unlockAllAiAudio() {
@@ -1393,7 +1384,6 @@ function unlockAllAiAudio() {
   });
 }
 
-// Efek suara klik MP3 (ai_click.mp3) seimbang untuk semua tombol
 let _lastJarvisClick = 0;
 function playJarvisHudClick() {
   try {
@@ -1403,7 +1393,7 @@ function playJarvisHudClick() {
 
     const clickAud = aiAudioCache['click'] || new Audio(AI_AUDIO_FILES['click']);
     clickAud.muted = false;
-    clickAud.volume = 0.65; // Seimbang agar tidak menutupi suara gadis robot
+    clickAud.volume = 0.65;
     clickAud.currentTime = 0;
     clickAud.play().catch(() => {});
   } catch (e) {}
@@ -1443,13 +1433,12 @@ function speakFemaleAI(text) {
     targetAud.play().catch(() => {});
   } catch (e) {}
 }
-// ===================================================================
 
 if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
-<!-- ==================== BATAS AKHIR BAGIAN 23 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 24 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 31 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 32 / 50 ==================== -->
 let rotIdx = 0;
 let rotTimer = null;
 
@@ -1529,8 +1518,8 @@ function fmtMin(ms) {
 function fmtJvc(val) {
   return Number(val || 0).toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 3 });
 }
-<!-- ==================== BATAS AKHIR BAGIAN 24 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 25 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 32 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 33 / 50 ==================== -->
 function renderLists() {
   document.getElementById('vip-hist').innerHTML = '<strong style="color:#70d6ff">📜 STATUS ORDER VIP:</strong><br>' +
     ((g.vipOrders || []).slice().reverse().map(x => `• ${x.nama} (${x.hrg}) via ${x.ew} <strong>[${x.status}]</strong>`).join('<br>') || 'Belum ada order VIP.');
@@ -1589,9 +1578,8 @@ function ui() {
     const sisaJam = fmt(msLeft % (24 * 3600000));
     lbCdEl.innerText = `⏳ ${hari} Hari ${sisaJam}`;
   }
-<!-- ==================== BATAS AKHIR BAGIAN 25 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 26 / 44 ==================== -->
-     const wdLimit = getUserVipWithdrawLimit();
+
+  const wdLimit = getUserVipWithdrawLimit();
   const wdInfoEl = document.getElementById('wd-limit-info');
   if (wdInfoEl) {
     let used = getDailyWdCount();
@@ -1604,13 +1592,14 @@ function ui() {
 
   const subBadgeEl = document.getElementById('wd-sub-badge');
   if (subBadgeEl) {
-    let isSubOk = !!(g.soc && g.soc.tg && g.soc.yt);
+    let isSubOk = !!(g.soc && g.soc.tg && g.soc.yt && g.ytVerifiedId === YT_CHANNEL_ID);
     subBadgeEl.innerText = isSubOk
-      ? '✅ Channel Telegram & YouTube Terkonfirmasi (Siap Tarik)'
-      : '⚠️ Wajib Subscribe Channel Telegram & YouTube untuk Tarik!';
+      ? '✅ Channel Telegram & YouTube Baru Terkonfirmasi (Siap Tarik)'
+      : '⚠️ Wajib Subscribe Channel YouTube Baru & Telegram untuk Tarik!';
     subBadgeEl.style.color = isSubOk ? '#4ecca3' : '#ffae00';
   }
-
+<!-- ==================== BATAS AKHIR BAGIAN 33 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 34 / 50 ==================== -->
   const coreEl = document.getElementById('core-rst-info');
   const upCount = g.coreLv || 0;
   if ((g.rate > 1 || upCount > 0) && g.coreResetAt > now) {
@@ -1631,7 +1620,6 @@ function ui() {
     }
   }
 
-
   let estJvc = (jvm * RATE_SWAP).toFixed(3);
   let swapTxt = '🔄 TUKAR ' + jvm + ' JVM ➡️ ' + estJvc + ' JVC';
   document.getElementById('b-swap').disabled = jvm < 1; document.getElementById('b-swap').innerText = swapTxt;
@@ -1650,9 +1638,8 @@ function ui() {
     st.innerText = 'SYSTEM: STANDBY (KLIK START)'; st.style.color = '#ffae00';
     document.getElementById('b-ad').disabled = true;
   }
-    if (bs && bs.parentElement && bs.parentElement.tagName === 'BUTTON') bs.parentElement.disabled = bs.disabled;
-<!-- ==================== BATAS AKHIR BAGIAN 26 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 27 / 44 ==================== -->
+  if (bs && bs.parentElement && bs.parentElement.tagName === 'BUTTON') bs.parentElement.disabled = bs.disabled;
+
   for (let i = 1; i <= 10; i++) {
     let btn = document.getElementById('ad-slot-' + i);
     if (!btn) continue;
@@ -1683,20 +1670,22 @@ function ui() {
       }
     }
   }
+<!-- ==================== BATAS AKHIR BAGIAN 34 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 35 / 50 ==================== -->
   const tkEl = document.getElementById('spin-tickets');
-if (tkEl) tkEl.innerText = g.spinTickets || 0;
-for (let s = 1; s <= 5; s++) {
-  let sbtn = document.getElementById('spin-ad-slot-' + s);
-  if (!sbtn) continue;
-  let readyAt = g.adCd['spin' + s] || 0;
-  if (readyAt > now) {
-    sbtn.disabled = true;
-    sbtn.innerText = '⏳ ' + fmtMin(readyAt - now);
-  } else {
-    sbtn.disabled = false;
-    sbtn.innerText = '▶️ ADS #' + s + ' (+1)';
+  if (tkEl) tkEl.innerText = g.spinTickets || 0;
+  for (let s = 1; s <= 5; s++) {
+    let sbtn = document.getElementById('spin-ad-slot-' + s);
+    if (!sbtn) continue;
+    let readyAt = g.adCd['spin' + s] || 0;
+    if (readyAt > now) {
+      sbtn.disabled = true;
+      sbtn.innerText = '⏳ ' + fmtMin(readyAt - now);
+    } else {
+      sbtn.disabled = false;
+      sbtn.innerText = '▶️ ADS #' + s + ' (+1)';
+    }
   }
-}
   const socNames = { tg: 'TELEGRAM', yt: 'YOUTUBE', x: 'TWITTER/X' };
   ['tg', 'yt', 'x'].forEach(k => {
     let b = document.getElementById('s-' + k);
@@ -1721,8 +1710,7 @@ for (let s = 1; s <= 5; s++) {
   document.getElementById('ref-next').innerText = 'Progress Tier Berikutnya: ' + sisa + '/10 Referral';
   document.getElementById('ref-inp').value = "https://t.me" + "/" + BOT_USERNAME + "/" + APP_SHORT_NAME + "?startapp=" + g.code;
 }
-<!-- ==================== BATAS AKHIR BAGIAN 27 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 28 / 44 ==================== -->
+
 function soc(k) {
   haptic('light');
   if (g.soc[k]) return;
@@ -1731,6 +1719,7 @@ function soc(k) {
     playCyberFx('mission');
     speakFemaleAI('Misi selesai. Bonus sembilan ratus sembilan puluh sembilan JVC telah ditambahkan.');
     g.soc[k] = true;
+    if (k === 'yt') g.ytVerifiedId = YT_CHANNEL_ID;
     g.jvc = Number(((g.jvc || 0) + 999).toFixed(3));
     g.weeklyPts = Number(((g.weeklyPts || 0) + 999).toFixed(3));
     save(); ui();
@@ -1744,7 +1733,8 @@ function soc(k) {
   if (tg && tg.openLink) tg.openLink(u); else window.open(u, '_blank');
   notif('⚠️ Wajib Follow/Subscribe! Tunggu 10 detik lalu klik tombol KLAIM 999 untuk mengambil +999 JVC.');
 }
-
+<!-- ==================== BATAS AKHIR BAGIAN 35 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 36 / 50 ==================== -->
 function setHzTab(tab) {
   haptic('light');
   playCyberFx('tap');
@@ -1793,8 +1783,7 @@ function filterAdminPlayers() {
     el.style.display = el.dataset.search.includes(q) ? 'block' : 'none';
   });
 }
-<!-- ==================== BATAS AKHIR BAGIAN 28 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 29 / 44 ==================== -->
+
 async function renderAdmin() {
   const pListEl = document.getElementById('adm-player-list');
   const refEl = document.getElementById('adm-ref-list');
@@ -1822,7 +1811,7 @@ async function renderAdmin() {
     const u = cloudUsers[uid];
     const uIp = u.ip || 'Unknown';
     const isDupIp = (ipCounter[uIp] || 0) > 1;
-    const isSubOk = u.soc && u.soc.tg && u.soc.yt;
+    const isSubOk = u.soc && u.soc.tg && u.soc.yt && u.ytVerifiedId === YT_CHANNEL_ID;
 
     if (Array.isArray(u.wdHistory)) {
       u.wdHistory.forEach((w, idx) => allWds.push({ uid, idx, uName: u.name || uid, uIp, isSubOk, ...w }));
@@ -1860,8 +1849,8 @@ async function renderAdmin() {
         </div>
       </div>`;
   }).join('');
-<!-- ==================== BATAS AKHIR BAGIAN 29 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 30 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 36 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 37 / 50 ==================== -->
   let pend = allWds.filter(x => x.status === 'PROSES').length;
   document.getElementById('adm-users').innerText = userKeys.length;
   document.getElementById('adm-refs').innerText = allRefs.length;
@@ -1894,7 +1883,7 @@ async function renderAdmin() {
         <div>
           <strong style="color:#fff">${x.id}</strong> (${x.uName})<br>
           ${x.ew} (${x.rek}) • <span style="color:#ffae00">Rp ${x.rp}</span> • <strong>[${x.status}]</strong><br>
-          <span style="font-size:8.5px;color:#70d6ff">IP: ${x.uIp} | Sub: ${x.isSubOk ? '✓' : '✕'}</span>
+          <span style="font-size:8.5px;color:#70d6ff">YT: ${x.ytUser || '-'} | IP: ${x.uIp} | Sub: ${x.isSubOk ? '✓' : '✕'}</span>
         </div>
         <div style="display:flex;gap:3px">
           <button class="adm-ok" onclick="setWdUser('${x.uid}',${x.idx},'PAID')">✓</button>
@@ -1939,8 +1928,8 @@ async function admGiveVip(uid) {
   renderAdmin(); ui();
   notif(`👑 VIP Boost 200% (7 Hari) diberikan ke ${target.name || uid}!`);
 }
-<!-- ==================== BATAS AKHIR BAGIAN 30 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 31 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 37 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 38 / 50 ==================== -->
 async function admResetWd(uid) {
   let target = cloudUsers[uid];
   if (!target) return;
@@ -2064,8 +2053,8 @@ async function testSingleAd(net) {
     notif('❌ GAGAL (' + net.toUpperCase() + '):\n' + detail);
   }
 }
-<!-- ==================== BATAS AKHIR BAGIAN 31 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 32 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 38 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 39 / 50 ==================== -->
 function startMining() { if (!g.banned && g.end <= Date.now()) { haptic('light'); playCyberFx('tap'); watchAd(10, 'start', 0); } }
 function upgrade() {
   if (g.banned) return;
@@ -2116,8 +2105,8 @@ function setMisiTab(tab) {
   });
   if (tab === 'daily') renderDailyGrid();
 }
-<!-- ==================== BATAS AKHIR BAGIAN 32 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 33 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 39 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 40 / 50 ==================== -->
 function renderDailyGrid() {
   const grid = document.getElementById('daily-grid');
   const btn = document.getElementById('btn-daily-claim');
@@ -2179,8 +2168,8 @@ function startJarvisSpin() {
   playCyberFx('powerup');
   executeJarvisWheel();
 }
-<!-- ==================== BATAS AKHIR BAGIAN 33 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 34 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 40 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 41 / 50 ==================== -->
 function executeJarvisWheel() {
   isSpinning = true;
   const btn = document.getElementById('btn-jarvis-spin');
@@ -2228,8 +2217,8 @@ function executeJarvisWheel() {
     notif(`🎡 JARVIS REACTOR SPIN!\nSelamat! Anda mendapatkan: ${prize.label}`);
   }, 4400);
 }
-<!-- ==================== BATAS AKHIR BAGIAN 34 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 35 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 41 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 42 / 50 ==================== -->
 function berikanHadiahIklan(mode, slotId) {
   if (mode === 'boost') {
     mult = 3.99; boost = 30;
@@ -2242,7 +2231,7 @@ function berikanHadiahIklan(mode, slotId) {
     speakFemaleAI('Sistem reaktor aktif. Sesi mining tiga jam dimulai.');
     notif('▶️ Sesi Mining 3 Jam Dimulai!');
   }
-    if (mode === 'upgrade' && g.tb >= g.cost) {
+  if (mode === 'upgrade' && g.tb >= g.cost) {
     if ((g.coreLv || 0) >= 99) return notif('⚠️ Batas Upgrade Core maksimal 99x sehari sudah tercapai!');
     g.tb -= g.cost;
     if (g.coreLv === 0 || !g.coreResetAt || g.coreResetAt <= Date.now()) {
@@ -2310,8 +2299,8 @@ function berikanHadiahIklan(mode, slotId) {
   }
   save(); ui();
 }
-<!-- ==================== BATAS AKHIR BAGIAN 35 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 36 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 42 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 43 / 50 ==================== -->
 // 1. TADS.ME FULLSCREEN REWARDED (PLACEMENT 13865)
 let readyTadsController = null;
 function preloadTads() {
@@ -2392,7 +2381,6 @@ function runMonetagAd() {
   });
 }
 
-// Penahan agar modal & suara tidak bunyi sebelum pemain kembali dari browser iklan
 function tungguKembaliDariBrowser(callback) {
   let pernahKeluar = false;
   const mulai = Date.now();
@@ -2405,7 +2393,6 @@ function tungguKembaliDariBrowser(callback) {
     }
   };
 
-  // Cadangan khusus PC / Telegram Desktop jika jendela tidak terdeteksi hidden
   const cadanganPC = setInterval(() => {
     if (document.visibilityState === 'visible' && document.hasFocus() && (Date.now() - mulai >= 4000)) {
       selesai();
@@ -2447,8 +2434,8 @@ function runHilltopAd(sec, mode) {
     });
   });
 }
-<!-- ==================== BATAS AKHIR BAGIAN 36 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 37 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 43 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 44 / 50 ==================== -->
 // 5. ONCLICKA TMA SDK (SPOT ID: 6156841)
 let showOnClickaFn = null;
 let onClickaInitPromise = null;
@@ -2512,9 +2499,8 @@ function runOnClickaAd() {
     }
   });
 }
-<!-- ==================== BATAS AKHIR BAGIAN 37 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 38 / 44 ==================== -->
-// MODAL TIMER PINTAR (JALAN DI HP MAUPUN PC SPLIT-SCREEN SAAT FOKUS PINDAH KE BROWSER)
+
+// MODAL TIMER PINTAR
 function jalankanModalTimer(sec, mode, onDone, reopenUrl = '') {
   let m = document.getElementById('modal'), t = document.getElementById('ad-t'), c = sec;
   const titles = {
@@ -2571,18 +2557,16 @@ async function watchAd(sec, mode, slotId) {
       try { await list[(turn + i) % list.length](); berikanHadiahIklan(mode, slotId); return; } catch (e) {}
     }
     jalankanModalTimer(sec, mode, () => berikanHadiahIklan(mode, slotId));
-    } finally { lastAdClosedAt = Date.now(); isAdBusy = false; }
+  } finally { lastAdClosedAt = Date.now(); isAdBusy = false; }
 }
-<!-- ==================== BATAS AKHIR BAGIAN 38 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 39 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 44 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 45 / 50 ==================== -->
 let autoInAppTurn = 0;
 let lastAdClosedAt = 0;
 
 function triggerAutoInAppAd() {
-  // Cegah muncul jika ada iklan aktif, tab tidak terlihat, atau baru saja tutup iklan (< 15 detik)
   if (g.banned || isAdBusy || document.hidden || (Date.now() - lastAdClosedAt < 15000)) return;
 
-  // Rotasi 1-per-1 terkontrol (tanpa auto-loop inApp Monetag agar tidak menimpa Tads/OnClickA)
   const inAppRotators = [
     () => runMonetagAd(),
     () => runTadsAd(),
@@ -2609,7 +2593,6 @@ function triggerAutoInAppAd() {
 }
 
 window.addEventListener('load', () => {
-  // Muncul otomatis 12 detik setelah buka app, lalu rotasi tiap 3 menit (180.000 ms)
   setTimeout(triggerAutoInAppAd, 12000);
   setInterval(triggerAutoInAppAd, 180000);
 });
@@ -2666,8 +2649,8 @@ const BRAND_STYLES = {
   'FaucetPay (DOGE)':{ bg: 'rgba(194,166,51,.22)', border: '#c2a633', text: '#fff59d', icoBg: '#c2a633', icoFg: '#fff', sym: 'Ð',   label: 'DOGECOIN (DOGE) • FAUCETPAY UNLIMITED' },
   'FaucetPay (TON)': { bg: 'rgba(0,152,234,.22)',  border: '#0098ea', text: '#80d8ff', icoBg: '#0098ea', icoFg: '#fff', sym: '💎',  label: 'TONCOIN (TON) • FAUCETPAY UNLIMITED' }
 };
-<!-- ==================== BATAS AKHIR BAGIAN 39 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 40 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 45 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 46 / 50 ==================== -->
 let cryptoRatesIdr = { USDT: 16200, SOL: 2350000, POL: 6500, TRX: 4100, LTC: 1450000, DOGE: 2600, TON: 58000 };
 let rateSourceLabel = "Estimasi Kurs";
 
@@ -2733,8 +2716,8 @@ function copyPayTarget(btnId, textToCopy, label) {
   }
   notif(`📋 ${label} (${textToCopy}) berhasil disalin!`);
 }
-<!-- ==================== BATAS AKHIR BAGIAN 40 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 41 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 46 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 47A / 50 ==================== -->
 const HZ_BRAND_STYLES = {
   'ShopeePay (085875222789)': { bg: 'rgba(238,77,45,.2)',   border: '#ee4d2d', text: '#ff8a65', icoBg: '#ee4d2d', icoFg: '#fff', sym: 'S',  title: 'ShopeePay (Utama)', sub: 'Nomor Tujuan: 085875222789' },
   'DANA (085875222789)':      { bg: 'rgba(17,142,234,.2)',  border: '#118eea', text: '#64b5f6', icoBg: '#118eea', icoFg: '#fff', sym: 'D',  title: 'DANA E-Wallet',     sub: 'Nomor Tujuan: 085875222789' },
@@ -2844,6 +2827,8 @@ function updateHzPayMode() {
     }
   });
 }
+<!-- ==================== BATAS AKHIR BAGIAN 47A / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 47B / 50 ==================== -->
 function getCryptoEstString() {
   const ew = document.getElementById('wd-ew').value;
   const coin = getSelectedCoinSymbol(ew);
@@ -2981,8 +2966,8 @@ function beliHz(nama, mVal, hrg, days) {
   const chatBtnHtml = `<button type="button" class="m-btn" onclick="openAdminChatConfirm('${encodeURIComponent(reportText)}')" style="width:100%;border-color:#4ecca3;color:#4ecca3;padding:8px">💬 KONFIRMASI KE @${ADMIN_TG_USER}</button>`;
   notif('⏳ Order ' + nama + ' (' + hrgDisplay + ' • ' + (days || 30) + ' Hari) via ' + ew + ' terkirim!\nKlik tombol di bawah untuk kirim bukti ke Admin.', chatBtnHtml);
 }
-<!-- ==================== BATAS AKHIR BAGIAN 41 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 42 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 47B / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 48 / 50 ==================== -->
 // ================= SISTEM LEADERBOARD MINGGUAN (13.000.000 JVC) =================
 function getMondayResetInfo() {
   const now = new Date();
@@ -3134,8 +3119,8 @@ async function renderLeaderboard(forceRefresh = false) {
       </div>`;
   }).join('');
 }
-<!-- ==================== BATAS AKHIR BAGIAN 42 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 43 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 48 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 49 / 50 ==================== -->
 function getUserVipWithdrawLimit() {
   const now = Date.now();
   const isVip = (g.vipEnd && g.vipEnd > now);
@@ -3197,12 +3182,13 @@ function setMaxWd() {
 
 function tarikWd() {
   if (!isValidTelegramSession || g.banned) return;
-  if (!g.soc || !g.soc.tg || !g.soc.yt) {
+  if (!g.soc || !g.soc.tg || !g.soc.yt || g.ytVerifiedId !== YT_CHANNEL_ID) {
     go('home');
-    return notif('⚠️ SYARAT PENARIKAN: Anda wajib Subscribe Channel YouTube & Follow Telegram yang terkonfirmasi pada menu BIG CLAIM SOSMED di Halaman Rumah!');
+    return notif('⚠️ SYARAT PENARIKAN: Anda wajib Subscribe Channel YouTube Baru & Follow Telegram pada menu BIG CLAIM SOSMED di Halaman Rumah!');
   }
 
   let ew = document.getElementById('wd-ew').value, rek = document.getElementById('wd-rek').value.trim();
+  let ytUser = (document.getElementById('wd-yt-user').value || '').trim();
   let amt = Number(document.getElementById('wd-amt').value);
   let isFaucetPay = ew.startsWith('FaucetPay');
   let estCrypto = isFaucetPay ? getCryptoEstString() : null;
@@ -3213,6 +3199,7 @@ function tarikWd() {
   let sisaLimitJvc = Math.max(0, maxJvc - usedJvc);
 
   if (!rek) return notif(isFaucetPay ? 'Isi Email akun FaucetPay tujuan!' : `Isi nomor ${ew} tujuan!`);
+  if (!ytUser) return notif('⚠️ Masukkan Nama / @Handle akun YouTube yang sudah Subscribe channel kami!');
   if (isFaucetPay && (!rek.includes('@') || !rek.includes('.'))) {
     return notif('⚠️ Format Email FaucetPay tidak valid! Pastikan Anda memasukkan alamat email terdaftar di FaucetPay.');
   }
@@ -3246,7 +3233,7 @@ function tarikWd() {
   g.wdCountToday = usedCount + 1;
   g.wdJvcToday = isFaucetPay ? usedJvc : (usedJvc + amt);
   if (!g.wdHistory) g.wdHistory = [];
-  g.wdHistory.push({ id: wdId, ew: ew, rek: rek, rp: rpDisplay, jvcAmt: amt, status: 'PROSES' });
+  g.wdHistory.push({ id: wdId, ew: ew, rek: rek, ytUser: ytUser, rp: rpDisplay, jvcAmt: amt, status: 'PROSES' });
   save(); renderLists(); ui();
 
   playCyberFx('mission');
@@ -3261,6 +3248,7 @@ function tarikWd() {
     (isFaucetPay ? "📧 Email FP: " : "📱 No. Tujuan: ") + rek + "\n" +
     "💵 Nominal: Rp " + rp + " (" + fmtJvc(amt) + " JVC)\n" +
     (estCrypto ? "🪙 Estimasi Kirim: " + estCrypto.amountFormatted + " " + estCrypto.coin + "\n" : "") +
+    "📺 Akun YT: " + ytUser + "\n" +
     "🌐 IP: " + (g.ip || 'Unknown') + "\n" +
     "🕒 Waktu: " + new Date().toLocaleString('id-ID');
 
@@ -3269,8 +3257,8 @@ function tarikWd() {
   const wdChatBtn = `<button type="button" class="m-btn" onclick="openAdminChatConfirm('${encodeURIComponent(wdReport)}')" style="width:100%;border-color:#4ecca3;color:#4ecca3;padding:8px">💬 CHAT ADMIN @${ADMIN_TG_USER}</button>`;
   notif('✅ Penarikan Rp ' + rpDisplay + ' ke ' + ew + ' (' + rek + ') sedang diproses! (' + g.wdCountToday + '/' + maxCount + ' cicilan hari ini)', wdChatBtn);
 }
-<!-- ==================== BATAS AKHIR BAGIAN 43 / 44 ==================== -->
-<!-- ==================== BATAS AWAL BAGIAN 44 / 44 ==================== -->
+<!-- ==================== BATAS AKHIR BAGIAN 49 / 50 ==================== -->
+<!-- ==================== BATAS AWAL BAGIAN 50 / 50 ==================== -->
 function resetGame() {
   if (confirm('Reset data lokal di perangkat ini?')) {
     localStorage.removeItem('jk_tma_v5');
@@ -3342,5 +3330,4 @@ setInterval(() => {
 </script>
 </body>
 </html>
-<!-- ==================== BATAS AKHIR BAGIAN 44 / 44 ==================== -->
-
+<!-- ==================== BATAS AKHIR BAGIAN 50 / 50 ==================== -->
