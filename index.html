@@ -481,8 +481,8 @@
   /* ================= FRAME JUDUL & BORDER BIRU 3PX BERINTI GARIS MERAH 1PX ================= */
   .hud .header-cockpit, .hud > div:first-child{
     display:block !important;position:relative !important;overflow:hidden !important;
-    padding:9px 10px 10px !important;margin:0 0 11px !important;
-    animation:none !important;border-image:none !important;clip-path:none !important;
+    padding:9px 10px 10px !important;margin:0 0 10px !important;
+    animation:none !important;border-image:none !important;
     border-top:1px solid #00f0ff !important;border-bottom:1px solid #00f0ff !important;
     border-left:none !important;border-right:none !important;
     background:
@@ -492,7 +492,8 @@
       linear-gradient(rgba(0,240,255,.09) 1px,transparent 1px),
       linear-gradient(90deg,rgba(0,240,255,.09) 1px,transparent 1px) !important;
     background-size:3px 100%,3px 100%,100% 100%,14px 14px,14px 14px !important;
-    box-shadow:inset 0 0 16px rgba(0,240,255,.35),0 0 12px rgba(0,240,255,.25) !important
+    box-shadow:inset 0 0 16px rgba(0,240,255,.35),0 0 12px rgba(0,240,255,.25) !important;
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px) !important
   }
 
   #pg-home .stats,.stats{
@@ -513,7 +514,7 @@
   }
 
   .reactor-bay{
-    margin:0 0 11px !important;border-image:none !important;
+    margin:0 0 10px !important;border-image:none !important;
     border-top:1px solid #00f0ff !important;border-bottom:1px solid #00f0ff !important;
     border-left:none !important;border-right:none !important;
     background:
@@ -526,24 +527,22 @@
     box-shadow:inset 0 0 16px rgba(0,240,255,.25),0 0 12px rgba(0,240,255,.2) !important
   }
 
-  /* GARIS MERAH FUTURISTIK BAWAH JUDUL & BAWAH REAKTOR (SAMA DENGAN PEMISAH KOKPIT) */
-  .hud .header-cockpit + *, #pg-home .reactor-bay + .stats{position:relative !important}
-  #pg-home::before, .reactor-bay::after{
-    content:'';position:absolute;left:0;right:0;height:1px;
-    background:rgba(255,42,85,.75);box-shadow:0 0 6px rgba(255,42,85,.65);pointer-events:none
+  /* GARIS PEMISAH MERAH FUTURISTIK (SAMA DENGAN PEMISAH KOKPIT) */
+  .jk-red-sep{
+    position:relative;height:1px;margin:0 0 8px;
+    background:rgba(255,42,85,.65);box-shadow:0 0 6px rgba(255,42,85,.35)
   }
-  #pg-home::before{top:-6px}
-  .reactor-bay::after{
-    content:'';position:relative;display:block;grid-column:1 / -1;
-    width:100%;height:1px;margin-top:4px;
-    background:linear-gradient(90deg,rgba(255,42,85,.35),#ff2a55 50%,rgba(255,42,85,.35));
-    box-shadow:0 0 6px #ff2a55
+  .jk-red-sep::after{
+    content:'';position:absolute;left:50%;top:-1px;transform:translateX(-50%);
+    width:46px;height:2px;background:#ff2a55;box-shadow:0 0 6px #ff2a55
   }
 
-  /* SEMUA TOMBOL TERMASUK TOMBOL REAKTOR 3 JAM & KOKPIT BAWAH IKUT FRAME BARU */
-  .hud button.btn, .hud .cockpit-controls button.btn, .hud .cockpit-controls button.btn.wing-l, .hud .cockpit-controls button.btn.wing-r, .hud .cockpit-controls button.btn.span-full,
+  /* SEMUA TOMBOL (TERMASUK DISABLED & REAKTOR 3 JAM) TETAP SUDUT MIRING + BIRU-MERAH-BIRU */
+  .hud button.btn, .hud button.btn:disabled,
+  .hud .cockpit-controls button.btn, .hud .cockpit-controls button.btn:disabled,
+  .hud .cockpit-controls button.btn.wing-l, .hud .cockpit-controls button.btn.wing-r, .hud .cockpit-controls button.btn.span-full,
   .m-btn,.s-btn,.nav-btn,.pkg-btn,.nom-btn,.hz-tab,.vga-card{
-    animation:none !important;border-image:none !important;clip-path:none !important;
+    animation:none !important;border-image:none !important;
     border-top:1px solid #00f0ff !important;border-bottom:1px solid #00f0ff !important;
     border-left:none !important;border-right:none !important;
     background:
@@ -552,6 +551,9 @@
       linear-gradient(135deg,rgba(0,240,255,.15),rgba(0,115,230,.36),rgba(0,240,255,.15)) !important;
     background-size:3px 100%,3px 100%,100% 100% !important;
     box-shadow:inset 0 0 10px rgba(0,240,255,.22),0 0 8px rgba(0,240,255,.18) !important
+  }
+  .m-btn,.s-btn,.nav-btn,.pkg-btn,.nom-btn,.hz-tab{
+    clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px) !important
   }
 <!-- ==================== BATAS AKHIR BAGIAN 15B1 / 50 ==================== -->
   <!-- ==================== BATAS AWAL BAGIAN 15B2 / 50 ==================== -->
@@ -615,10 +617,11 @@
 <!-- ==================== BATAS AKHIR BAGIAN 15B2 / 50 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 16 / 50 ==================== -->
 <div class="hud">
-  <div class="header-cockpit">
+  <div class="header-cockpit" style="border-top:1px solid #00f0ff;border-bottom:1px solid #00f0ff;padding:9px 10px 10px;margin-bottom:7px;background:linear-gradient(90deg,#00f0ff 0 1px,#ff2a55 1px 2px,#00f0ff 2px 3px) left top/3px 100% no-repeat,linear-gradient(90deg,#00f0ff 0 1px,#ff2a55 1px 2px,#00f0ff 2px 3px) right top/3px 100% no-repeat,radial-gradient(circle at top center,rgba(0,240,255,.26),rgba(2,10,24,.96) 85%);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)">
     <h2 onclick="tapTitle()">JAVAKINGS-CUAN</h2>
     <div class="tg-user" id="tg-user">NODE: GUEST_MINER</div>
   </div>
+  <div class="jk-red-sep"></div>
 
   <div id="tg-only-screen" style="display:none;padding:22px 12px;border:1px solid #00f0ff;background:rgba(0,240,255,.08);margin:12px 0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)">
     <div style="font-size:28px;margin-bottom:6px">🛡️</div>
@@ -701,6 +704,7 @@
         <div class="vga-tag" style="color:#4ecca3;text-shadow:0 0 8px #4ecca3">🔥 RAPTOR-QTM • TURBO</div>
       </div>
     </div>
+    <div class="jk-red-sep"></div>
 <!-- ==================== BATAS AKHIR BAGIAN 16 / 50 ==================== -->
 <!-- ==================== BATAS AWAL BAGIAN 17 / 50 ==================== -->
     <!-- PANEL TELEMETRI KOKPIT 4 SAYAP (2 KIRI + 2 KANAN) -->
